@@ -92,6 +92,14 @@ body{
 }
 .choice:active{transform:translateY(1px);}
 .choice.bad{background:#f6d7d6;border-color:#d9534f;animation:shake 0.3s;}
+.choice.off{opacity:0.3;pointer-events:none;}
+.toolrow{display:flex;gap:8px;margin-top:10px;}
+.toolbtn{
+  flex:1;background:#fffdf4;border:2px solid #cdbb8e;border-radius:12px;
+  padding:9px 6px;font-family:inherit;font-size:0.86rem;font-weight:700;color:#6b5b3e;cursor:pointer;
+}
+.toolbtn:active{transform:translateY(1px);}
+.plot .hintmk{margin-top:5px;font-size:0.9rem;font-weight:900;color:#ffd766;}
 .toast{
   position:fixed;left:50%;bottom:86px;transform:translateX(-50%);
   background:rgba(63,51,33,0.92);color:#fff7e0;border-radius:12px;padding:10px 16px;
@@ -155,6 +163,10 @@ body{
       <span class="pill">📖 <span id="colcount">0</span></span>
     </div>
     <div class="field" id="field"></div>
+    <div class="toolrow">
+      <button type="button" class="toolbtn" id="hintbtn">💡 提示 −5 🪙</button>
+      <button type="button" class="toolbtn" id="skipbtn">⏭ 跳過換詞 −3 🪙</button>
+    </div>
     <div class="inputrow" id="inputrow">
       <input id="answer" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
       <button id="submit">送出</button>
@@ -330,8 +342,8 @@ body{
         choicesEl.style.display = typing ? 'none' : 'grid';
         choicesEl.innerHTML = typing ? '' : '';
         document.getElementById('hint').textContent =
-            save.mode === 'poj' ? '看漢字、拍白話字（phah4-ji7、phah-ji7、phah-jī 攏ē-sái）；6 塊田佗一塊會曉就先拍佗一塊'
-            : save.mode === 'kanji' ? '看白話字、拍漢字；6 塊田佗一塊會曉就先拍佗一塊'
+            save.mode === 'poj' ? '看漢字、拍白話字（phah4-ji7、phah-ji7、phah-jī 攏ē-sái）；6 塊田佗一塊會曉就先拍佗一塊；點田才ē-tàng用提示／跳過'
+            : save.mode === 'kanji' ? '看白話字、拍漢字；6 塊田佗一塊會曉就先拍佗一塊；點田才ē-tàng用提示／跳過'
             : '點一塊田，才ùi四个答案內底揀著ê白話字';
         if (typing) { answerEl.value = ''; answerEl.focus(); }
         else { choicesEl.innerHTML = '<div class="hint" style="grid-column:1/-1;">👆 先點一塊田</div>'; }
@@ -351,10 +363,10 @@ body{
     }
 
     function plotTapped(i) {
-        if (save.mode !== 'pick' || plots[i].done) return;
+        if (plots[i].done) return;
         selected = i;
         plots.forEach((p, j) => p.el.classList.toggle('sel', j === i));
-        renderChoices(plots[i].word);
+        if (save.mode === 'pick') renderChoices(plots[i].word);
     }
 
     function renderChoices(word) {
@@ -409,6 +421,7 @@ body{
         if (!p || !p.word || p.done) return;
         const w = p.word;
         p.done = true;
+        if (selected === i) selected = -1;
         p.el.classList.remove('sel');
         p.el.classList.add('done');
         p.el.querySelector('.soil').textContent = '🌾';
@@ -429,6 +442,56 @@ body{
         }
         setTimeout(() => fillPlot(i), 1100);
     }
+
+    // ===== 金幣用途：提示kah跳過 =====
+    function spendCoins(n) {
+        if (save.coins < n) { toast('金幣無夠！（需要 ' + n + ' 🪙）'); return false; }
+        save.coins -= n;
+        persist();
+        document.getElementById('coins').textContent = save.coins;
+        return true;
+    }
+    function needPlot(what) {
+        if (selected < 0 || !plots[selected] || plots[selected].done || !plots[selected].word) {
+            toast('先點一塊田，才揤「' + what + '」');
+            return false;
+        }
+        return true;
+    }
+    document.getElementById('hintbtn').addEventListener('click', () => {
+        if (!needPlot('提示')) return;
+        const p = plots[selected], w = p.word;
+        if (save.mode === 'pick') {
+            // 揀答案模式：刪掉 2 个毋著ê選項（上少留 1 个）
+            const wrong = [...choicesEl.querySelectorAll('.choice')]
+                .filter(b => b.textContent !== w.poj && !b.classList.contains('off'));
+            if (wrong.length <= 1) { toast('無 thang 閣刪ê答案矣'); return; }
+            if (!spendCoins(5)) return;
+            shuffle(wrong);
+            wrong.slice(0, 2).forEach(b => b.classList.add('off'));
+        } else {
+            if (p.el.querySelector('.hintmk')) { toast('這塊田已經提示過矣'); return; }
+            if (!spendCoins(5)) return;
+            const first = save.mode === 'kanji'
+                ? w.kanji.charAt(0)
+                : w.pa.replace(/[0-9]/g, '').charAt(0);
+            const mk = document.createElement('div');
+            mk.className = 'hintmk';
+            mk.textContent = '💡 ' + first + '⋯';
+            p.el.appendChild(mk);
+        }
+    });
+    document.getElementById('skipbtn').addEventListener('click', () => {
+        if (!needPlot('跳過換詞')) return;
+        if (!spendCoins(3)) return;
+        const i = selected;
+        selected = -1;
+        plots[i].el.classList.remove('sel');
+        fillPlot(i);
+        if (save.mode === 'pick') {
+            choicesEl.innerHTML = '<div class="hint" style="grid-column:1/-1;">👆 閣點一塊田</div>';
+        }
+    });
 
     let toastTimer;
     function toast(html) {

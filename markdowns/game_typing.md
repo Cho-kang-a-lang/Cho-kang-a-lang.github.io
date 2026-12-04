@@ -15,7 +15,7 @@ tags:
 <font size=5>拍台文、種新詞！Goán工作室ê拍字線頂ī「拍字田」！</font>
 <br>
 
-<font size=5>田裡ē生出台語詞，看漢字kah中文意思，kā伊ê白話字拍--出-來，to̍h ē-tàng kā詞收入去你ê收詞簿，koh thàn金幣！</font>
+<font size=5>田裡ē生出台語詞，看漢字kah中文意思，kā伊ê白話字拍--出-來，to̍h ē-tàng kā詞收入去你ê收詞簿，koh thàn金幣！金幣thang提來買提示、跳過傷oh ê詞！</font>
 <br>
 
 <font size=5>題庫是ùi《臺日新辭書》（1931）整理--出-來ê 5000外條台語詞。有3種sńg法：拍白話字（支援數字調，phah4-ji7抑是phah-ji7攏ē-sái）、看白話字拍漢字、kah免拍字ê揀答案模式——手機mā好sńg！</font>
