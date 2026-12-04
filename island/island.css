@@ -337,3 +337,41 @@ body {
     }
     @keyframes isl-slide-up { from { transform: translateY(50px); opacity: 0; } to { transform: none; opacity: 1; } }
 }
+
+/* ==========================================================================
+   日時（淺色主題）配色：跟著全站外觀設定的深／淺色主題切換
+   深色＝暗暝ê海，淺色＝日時ê海；海景插畫色固定跟主題走，不吃自訂背景色
+   ========================================================================== */
+[data-theme="light"] {
+    --sea-deep: #6fa8cc;
+    --sea-mid: #8ec3de;
+    --sea-light: #aed7ea;
+    --text-main: #1e293b;
+    --text-muted: #64748b;
+    --panel-bg: #ffffff;
+    --border: #cbd5e1;
+}
+[data-theme="light"] .isl-sea {
+    background:
+        radial-gradient(ellipse 900px 500px at 20% 15%, rgba(255, 255, 255, 0.28), transparent 60%),
+        radial-gradient(ellipse 800px 600px at 85% 75%, rgba(93, 152, 190, 0.5), transparent 65%),
+        linear-gradient(180deg, var(--sea-mid) 0%, var(--sea-deep) 100%);
+}
+[data-theme="light"] .isl-coop-label {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(14, 122, 85, 0.5);
+    color: #0e7a55;
+}
+[data-theme="light"] .isl-coop-label:hover { background: #ffffff; border-color: #0e7a55; color: #0a5c40; }
+[data-theme="light"] .isl-region-chip {
+    color: #6b4f16;
+    background: rgba(255, 253, 244, 0.88);
+    border-color: rgba(138, 109, 31, 0.45);
+}
+[data-theme="light"] .isl-bands line { stroke: #8a6d1f; }
+[data-theme="light"] .isl-progress { color: #3f3310; text-shadow: 0 1px 2px rgba(255, 255, 255, 0.5); }
+[data-theme="light"] .isl-p-collected { color: #a07d16; }
+[data-theme="light"] .isl-linkbtn:hover { border-color: #b08a1e; color: #b08a1e; }
+[data-theme="light"] .isl-linkbtn.on { background: #fff3cd; border-color: #b08a1e; color: #8a6d1f; }
+[data-theme="light"] .isl-p-audio a { background: rgba(0, 0, 0, 0.035); }
+[data-theme="light"] .isl-panel { box-shadow: -10px 0 30px rgba(0, 0, 0, 0.18); }
