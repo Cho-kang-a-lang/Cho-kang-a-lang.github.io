@@ -120,13 +120,13 @@ body{
   <div class="screen show" id="scr-home">
     <div class="title-card">
       <h1>🌾 拍字田</h1>
-      <div class="sub">Phah-jī-chhân｜拍台語、種新詞</div>
+      <div class="sub">Phah-jī-chhân｜拍台文、種新詞</div>
       <div class="bank" id="bankinfo">題庫載入中⋯⋯</div>
     </div>
     <div class="panel">
       <h2>作答方式</h2>
       <div class="optrow" id="modes">
-        <button class="optbtn on" data-mode="poj">拍白話字<small>數字調：chhiu7＝chhiū</small></button>
+        <button class="optbtn on" data-mode="poj">拍白話字<small>chhiu7 抑是 chhiū 攏ē-sái</small></button>
         <button class="optbtn" data-mode="kanji">拍漢字<small>看白話字拍出漢字</small></button>
         <button class="optbtn" data-mode="pick">揀答案<small>免拍字，手機嘛好sńg</small></button>
       </div>
@@ -229,6 +229,16 @@ body{
     function normDia(s) {
         return String(s).toLowerCase().trim().replace(/\s+/g, '-');
     }
+    // 調符白話字 → 數字調 ascii（phah-jī → phah-ji7；chhiū → chhiu7；àⁿ → a3nn）
+    // 數字kah調符透濫嘛ē-sái，賰ê交hō͘ normPA 正規化
+    const TONE_MARKS = { '́': '2', '̀': '3', '̂': '5', '̄': '7', '̍': '8', '̆': '9' };
+    function diaToAscii(s) {
+        return String(s).normalize('NFD')
+            .replace(/ⁿ/gi, 'nn')                    // ⁿ → nn
+            .replace(/͘/g, 'o')                      // o͘ ê右上點 → 加一个 o
+            .replace(/[́̀̂̄̍̆]/g, m => TONE_MARKS[m])
+            .replace(/[̀-ͯ]/g, '');             // 賰ê組合符號放捒
+    }
 
     // ===== 畫面切換 =====
     const screens = { home: 'scr-home', game: 'scr-game', dek: 'scr-dek' };
@@ -320,7 +330,7 @@ body{
         choicesEl.style.display = typing ? 'none' : 'grid';
         choicesEl.innerHTML = typing ? '' : '';
         document.getElementById('hint').textContent =
-            save.mode === 'poj' ? '看漢字、拍白話字（數字調：phah4-ji7 抑是 phah-ji7）；6 塊田佗一塊會曉就先拍佗一塊'
+            save.mode === 'poj' ? '看漢字、拍白話字（phah4-ji7、phah-ji7、phah-jī 攏ē-sái）；6 塊田佗一塊會曉就先拍佗一塊'
             : save.mode === 'kanji' ? '看白話字、拍漢字；6 塊田佗一塊會曉就先拍佗一塊'
             : '點一塊田，才ùi四个答案內底揀著ê白話字';
         if (typing) { answerEl.value = ''; answerEl.focus(); }
@@ -374,7 +384,7 @@ body{
         if (!raw.trim()) return;
         let hit = -1;
         if (save.mode === 'poj') {
-            const asNum = normPA(raw);
+            const asNum = normPA(diaToAscii(raw));
             const asDia = normDia(raw);
             hit = plots.findIndex(p => !p.done && p.word &&
                 (p.word.norm === asNum || normDia(p.word.poj) === asDia));

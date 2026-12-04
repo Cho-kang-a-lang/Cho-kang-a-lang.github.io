@@ -1,7 +1,7 @@
 ---
 title: 拍字田 Phah-jī-chhân
 date: 2026-12-04 10:00:00
-description: 拍台語、種新詞！用台日新辭書5000外詞做題庫ê拍字線頂ī
+description: 拍台文、種新詞！用台日新辭書5000外詞做題庫ê拍字線頂ī
 tags:
 - Tâi-gí
 - 台語
@@ -12,7 +12,7 @@ tags:
 - 台日新辭書
 ---
 
-<font size=5>拍台語、種新詞！Goán工作室ê拍字線頂ī「拍字田」！</font>
+<font size=5>拍台文、種新詞！Goán工作室ê拍字線頂ī「拍字田」！</font>
 <br>
 
 <font size=5>田裡ē生出台語詞，看漢字kah中文意思，kā伊ê白話字拍--出-來，to̍h ē-tàng kā詞收入去你ê收詞簿，koh thàn金幣！</font>
