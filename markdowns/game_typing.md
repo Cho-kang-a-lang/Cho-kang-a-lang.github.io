@@ -1,5 +1,5 @@
 ---
-title: 拍字田 Phah-jī-chhân
+title: 拍字做穡 Phah-jī Chò-sit
 date: 2026-12-04 10:00:00
 description: 拍台文、種新詞！用台日新辭書做題庫ê拍字線頂ī
 tags:
@@ -12,7 +12,7 @@ tags:
 - 台日新辭書
 ---
 
-<font size=5>拍台文、種新詞！Goán工作室ê拍字線頂ī「拍字田」！</font>
+<font size=5>拍台文、種新詞！做工仔人chhōa你來「拍字做穡」！</font>
 <br>
 
 <font size=5>台語詞會ùi田--ni̍h生--出來，看漢字kah中文意思，kā伊ê白話字拍--出-來，to̍h ē-tàng kā詞收入去你ê收詞簿，koh thàn金幣！金幣thang提來買提示、跳過傷oh ê詞！</font>
@@ -26,4 +26,4 @@ tags:
 
 <iframe style="max-width:100%" src="../htmls/game_typing.html" width="800" height="640" frameborder="0" allowfullscreen></iframe>
 
-<small>想beh開大畫面？請直接前往：<a href="../htmls/game_typing.html" target="_blank">拍字田全螢幕</a></small>
+<small>想beh開大畫面？請直接前往：<a href="../htmls/game_typing.html" target="_blank">拍字做穡全螢幕</a></small>
