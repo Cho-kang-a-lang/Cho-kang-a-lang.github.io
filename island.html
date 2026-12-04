@@ -9,9 +9,87 @@
     <link rel="icon" href="./images/logo.png" type="image/png">
     <link rel="stylesheet" href="style.css?v=20261115">
     <link rel="stylesheet" href="island/island.css?v=20261118g">
+
+    <!-- 載入 Font Awesome 圖示庫 (搜尋與設定按鈕使用) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+
+    <!-- 載入特殊字體: 粉圓體 (jf-openhuninn) 與 芫荽體 (Iansui)（外觀設定的字型選項） -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/jf-openhuninn@1.1/jf-openhuninn.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/iansui@0.9.1/dist/Iansui-Regular.min.css">
+
     <script src="posts-loader.js?v=20261119a"></script>
+
+    <!-- 搜尋模態框與設定模態框的專屬樣式（與 index/article/category 相同） -->
+    <style>
+        /* 導覽列右側功能按鈕 */
+        .nav-actions { display: flex; align-items: center; gap: 15px; margin-left: 15px; }
+        .nav-btn { background: none; border: none; font-size: 1.2rem; color: var(--text-main); cursor: pointer; transition: color 0.2s; display: flex; align-items: center; justify-content: center; }
+        .nav-btn:hover { color: var(--primary-color); }
+
+        /* 模態框 (Modal) 樣式 */
+        .modal-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 2000; justify-content: center; align-items: center; backdrop-filter: blur(2px); }
+        .modal-content { background: var(--white); padding: 30px; border-radius: 12px; width: 90%; max-width: 500px; max-height: 85vh; overflow-y: auto; position: relative; box-shadow: var(--shadow-lg); }
+        .modal-close { position: absolute; top: 15px; right: 15px; font-size: 1.5rem; cursor: pointer; border: none; background: none; color: var(--text-muted); transition: color 0.2s; }
+        .modal-close:hover { color: #ef4444; }
+
+        .modal-title { font-size: 1.5rem; margin-bottom: 20px; color: var(--text-main); border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
+
+        /* 設定選單樣式 */
+        .setting-group { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+        .setting-group label { font-weight: 500; font-size: 1rem; color: var(--text-main); }
+        .setting-group input[type="color"] { width: 100%; height: 40px; border: none; border-radius: 6px; cursor: pointer; padding: 0; }
+        .setting-group input[type="range"] { width: 100%; cursor: pointer; }
+        .setting-group select { padding: 10px; border-radius: 6px; border: 1px solid var(--border-color); font-size: 1rem; background: var(--bg-color); color: var(--text-main); cursor: pointer; }
+        .reset-btn { width: 100%; padding: 12px; background: var(--border-color); color: var(--text-muted); border: none; border-radius: 6px; font-weight: 600; cursor: pointer; transition: background 0.2s; margin-top: 10px; }
+        .reset-btn:hover { background: #475569; color: var(--text-main); }
+
+        /* 搜尋樣式 */
+        .search-input-wrapper { display: flex; position: relative; margin-bottom: 20px; }
+        .search-input-wrapper i { position: absolute; left: 15px; top: 50%; transform: translateY(-50%); color: var(--text-muted); }
+        #search-input { width: 100%; padding: 12px 15px 12px 40px; border: 2px solid var(--border-color); border-radius: 8px; font-size: 1rem; outline: none; transition: border-color 0.2s; background: var(--bg-color); color: var(--text-main); }
+        #search-input:focus { border-color: var(--primary-color); }
+
+        .search-result-item { padding: 12px 0; border-bottom: 1px solid var(--border-color); }
+        .search-result-item:last-child { border-bottom: none; }
+        .search-result-title { color: var(--primary-color); font-weight: 600; font-size: 1.1rem; display: block; margin-bottom: 5px; }
+        .search-result-title:hover { color: var(--primary-hover); text-decoration: underline; }
+        .search-result-meta { font-size: 0.85rem; color: var(--text-muted); }
+
+        /* 深色/淺色主題切換按鈕 */
+        .theme-switcher { display: flex; gap: 8px; margin-top: 4px; }
+        .theme-btn { flex: 1; padding: 10px 8px; border: 1px solid var(--border-color); border-radius: 6px; background: transparent; color: var(--text-muted); cursor: pointer; font-size: 0.9rem; transition: all 0.2s; display: flex; align-items: center; justify-content: center; gap: 6px; }
+        .theme-btn.active { background: var(--primary-color); color: #fff; border-color: var(--primary-color); font-weight: 600; }
+        .theme-btn:hover:not(.active) { border-color: var(--primary-color); color: var(--text-main); }
+    </style>
 </head>
 <body>
+
+    <!-- 套用使用者自訂設定的初始化腳本 (必須放在 body 最前面以避免畫面閃爍) -->
+    <script>
+        const DARK_DEFAULTS = { bg: '#0f172a', text: '#e2e8f0' };
+        const LIGHT_DEFAULTS = { bg: '#f8fafc', text: '#1e293b' };
+        function applyUserSettings() {
+            const theme = localStorage.getItem('site_theme') || 'dark';
+            const defaults = theme === 'light' ? LIGHT_DEFAULTS : DARK_DEFAULTS;
+            const bg = localStorage.getItem('site_bg') || defaults.bg;
+            const color = localStorage.getItem('site_color') || defaults.text;
+            const fsize = localStorage.getItem('site_fsize');
+            const ffamily = localStorage.getItem('site_ffamily');
+
+            document.documentElement.setAttribute('data-theme', theme);
+
+            [document.documentElement, document.body].forEach(el => {
+                el.style.setProperty('--bg-color', bg);
+                el.style.setProperty('--text-main', color);
+            });
+
+            if (fsize) document.documentElement.style.fontSize = fsize + 'px';
+            else document.documentElement.style.fontSize = '';
+            if (ffamily) document.body.style.fontFamily = ffamily;
+            else document.body.style.fontFamily = '';
+        }
+        applyUserSettings();
+    </script>
 
     <!-- 頂部導覽列（與全站共用樣式，選單由 island.js 以 posts.json 建立） -->
     <header class="navbar">
@@ -23,7 +101,13 @@
             <nav id="menu-container">
                 <span class="status-msg" style="padding:0;">載入中...</span>
             </nav>
-            <button class="mobile-toggle" id="mobile-toggle" aria-label="選單">☰</button>
+
+            <div class="nav-actions">
+                <button class="nav-btn" id="open-search-btn" title="搜尋文章"><i class="fa fa-search"></i></button>
+                <button class="nav-btn" id="open-settings-btn" title="網站外觀設定"><i class="fa fa-cog"></i></button>
+            </div>
+
+            <button class="mobile-toggle" id="mobile-toggle" aria-label="選單" style="margin-left: 15px;">☰</button>
         </div>
     </header>
 
@@ -38,6 +122,225 @@
         <button class="isl-panel-close" id="isl-panel-close" aria-label="關閉">&times;</button>
         <div class="isl-panel-body" id="isl-panel-body"></div>
     </aside>
+
+    <!-- ================= 模態框 (Modals) 區塊 ================= -->
+
+    <!-- 1. 搜尋模態框 -->
+    <div id="search-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="close-search-btn">&times;</button>
+            <h2 class="modal-title">搜尋文章</h2>
+            <div class="search-input-wrapper">
+                <i class="fa fa-search"></i>
+                <input type="text" id="search-input" placeholder="請輸入關鍵字 (如：阿郎, 故事)..." autocomplete="off">
+            </div>
+            <div id="search-results">
+                <div style="color: var(--text-muted); font-size: 0.95rem; text-align: center;">請在上方輸入關鍵字開始搜尋</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. 設定模態框 -->
+    <div id="settings-modal" class="modal-overlay">
+        <div class="modal-content">
+            <button class="modal-close" id="close-settings-btn">&times;</button>
+            <h2 class="modal-title">網站外觀設定</h2>
+
+            <div class="setting-group">
+                <label>色彩主題</label>
+                <div class="theme-switcher">
+                    <button class="theme-btn" data-theme="dark"><i class="fa fa-moon"></i> 深色模式</button>
+                    <button class="theme-btn" data-theme="light"><i class="fa fa-sun"></i> 淺色模式</button>
+                </div>
+            </div>
+
+            <div class="setting-group">
+                <label for="set-bg-color">背景顏色</label>
+                <input type="color" id="set-bg-color" value="#0f172a">
+            </div>
+
+            <div class="setting-group">
+                <label for="set-text-color">字體顏色</label>
+                <input type="color" id="set-text-color" value="#e2e8f0">
+            </div>
+
+            <div class="setting-group">
+                <label for="set-font-size">字體大小: <span id="font-size-val">16px</span></label>
+                <input type="range" id="set-font-size" min="14" max="24" value="16" step="1">
+            </div>
+
+            <div class="setting-group">
+                <label for="set-font-family">網站字型</label>
+                <select id="set-font-family">
+                    <option value="">預設 (系統字體)</option>
+                    <option value="'jf-openhuninn', sans-serif">粉圓體 (圓潤可愛)</option>
+                    <option value="'Iansui', serif">芫荽體 (硬筆手寫)</option>
+                </select>
+            </div>
+
+            <button class="reset-btn" id="reset-settings-btn">還原預設值</button>
+        </div>
+    </div>
+
+    <!-- ================= 搜尋與設定邏輯（與其他頁面相同；文章資料走 posts-loader 的 sessionStorage 快取） ================= -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            // ================= 搜尋功能與模態框邏輯 =================
+            // 文章資料等第一次打開搜尋視窗才載入：island.js 已先呼叫 loadPostsData()，
+            // 此時直接命中 sessionStorage 快取，不會重複抓 markdown
+            let allArticlesForSearch = [];
+            let searchDataLoaded = false;
+            function ensureSearchData() {
+                if (searchDataLoaded) return;
+                searchDataLoaded = true;
+                loadPostsData().then(data => {
+                    allArticlesForSearch = (data._posts || []).filter(
+                        p => p.title && p.file !== 'home' && p.file !== 'archives'
+                    );
+                    // 資料到位後，若使用者已輸入關鍵字，重新執行一次搜尋
+                    if (searchInput.value.trim() !== '') {
+                        searchInput.dispatchEvent(new Event('input'));
+                    }
+                }).catch(() => { searchDataLoaded = false; });
+            }
+
+            const searchModal = document.getElementById('search-modal');
+            const searchInput = document.getElementById('search-input');
+            const searchResults = document.getElementById('search-results');
+
+            document.getElementById('open-search-btn').addEventListener('click', () => {
+                ensureSearchData();
+                searchModal.style.display = 'flex';
+                searchInput.focus();
+            });
+
+            document.getElementById('close-search-btn').addEventListener('click', () => {
+                searchModal.style.display = 'none';
+            });
+
+            searchInput.addEventListener('input', function() {
+                const keyword = this.value.trim().toLowerCase();
+                searchResults.innerHTML = '';
+
+                if (keyword === '') {
+                    searchResults.innerHTML = '<div style="color: var(--text-muted); font-size: 0.95rem; text-align: center;">請在上方輸入關鍵字開始搜尋</div>';
+                    return;
+                }
+
+                const filtered = allArticlesForSearch.filter(post => {
+                    const titleMatch = post.title && post.title.toLowerCase().includes(keyword);
+                    const descMatch = post.description && post.description.toLowerCase().includes(keyword);
+                    return titleMatch || descMatch;
+                });
+
+                if (filtered.length === 0) {
+                    searchResults.innerHTML = '<div style="color: #ef4444; font-size: 0.95rem; text-align: center;">找不到符合的文章，請換個關鍵字試試。</div>';
+                    return;
+                }
+
+                filtered.forEach(post => {
+                    let dateStr = '';
+                    if (post.date) {
+                        let dObj = new Date(String(post.date).replace(/-/g, '/'));
+                        if (!isNaN(dObj.getTime())) dateStr = `${dObj.getFullYear()}-${String(dObj.getMonth()+1).padStart(2,'0')}-${String(dObj.getDate()).padStart(2,'0')} • `;
+                    }
+
+                    const div = document.createElement('div');
+                    div.className = 'search-result-item';
+                    div.innerHTML = `
+                        <a href="article.html?file=${post.file}" class="search-result-title">${post.title}</a>
+                        <div class="search-result-meta">${dateStr}${post.description ? post.description.substring(0, 40) + '...' : '點擊閱讀完整文章'}</div>
+                    `;
+                    searchResults.appendChild(div);
+                });
+            });
+
+            // ================= 個人化外觀設定邏輯 =================
+            const settingsModal = document.getElementById('settings-modal');
+            const bgColorInput = document.getElementById('set-bg-color');
+            const textColorInput = document.getElementById('set-text-color');
+            const fontSizeInput = document.getElementById('set-font-size');
+            const fontSizeVal = document.getElementById('font-size-val');
+            const fontFamilyInput = document.getElementById('set-font-family');
+
+            document.getElementById('open-settings-btn').addEventListener('click', () => {
+                const curTheme = localStorage.getItem('site_theme') || 'dark';
+                const curDefaults = curTheme === 'light' ? LIGHT_DEFAULTS : DARK_DEFAULTS;
+                bgColorInput.value = localStorage.getItem('site_bg') || curDefaults.bg;
+                textColorInput.value = localStorage.getItem('site_color') || curDefaults.text;
+                document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === curTheme));
+
+                fontSizeInput.value = localStorage.getItem('site_fsize') || '16';
+                fontSizeVal.textContent = fontSizeInput.value + 'px';
+
+                fontFamilyInput.value = localStorage.getItem('site_ffamily') || '';
+
+                settingsModal.style.display = 'flex';
+            });
+
+            document.getElementById('close-settings-btn').addEventListener('click', () => {
+                settingsModal.style.display = 'none';
+            });
+
+            bgColorInput.addEventListener('input', (e) => {
+                [document.documentElement, document.body].forEach(el => el.style.setProperty('--bg-color', e.target.value));
+                localStorage.setItem('site_bg', e.target.value);
+            });
+
+            textColorInput.addEventListener('input', (e) => {
+                [document.documentElement, document.body].forEach(el => el.style.setProperty('--text-main', e.target.value));
+                localStorage.setItem('site_color', e.target.value);
+            });
+
+            fontSizeInput.addEventListener('input', (e) => {
+                const size = e.target.value;
+                fontSizeVal.textContent = size + 'px';
+                document.documentElement.style.fontSize = size + 'px';
+                localStorage.setItem('site_fsize', size);
+            });
+
+            fontFamilyInput.addEventListener('change', (e) => {
+                const font = e.target.value;
+                document.body.style.fontFamily = font;
+                localStorage.setItem('site_ffamily', font);
+            });
+
+            document.querySelectorAll('.theme-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const theme = btn.dataset.theme;
+                    localStorage.setItem('site_theme', theme);
+                    localStorage.removeItem('site_bg');
+                    localStorage.removeItem('site_color');
+                    applyUserSettings();
+                    const defs = theme === 'light' ? LIGHT_DEFAULTS : DARK_DEFAULTS;
+                    bgColorInput.value = defs.bg;
+                    textColorInput.value = defs.text;
+                    document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === theme));
+                });
+            });
+
+            window.addEventListener('click', (e) => {
+                if (e.target === searchModal) searchModal.style.display = 'none';
+                if (e.target === settingsModal) settingsModal.style.display = 'none';
+            });
+
+            document.getElementById('reset-settings-btn').addEventListener('click', () => {
+                localStorage.removeItem('site_bg');
+                localStorage.removeItem('site_color');
+                localStorage.removeItem('site_fsize');
+                localStorage.removeItem('site_ffamily');
+                localStorage.removeItem('site_theme');
+                applyUserSettings();
+                bgColorInput.value = DARK_DEFAULTS.bg;
+                textColorInput.value = DARK_DEFAULTS.text;
+                fontSizeInput.value = '16';
+                fontSizeVal.textContent = '16px';
+                fontFamilyInput.value = '';
+                document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.theme === 'dark'));
+                settingsModal.style.display = 'none';
+            });
+        });
+    </script>
 
     <script src="island/island.js?v=20261118g"></script>
 </body>
