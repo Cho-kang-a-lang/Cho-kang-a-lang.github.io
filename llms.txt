@@ -279,6 +279,7 @@
 - [【台語語詞】85. 十全](https://cho-kang-a-lang.github.io/markdowns/gisu85.md)（2026-10-26）
 - [【台語語詞】86. Un-lun-khûn](https://cho-kang-a-lang.github.io/markdowns/gisu86.md)（2026-11-02）
 - [【台語語詞】87. Chùn-būn](https://cho-kang-a-lang.github.io/markdowns/gisu87.md)（2026-11-09）
+- [【台語語詞】88. 死懨懨](https://cho-kang-a-lang.github.io/markdowns/gisu88.md)（2026-11-16）
 - [【Ùi日語來ê台語詞】1. 計程車](https://cho-kang-a-lang.github.io/markdowns/gisujp1.md)（2026-08-13）
 - [【Ùi日語來ê台語詞】2. 機車](https://cho-kang-a-lang.github.io/markdowns/gisujp2.md)（2026-08-20）
 - [【Ùi日語來ê台語詞】3. 卡車](https://cho-kang-a-lang.github.io/markdowns/gisujp3.md)（2026-09-03）

@@ -1,0 +1,29 @@
+---
+title: 拍字田 Phah-jī-chhân
+date: 2026-12-04 10:00:00
+description: 拍台語、種新詞！用台日新辭書5000外詞做題庫ê拍字線頂ī
+tags:
+- Tâi-gí
+- 台語
+- 白話字
+- POJ
+- 拍字
+- 打字遊戲
+- 台日新辭書
+---
+
+<font size=5>拍台語、種新詞！Goán工作室ê拍字線頂ī「拍字田」！</font>
+<br>
+
+<font size=5>田裡ē生出台語詞，看漢字kah中文意思，kā伊ê白話字拍--出-來，to̍h ē-tàng kā詞收入去你ê收詞簿，koh thàn金幣！</font>
+<br>
+
+<font size=5>題庫是ùi《臺日新辭書》（1931）整理--出-來ê 5000外條台語詞。有3種sńg法：拍白話字（支援數字調，phah4-ji7抑是phah-ji7攏ē-sái）、看白話字拍漢字、kah免拍字ê揀答案模式——手機mā好sńg！</font>
+<br>
+
+<font size=5>詞ê長度ē-tàng家己揀，beh練1音節ê短詞抑是3音節ê長詞攏在你。有趣味ê朋友來sńg看māi ŏ͘！</font>
+<br>
+
+<iframe style="max-width:100%" src="../htmls/game_typing.html" width="800" height="640" frameborder="0" allowfullscreen></iframe>
+
+<small>想beh開大畫面？請直接前往：<a href="../htmls/game_typing.html" target="_blank">拍字田全螢幕</a></small>
