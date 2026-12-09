@@ -392,6 +392,10 @@
         {
           "title": "拍字做工",
           "file": "game_typing"
+        },
+        {
+          "title": "逐工臆詞",
+          "file": "game_guess"
         }
       ]
     },
