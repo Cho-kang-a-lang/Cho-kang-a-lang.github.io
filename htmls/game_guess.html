@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>逐工臆詞 Ta̍k-kang Ioh-sû</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:linear-gradient(180deg,#aee3f5 0%,#e2e7ec 38%,#c9ced5 100%);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  overflow-x:hidden;color:#33383f;
+}
+.wrap{width:100%;max-width:440px;padding:10px 12px 30px;}
+
+.titlebar{display:flex;align-items:center;justify-content:space-between;padding:14px 2px 4px;}
+.titlebar h1{font-size:1.35rem;font-weight:900;color:#b3541a;letter-spacing:1px;}
+.titlebar h1 small{display:block;font-size:0.72rem;font-weight:400;color:#5a6572;letter-spacing:0.5px;}
+.iconbtns{display:flex;gap:6px;}
+.iconbtn{
+  background:rgba(248,250,252,0.94);border:2px solid #b8c2cc;border-radius:10px;
+  width:38px;height:38px;font-size:1.05rem;cursor:pointer;line-height:1;
+}
+.iconbtn:active{transform:translateY(1px);}
+
+/* 題示卡 */
+.clue{
+  background:rgba(248,250,252,0.94);border:2px solid #b8c2cc;border-radius:14px;
+  padding:10px 14px;margin-top:8px;box-shadow:0 3px 0 rgba(70,85,100,0.25);
+}
+.clue .lab{font-size:0.78rem;font-weight:700;color:#e8903a;}
+.clue .mean{font-size:1.02rem;font-weight:900;margin-top:2px;line-height:1.5;}
+.clue .extra{font-size:0.85rem;color:#3a6ea5;font-weight:700;margin-top:4px;}
+
+/* 臆詞格 */
+.grid{margin-top:10px;display:flex;flex-direction:column;gap:7px;}
+.grow{display:grid;grid-template-columns:1fr 1fr;gap:7px;}
+.cell{
+  background:#7a828c;border:2px solid #626a74;border-radius:12px;
+  padding:7px 6px 8px;text-align:center;min-height:74px;
+  display:flex;flex-direction:column;justify-content:center;gap:5px;
+}
+.cell.empty{background:rgba(122,130,140,0.35);border-style:dashed;}
+.cell.empty .brick{font-size:1.1rem;opacity:0.5;}
+.cell .syl{font-size:1.15rem;font-weight:900;color:#f5f8fb;line-height:1.2;}
+.chips{display:flex;justify-content:center;gap:4px;}
+.chip{
+  min-width:30px;padding:3px 6px;border-radius:7px;font-size:0.82rem;font-weight:900;
+  background:#9aa2ab;color:#fff;line-height:1.3;
+}
+.chip.g{background:#5c9e4a;}
+.chip.y{background:#e3b321;color:#4a3a00;}
+.chip.x{background:#5f666e;color:#c9ced5;}
+.chiplabels{display:flex;justify-content:center;gap:4px;margin-top:1px;}
+.chiplabel{min-width:30px;font-size:0.58rem;color:#d4dae1;}
+
+/* 輸入 */
+.inputrow{display:flex;gap:8px;margin-top:12px;}
+#answer{
+  flex:1;border:3px solid #b8c2cc;border-radius:14px;padding:12px 14px;font-family:inherit;
+  font-size:1.05rem;outline:none;background:#fbfcfd;color:#33383f;min-width:0;
+}
+#answer:focus{border-color:#3a6ea5;}
+#answer.err{animation:shake 0.3s;border-color:#d9534f;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+#submit{
+  background:#e8903a;border:none;border-bottom:4px solid #b56a20;border-radius:14px;
+  padding:0 18px;font-family:inherit;font-size:1rem;font-weight:900;color:#fff;cursor:pointer;
+}
+#submit:active{transform:translateY(2px);border-bottom-width:2px;}
+.note{font-size:0.74rem;color:#5a6572;margin-top:8px;text-align:center;line-height:1.6;}
+
+/* 結果卡 */
+.result{
+  display:none;background:rgba(248,250,252,0.96);border:2px solid #b8c2cc;border-radius:16px;
+  padding:14px;margin-top:12px;text-align:center;box-shadow:0 4px 0 rgba(70,85,100,0.25);
+}
+.result.show{display:block;}
+.result .big{font-size:1.15rem;font-weight:900;color:#b3541a;}
+.result .word{font-size:1.5rem;font-weight:900;margin-top:6px;}
+.result .poj{font-size:1.05rem;color:#3a6ea5;font-weight:700;}
+.result .mean{font-size:0.9rem;color:#5a6572;margin-top:4px;line-height:1.6;}
+.result a{color:#3a6ea5;font-size:0.88rem;font-weight:700;}
+.sharebtn{
+  display:block;width:100%;margin-top:12px;background:#3a6ea5;border:none;border-bottom:4px solid #2d5680;
+  border-radius:14px;padding:12px;font-family:inherit;font-size:1.05rem;font-weight:900;color:#fff;
+  cursor:pointer;letter-spacing:2px;
+}
+.sharebtn:active{transform:translateY(2px);border-bottom-width:2px;}
+
+/* 覆蓋層（規則／成績） */
+.overlay{
+  display:none;position:fixed;inset:0;background:rgba(44,50,58,0.55);z-index:40;
+  align-items:center;justify-content:center;padding:18px;
+}
+.overlay.show{display:flex;}
+.modal{
+  background:#fbfcfd;border-radius:18px;max-width:400px;width:100%;max-height:82vh;overflow-y:auto;
+  padding:18px;border:2px solid #b8c2cc;
+}
+.modal h2{font-size:1.05rem;font-weight:900;color:#b3541a;margin-bottom:10px;}
+.modal p{font-size:0.88rem;line-height:1.75;margin-bottom:8px;}
+.modal .closebtn{
+  display:block;width:100%;margin-top:10px;background:#e8903a;border:none;border-bottom:4px solid #b56a20;
+  border-radius:12px;padding:10px;font-family:inherit;font-size:0.95rem;font-weight:900;color:#fff;cursor:pointer;
+}
+.demo{display:flex;gap:4px;align-items:center;margin:4px 0 8px;}
+.statgrid{display:flex;justify-content:space-around;text-align:center;margin:10px 0;}
+.statgrid .num{font-size:1.5rem;font-weight:900;color:#b3541a;}
+.statgrid .lbl{font-size:0.7rem;color:#5a6572;}
+.distrow{display:flex;align-items:center;gap:6px;margin-bottom:4px;font-size:0.8rem;}
+.distrow>span:first-child{flex:none;width:40px;white-space:nowrap;}
+.distbar{background:#3a6ea5;color:#fff;border-radius:5px;padding:1px 7px;min-width:20px;font-weight:700;text-align:right;font-size:0.78rem;}
+
+.toast{
+  position:fixed;left:50%;bottom:86px;transform:translateX(-50%);
+  background:rgba(44,50,58,0.92);color:#f5f8fb;border-radius:12px;padding:10px 16px;
+  font-size:0.9rem;line-height:1.6;max-width:90%;text-align:center;opacity:0;pointer-events:none;
+  transition:opacity .25s;z-index:50;
+}
+.toast.show{opacity:1;}
+.credit{font-size:0.72rem;color:#7a8491;text-align:center;margin-top:16px;line-height:1.6;}
+.credit a{color:#3a6ea5;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="titlebar">
+    <h1>🏗️ 逐工臆詞<small>Ta̍k-kang Ioh-sû</small></h1>
+    <div class="iconbtns">
+      <button class="iconbtn" id="rulebtn" title="按怎sńg">❓</button>
+      <button class="iconbtn" id="statbtn" title="我ê成績">📊</button>
+    </div>
+  </div>
+
+  <div class="clue">
+    <div class="lab">🔨 今仔日ê詞（2音節）‧意思是：</div>
+    <div class="mean" id="clue-mean">題目teh載入……</div>
+    <div class="extra" id="clue-extra" style="display:none;"></div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="inputrow" id="inputrow">
+    <input id="answer" type="text" placeholder="拍白話字，像 ho2-sim" autocomplete="off" autocapitalize="off" spellcheck="false">
+    <button id="submit">臆！</button>
+  </div>
+  <div class="note" id="note">數字調（ho2-sim）、調符（hó-sim）攏ē-sái；臆2音節，音節愛是台語實有ê音</div>
+
+  <div class="result" id="result">
+    <div class="big" id="res-title"></div>
+    <div class="word"><span id="res-kanji"></span> <span class="poj" id="res-poj"></span></div>
+    <div class="mean" id="res-mean"></div>
+    <div style="margin-top:8px;"><a id="res-link" href="https://taijit-sinsusu.pages.dev/" target="_blank">去《臺日新辭書》查這條 →</a></div>
+    <button class="sharebtn" id="sharebtn">分享成績</button>
+    <div class="note">明仔載koh來臆一个新ê詞！</div>
+  </div>
+
+  <div class="credit">
+    題庫：<a href="https://taijit-sinsusu.pages.dev/" target="_blank">《臺日新辭書》</a>（1931）台語詞<br>
+    做工仔人台語工作室 ✕ 逐工一題，全站仝一題
+  </div>
+</div>
+
+<!-- 規則 -->
+<div class="overlay" id="rule-ov">
+  <div class="modal">
+    <h2>按怎sńg？</h2>
+    <p>逐工一个<b>2音節ê台語詞</b>，看中文意思，用白話字kā伊臆--出-來，上濟臆 <b>6 pái</b>。</p>
+    <p>逐pái臆了，每一个音節ê<b>聲母、韻母、聲調</b>會分開kā你報：</p>
+    <div class="demo"><span class="chip g">h</span><span style="font-size:0.82rem;">綠色＝這格著--矣</span></div>
+    <div class="demo"><span class="chip y">ong</span><span style="font-size:0.82rem;">黃色＝有這个音，毋過tī另外彼个音節</span></div>
+    <div class="demo"><span class="chip x">5</span><span style="font-size:0.82rem;">烏灰＝這个詞內底無這个音</span></div>
+    <p>輸入支援數字調（<b>ho2-sim</b>）、調符（<b>hó-sim</b>）、透濫嘛ē-sái；無拍調號就當做第1調（ptkh結尾做第4調）。</p>
+    <p>臆ê詞免一定tī辭書內底，毋過逐个音節愛是白話字實有ê音節。若拄好臆著辭書內ê詞，會順紲kā彼个詞ê意思報你知——臆毋著嘛是teh學新詞！臆3 pái猶未著，會koh送你一字漢字提示。</p>
+    <button class="closebtn" data-close="rule-ov">知影--矣，開工！</button>
+  </div>
+</div>
+
+<!-- 成績 -->
+<div class="overlay" id="stat-ov">
+  <div class="modal">
+    <h2>📊 我ê成績</h2>
+    <div class="statgrid">
+      <div><div class="num" id="st-played">0</div><div class="lbl">臆過題數</div></div>
+      <div><div class="num" id="st-rate">0%</div><div class="lbl">臆著率</div></div>
+      <div><div class="num" id="st-streak">0</div><div class="lbl">連紲工數</div></div>
+      <div><div class="num" id="st-max">0</div><div class="lbl">上長連紲</div></div>
+    </div>
+    <div id="st-dist"></div>
+    <button class="closebtn" data-close="stat-ov">關起來</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+    'use strict';
+    const MAXG = 6, SAVE_KEY = 'iohsu_v1';
+    const SITE_URL = 'https://cho-kang-a-lang.github.io/article.html?file=game_guess';
+
+    // ===== POJ 正規化（kah 拍字做工仝一套） =====
+    function normPA(s) {
+        return String(s).toLowerCase().trim().replace(/\s+/g, '-').split('-')
+            .filter(Boolean).map(function (syl) {
+                const letters = syl.replace(/[0-9]/g, '');
+                const digits = syl.replace(/[^0-9]/g, '');
+                let tone = digits ? digits.charAt(digits.length - 1) : '';
+                if (!tone) tone = /[ptkh]$/.test(letters) ? '4' : '1';
+                return letters + tone;
+            }).join('-');
+    }
+    const TONE_MARKS = { '́': '2', '̀': '3', '̂': '5', '̄': '7', '̍': '8', '̆': '9' };
+    function diaToAscii(s) {
+        return String(s).normalize('NFD')
+            .replace(/ⁿ/gi, 'nn')
+            .replace(/͘/g, 'o')
+            .replace(/[́̀̂̄̍̆]/g, m => TONE_MARKS[m])
+            .replace(/[̀-ͯ]/g, '');
+    }
+
+    // ===== 音節拆做 聲母／韻母／聲調 =====
+    const INITIALS = ['chh', 'ch', 'ph', 'th', 'kh', 'ng', 'p', 'b', 'm', 't', 'n', 'l', 'k', 'g', 'h', 'j', 's'];
+    function sylParts(syl) { // 'hong7' → {i:'h', f:'ong', t:'7'}
+        const m = syl.match(/[0-9]/);
+        const t = m ? m[0] : '1';
+        const body = syl.replace(/[0-9]/g, '');
+        for (let k = 0; k < INITIALS.length; k++) {
+            const ini = INITIALS[k];
+            // 聲母食了賰空--ê（像 m7、ng5 成音節鼻音）就算做韻母
+            if (body.indexOf(ini) === 0 && body.length > ini.length)
+                return { i: ini, f: body.slice(ini.length), t: t };
+        }
+        return { i: '', f: body, t: t };
+    }
+    function wordParts(norm) { return norm.split('-').map(sylParts); }
+
+    // 一款部件（i／f／t）tī 2个音節位ê判定：g＝著、y＝走位、x＝無
+    function judge(aP, gP, key) {
+        const res = ['x', 'x'], avail = [];
+        for (let i = 0; i < 2; i++) {
+            if (gP[i][key] === aP[i][key]) res[i] = 'g'; else avail.push(aP[i][key]);
+        }
+        for (let i = 0; i < 2; i++) {
+            if (res[i] !== 'x') continue;
+            const j = avail.indexOf(gP[i][key]);
+            if (j > -1) { res[i] = 'y'; avail.splice(j, 1); }
+        }
+        return res;
+    }
+
+    // ===== 存檔 =====
+    function load() {
+        try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch (e) { return {}; }
+    }
+    function persist() {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(SV)); } catch (e) { /* 忽略 */ }
+    }
+    const SV = load();
+    SV.stats = SV.stats || { played: 0, wins: 0, streak: 0, maxStreak: 0, lastWinDay: -9, dist: [0, 0, 0, 0, 0, 0] };
+
+    // ===== 工具 =====
+    const $ = id => document.getElementById(id);
+    let toastT = null;
+    function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg; el.classList.add('show');
+        clearTimeout(toastT);
+        toastT = setTimeout(() => el.classList.remove('show'), 1800);
+    }
+
+    // ===== 題目 =====
+    const now = new Date();
+    const dayNum = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+    const d0 = new Date(2026, 11, 9); // 上線日＝第1題
+    const LAUNCH = Math.floor((d0.getTime() - d0.getTimezoneOffset() * 60000) / 86400000);
+    const puzzleNo = dayNum - LAUNCH + 1;
+
+    let ANS = null, ansNorm = '', ansParts = null, guessMap = null, rows = [], done = false, win = false;
+    const SYL_SET = Object.create(null), SYL_PRETTY = Object.create(null);
+
+    fetch('game_typing_bank.json')
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(data => {
+            // 收集全辭書ê合法音節（臆ê詞免tī辭書內，毋過音節愛是台語實有--ê）
+            // kah 逐音節ê調符顯示法；2音節詞做臆測對照表
+            const two = [];
+            guessMap = Object.create(null);
+            data.entries.forEach(e => {
+                const norm = normPA(e[2]);
+                const syls = norm.split('-');
+                const pretty = String(e[1]).split(/[-\s]+/);
+                syls.forEach((s, k) => {
+                    SYL_SET[s] = 1;
+                    if (!SYL_PRETTY[s] && pretty.length === syls.length) SYL_PRETTY[s] = pretty[k];
+                });
+                if (syls.length !== 2) return;
+                two.push([e, norm]);
+                if (!guessMap[norm]) guessMap[norm] = e;
+            });
+            // 答案池：koh篩「常用度」——釋義短、無括號註解、漢字拄好2字
+            // 中譯kah詞本身仝字（含異體字：虚字／虛字）ê嘛排除，免送分
+            const VAR_MAP = { '脚': '腳', '戸': '戶', '囘': '回', '産': '產', '隷': '隸', '戱': '戲', '貎': '貌', '効': '效', '兇': '凶', '虚': '虛', '冐': '冒', '托': '託', '辨': '辦', '炮': '砲', '份': '分', '煙': '菸', '汚': '汙', '𤍠': '熱', '𮎰': '荒' };
+            const foldVar = s => Array.from(s).map(c => VAR_MAP[c] || c).join('');
+            const pool = two.filter(([e]) => {
+                const m = e[3].replace(/。$/, '');
+                return m.length <= 8 && !/[（）、；,，=＝〔〕…?？!！~～:：]/.test(m) &&
+                    e[0].length === 2 && foldVar(m) !== foldVar(e[0]);
+            });
+            const n = pool.length;
+            if (!n) throw new Error('empty pool');
+            function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+            let step = 1811 % n || 1;
+            while (gcd(step, n) !== 1) step++;
+            const picked = pool[((dayNum % n) * step) % n];
+            ANS = picked[0]; ansNorm = picked[1]; ansParts = wordParts(ansNorm);
+
+            // 重整今仔日ê進度
+            if (SV.board && SV.board.day === dayNum) {
+                rows = SV.board.rows || [];
+                done = !!SV.board.done; win = !!SV.board.win;
+            } else {
+                SV.board = { day: dayNum, rows: [], done: false, win: false };
+                rows = SV.board.rows;
+                persist();
+            }
+            $('clue-mean').textContent = ANS[3].replace(/。$/, '');
+            renderAll();
+            if (!SV.seen) { $('rule-ov').classList.add('show'); SV.seen = 1; persist(); }
+        })
+        .catch(() => { $('clue-mean').textContent = '題庫載入無成功，請重新整理看māi。'; });
+
+    // ===== 畫面 =====
+    function cellHTML(prettySyl, parts, marks) {
+        const seg = (val, cls) => '<span class="chip ' + cls + '">' + (val || '–') + '</span>';
+        return '<div class="cell">' +
+            '<div class="syl">' + prettySyl + '</div>' +
+            '<div class="chips">' + seg(parts.i, marks.i) + seg(parts.f, marks.f) + seg(parts.t, marks.t) + '</div>' +
+            '<div class="chiplabels"><span class="chiplabel">聲</span><span class="chiplabel">韻</span><span class="chiplabel">調</span></div>' +
+            '</div>';
+    }
+    function renderAll() {
+        const grid = $('grid');
+        let html = '';
+        rows.forEach(norm => {
+            const syls = norm.split('-');
+            const gP = wordParts(norm);
+            const mi = judge(ansParts, gP, 'i'), mf = judge(ansParts, gP, 'f'), mt = judge(ansParts, gP, 't');
+            const pretty = syls.map(s => SYL_PRETTY[s] || s);
+            html += '<div class="grow">' +
+                cellHTML(pretty[0], gP[0], { i: mi[0], f: mf[0], t: mt[0] }) +
+                cellHTML(pretty[1] || '', gP[1], { i: mi[1], f: mf[1], t: mt[1] }) +
+                '</div>';
+        });
+        for (let r = rows.length; r < MAXG; r++) {
+            html += '<div class="grow">' +
+                '<div class="cell empty"><div class="brick">🧱</div></div>' +
+                '<div class="cell empty"><div class="brick">🧱</div></div></div>';
+        }
+        grid.innerHTML = html;
+        // 漢字提示：臆3 pái猶未著
+        if (!win && rows.length >= 3 && ANS) {
+            $('clue-extra').textContent = '🪧 漢字提示：' + ANS[0].charAt(0) + '□';
+            $('clue-extra').style.display = '';
+        }
+        if (done) finishUI();
+    }
+    function finishUI() {
+        $('inputrow').style.display = 'none';
+        $('note').style.display = 'none';
+        $('res-title').textContent = win ? '🎉 臆著--矣！（' + rows.length + '/' + MAXG + '）' : '😮 無要緊，明仔載koh來！';
+        $('res-kanji').textContent = ANS[0];
+        $('res-poj').textContent = ANS[1];
+        $('res-mean').textContent = ANS[3];
+        $('res-link').href = 'https://taijit-sinsusu.pages.dev/?q=' + encodeURIComponent(ANS[0]);
+        $('result').classList.add('show');
+    }
+
+    // ===== 臆 =====
+    function submitGuess() {
+        if (done || !ANS) return;
+        const raw = $('answer').value.trim();
+        if (!raw) return;
+        const norm = normPA(diaToAscii(raw));
+        const inEl = $('answer');
+        function bad(msg) {
+            toast(msg);
+            inEl.classList.remove('err'); void inEl.offsetWidth; inEl.classList.add('err');
+        }
+        const syls = norm.split('-');
+        if (syls.length !== 2) { bad('愛臆2音節ê詞，像 ho2-sim'); return; }
+        const badSyl = syls.find(s => !SYL_SET[s]);
+        if (badSyl) { bad('「' + badSyl + '」毋是白話字實有ê音節，koh試看māi'); return; }
+        if (rows.indexOf(norm) > -1) { bad('這个詞臆--過-矣'); return; }
+        rows.push(norm);
+        inEl.value = '';
+        // 拄好臆著辭書內ê詞：順紲kā意思報你知
+        if (norm !== ansNorm && guessMap[norm])
+            toast('📖 ' + guessMap[norm][0] + ' ' + guessMap[norm][1] + '＝' + guessMap[norm][3].replace(/。$/, ''));
+        if (norm === ansNorm) { win = true; done = true; }
+        else if (rows.length >= MAXG) { done = true; }
+        SV.board.rows = rows; SV.board.done = done; SV.board.win = win;
+        if (done) {
+            const st = SV.stats;
+            st.played++;
+            if (win) {
+                st.wins++;
+                st.dist[rows.length - 1]++;
+                st.streak = (st.lastWinDay === dayNum - 1) ? st.streak + 1 : 1;
+                st.lastWinDay = dayNum;
+                if (st.streak > st.maxStreak) st.maxStreak = st.streak;
+            } else {
+                st.streak = 0;
+            }
+        }
+        persist();
+        renderAll();
+    }
+    $('submit').addEventListener('click', submitGuess);
+    $('answer').addEventListener('keydown', e => { if (e.key === 'Enter') submitGuess(); });
+
+    // ===== 分享 =====
+    const SQ = { g: '🟩', y: '🟨', x: '⬛' };
+    function shareText() {
+        let t = '逐工臆詞 #' + puzzleNo + ' ' + (win ? rows.length : 'X') + '/' + MAXG + '\n';
+        rows.forEach(norm => {
+            const gP = wordParts(norm);
+            const mi = judge(ansParts, gP, 'i'), mf = judge(ansParts, gP, 'f'), mt = judge(ansParts, gP, 't');
+            t += SQ[mi[0]] + SQ[mf[0]] + SQ[mt[0]] + '｜' + SQ[mi[1]] + SQ[mf[1]] + SQ[mt[1]] + '\n';
+        });
+        t += SITE_URL;
+        return t;
+    }
+    function fallbackShare(t) {
+        let ta = $('share-ta');
+        if (!ta) {
+            ta = document.createElement('textarea');
+            ta.id = 'share-ta'; ta.readOnly = true; ta.rows = rows.length + 2;
+            ta.style.cssText = 'width:100%;margin-top:10px;border:2px solid #b8c2cc;border-radius:10px;padding:8px;font-family:inherit;font-size:0.85rem;line-height:1.5;resize:none;';
+            $('result').insertBefore(ta, $('sharebtn').nextSibling);
+        }
+        ta.value = t; ta.focus(); ta.select();
+        let ok = false;
+        try { ok = document.execCommand('copy'); } catch (e) { /* 忽略 */ }
+        toast(ok ? '成績複製好--矣，緊去分享！' : '請家己kā頂面ê文字複製落去');
+    }
+    $('sharebtn').addEventListener('click', () => {
+        const t = shareText();
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(t)
+                .then(() => toast('成績複製好--矣，緊去分享！'))
+                .catch(() => fallbackShare(t));
+        } else {
+            fallbackShare(t);
+        }
+    });
+
+    // ===== 規則／成績 =====
+    $('rulebtn').addEventListener('click', () => $('rule-ov').classList.add('show'));
+    $('statbtn').addEventListener('click', () => { renderStats(); $('stat-ov').classList.add('show'); });
+    document.querySelectorAll('[data-close]').forEach(b =>
+        b.addEventListener('click', () => $(b.getAttribute('data-close')).classList.remove('show')));
+    document.querySelectorAll('.overlay').forEach(ov =>
+        ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('show'); }));
+    function renderStats() {
+        const st = SV.stats;
+        $('st-played').textContent = st.played;
+        $('st-rate').textContent = st.played ? Math.round(st.wins * 100 / st.played) + '%' : '0%';
+        $('st-streak').textContent = st.streak;
+        $('st-max').textContent = st.maxStreak;
+        const mx = Math.max.apply(null, st.dist.concat([1]));
+        $('st-dist').innerHTML = st.dist.map((c, i) =>
+            '<div class="distrow"><span>' + (i + 1) + ' pái</span>' +
+            '<div class="distbar" style="width:' + Math.max(10, Math.round(c * 100 / mx)) + '%;">' + c + '</div></div>'
+        ).join('');
+    }
+})();
+</script>
+</body>
+</html>
