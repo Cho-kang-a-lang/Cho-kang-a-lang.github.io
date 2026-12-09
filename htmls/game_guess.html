@@ -303,9 +303,13 @@ body{
                 if (!guessMap[norm]) guessMap[norm] = e;
             });
             // 答案池：koh篩「常用度」——釋義短、無括號註解、漢字拄好2字
+            // 中譯kah詞本身仝字（含異體字：虚字／虛字）ê嘛排除，免送分
+            const VAR_MAP = { '脚': '腳', '戸': '戶', '囘': '回', '産': '產', '隷': '隸', '戱': '戲', '貎': '貌', '効': '效', '兇': '凶', '虚': '虛', '冐': '冒', '托': '託', '辨': '辦', '炮': '砲', '份': '分', '煙': '菸', '汚': '汙', '𤍠': '熱', '𮎰': '荒' };
+            const foldVar = s => Array.from(s).map(c => VAR_MAP[c] || c).join('');
             const pool = two.filter(([e]) => {
                 const m = e[3].replace(/。$/, '');
-                return m.length <= 8 && !/[（）、；,，=＝〔〕…?？!！~～:：]/.test(m) && e[0].length === 2;
+                return m.length <= 8 && !/[（）、；,，=＝〔〕…?？!！~～:：]/.test(m) &&
+                    e[0].length === 2 && foldVar(m) !== foldVar(e[0]);
             });
             const n = pool.length;
             if (!n) throw new Error('empty pool');
