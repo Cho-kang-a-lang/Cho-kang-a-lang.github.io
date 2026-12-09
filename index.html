@@ -211,6 +211,18 @@
         .social-btn { width: 44px; height: 44px; border-radius: 50%; background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; transition: background 0.2s; }
         .social-btn:hover { background: rgba(255,255,255,0.25); }
 
+        /* === 每日一詞 === */
+        .daily-word { background: var(--bg-color); padding: 20px 5% 0; }
+        .daily-word-inner { max-width: 1100px; margin: 0 auto; background: var(--white); border: 1px solid var(--border-color); border-left: 5px solid #e8903a; border-radius: 12px; padding: 16px 22px; display: flex; align-items: center; gap: 20px; flex-wrap: wrap; box-shadow: var(--shadow-md); }
+        .daily-word-label { font-size: 0.82rem; font-weight: 800; color: #e8903a; letter-spacing: 1px; white-space: nowrap; line-height: 1.5; }
+        .daily-word-label .poj-small { display: block; font-weight: 400; font-size: 0.72rem; color: var(--text-muted); letter-spacing: 0.5px; }
+        .daily-word-body { flex: 1; min-width: 220px; }
+        .daily-word-kanji { font-size: 1.6rem; font-weight: 900; color: var(--text-main); }
+        .daily-word-poj { font-size: 1.05rem; color: var(--primary-color); font-weight: 700; margin-left: 10px; }
+        .daily-word-mean { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-top: 2px; }
+        .daily-word-link { font-size: 0.88rem; font-weight: 700; color: var(--primary-color); white-space: nowrap; }
+        .daily-word-link:hover { text-decoration: underline; }
+
         /* RWD */
         @media (max-width: 900px) {
             .home-hero h1 { font-size: 2.4rem; }
@@ -282,6 +294,21 @@
             <button class="mobile-toggle" id="mobile-toggle" style="margin-left: 15px;">☰</button>
         </div>
     </header>
+
+    <!-- 每日一詞（題庫載入後才顯示；載入失敗不影響首頁） -->
+    <section class="daily-word" id="daily-word" style="display:none;">
+        <div class="daily-word-inner">
+            <div class="daily-word-label">📅 Ta̍k-kang 1 tè sû<span class="poj-small">每日一詞</span></div>
+            <div class="daily-word-body">
+                <div>
+                    <span class="daily-word-kanji" id="dw-kanji"></span>
+                    <span class="daily-word-poj" id="dw-poj"></span>
+                </div>
+                <div class="daily-word-mean" id="dw-mean"></div>
+            </div>
+            <a class="daily-word-link" href="article.html?file=game_typing">🏗️ 來「拍字做工」收詞 →</a>
+        </div>
+    </section>
 
     <!-- Hero 主視覺 -->
     <section class="home-hero">
@@ -842,6 +869,44 @@
                 settingsModal.style.display = 'none';
             });
         });
+    </script>
+    <!-- 每日一詞：逐工固定一詞，行過規本題庫攏袂重複 -->
+    <script>
+        (function () {
+            'use strict';
+            var CACHE_KEY = 'daily_word_v1';
+            var box = document.getElementById('daily-word');
+            if (!box) return;
+            // 本地日期ê「天數編號」：同一工攏仝一个數，換日才變
+            var now = new Date();
+            var dayNum = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+            function render(w) {
+                document.getElementById('dw-kanji').textContent = w.kanji;
+                document.getElementById('dw-poj').textContent = w.poj;
+                document.getElementById('dw-mean').textContent = w.mean;
+                box.style.display = '';
+            }
+            // 今仔日已經抽--過：免閣抓題庫
+            try {
+                var c = JSON.parse(localStorage.getItem(CACHE_KEY));
+                if (c && c.day === dayNum && c.kanji) { render(c); return; }
+            } catch (e) { /* 壞檔就重抓 */ }
+            fetch('htmls/game_typing_bank.json')
+                .then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+                .then(function (data) {
+                    var n = data.entries.length;
+                    if (!n) return;
+                    // 用kah題庫數互質ê步長行過全部ê詞：n 工內逐工攏無仝
+                    function gcd(a, b) { return b ? gcd(b, a % b) : a; }
+                    var step = 2749 % n || 1;
+                    while (gcd(step, n) !== 1) step++;
+                    var e = data.entries[((dayNum % n) * step) % n];
+                    var w = { day: dayNum, kanji: e[0], poj: e[1], mean: e[3].replace(/。$/, '') };
+                    try { localStorage.setItem(CACHE_KEY, JSON.stringify(w)); } catch (e2) { /* 忽略 */ }
+                    render(w);
+                })
+                .catch(function () { /* 載入失敗就莫顯示 */ });
+        })();
     </script>
 </body>
 </html>

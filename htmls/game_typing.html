@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>拍字做工 Phah-jī Chò-kang</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:linear-gradient(180deg,#aee3f5 0%,#e2e7ec 38%,#c9ced5 100%);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  overflow-x:hidden;color:#33383f;
+}
+.wrap{width:100%;max-width:440px;padding:10px 12px 30px;}
+
+/* ===== 起始畫面 ===== */
+.title-card{text-align:center;padding:26px 10px 10px;}
+.title-card h1{font-size:2rem;font-weight:900;color:#b3541a;letter-spacing:2px;}
+.title-card .sub{font-size:0.95rem;color:#5a6572;margin-top:4px;}
+.title-card .bank{font-size:0.8rem;color:#7a8491;margin-top:8px;}
+.panel{
+  background:rgba(248,250,252,0.94);border:2px solid #b8c2cc;border-radius:18px;
+  padding:16px;margin-top:14px;box-shadow:0 4px 0 rgba(70,85,100,0.25);
+}
+.panel h2{font-size:0.95rem;color:#5a6572;margin-bottom:10px;}
+.optrow{display:flex;gap:8px;flex-wrap:wrap;}
+.optbtn{
+  flex:1;min-width:30%;background:#fff;border:2px solid #b8c2cc;border-radius:12px;
+  padding:10px 6px;font-family:inherit;font-size:0.9rem;font-weight:700;color:#5a6572;
+  cursor:pointer;transition:all .15s;text-align:center;line-height:1.35;
+}
+.optbtn small{display:block;font-weight:400;font-size:0.72rem;color:#8b95a1;margin-top:2px;}
+.optbtn.on{background:#3a6ea5;border-color:#2d5680;color:#fff;}
+.optbtn.on small{color:#d6e6f5;}
+.bigbtn{
+  display:block;width:100%;margin-top:16px;background:#e8903a;border:none;border-bottom:4px solid #b56a20;
+  border-radius:14px;padding:14px;font-family:inherit;font-size:1.15rem;font-weight:900;color:#fff;
+  cursor:pointer;letter-spacing:4px;
+}
+.bigbtn:active{transform:translateY(2px);border-bottom-width:2px;}
+.statrow{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:0.95rem;font-weight:700;color:#5a6572;}
+.linkbtn{background:none;border:none;color:#3a6ea5;font-family:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;text-decoration:underline;margin-top:12px;}
+.credit{font-size:0.72rem;color:#7a8491;text-align:center;margin-top:16px;line-height:1.6;}
+
+/* ===== 遊戲畫面 ===== */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px;}
+.pill{background:rgba(248,250,252,0.94);border:2px solid #b8c2cc;border-radius:999px;padding:5px 12px;font-size:0.88rem;font-weight:700;color:#5a6572;}
+.backbtn{background:none;border:2px solid #7a8491;border-radius:999px;padding:5px 12px;font-family:inherit;font-size:0.82rem;font-weight:700;color:#5a6572;cursor:pointer;}
+.field{
+  display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;
+  background:rgba(108,117,125,0.18);border-radius:18px;padding:12px;
+}
+.plot{
+  position:relative;background:#7a828c;border-radius:12px;padding:10px 8px 12px;
+  border:2px solid #626a74;box-shadow:0 5px 0 #4e555e;cursor:pointer;
+  min-height:92px;display:flex;flex-direction:column;justify-content:center;text-align:center;
+  transition:transform .12s;
+}
+.plot .soil{position:absolute;left:8px;top:6px;font-size:0.8rem;opacity:0.9;}
+.plot .word{font-size:1.25rem;font-weight:900;color:#f5f8fb;line-height:1.3;word-break:break-all;}
+.plot .meaning{font-size:0.72rem;color:#d4dae1;margin-top:5px;line-height:1.45;}
+.plot.sel{transform:translateY(2px);box-shadow:0 3px 0 #4e555e;outline:3px solid #ffd766;}
+.plot.done{background:#a85b3e;border-color:#8c4a31;box-shadow:0 5px 0 #703a26;}
+.plot.done .word{color:#fff;}
+.plot .pop{
+  position:absolute;left:50%;top:-6px;transform:translateX(-50%);
+  font-size:1rem;font-weight:900;color:#e8903a;text-shadow:0 1px 0 #fff;
+  animation:pop 0.9s ease forwards;pointer-events:none;white-space:nowrap;
+}
+@keyframes pop{0%{opacity:0;transform:translate(-50%,6px);}25%{opacity:1;}100%{opacity:0;transform:translate(-50%,-26px);}}
+.inputrow{display:flex;gap:8px;margin-top:12px;}
+#answer{
+  flex:1;border:3px solid #b8c2cc;border-radius:14px;padding:12px 14px;font-family:inherit;
+  font-size:1.05rem;outline:none;background:#fbfcfd;color:#33383f;min-width:0;
+}
+#answer:focus{border-color:#3a6ea5;}
+#answer.err{animation:shake 0.3s;border-color:#d9534f;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+#submit{
+  background:#3a6ea5;border:none;border-bottom:4px solid #2d5680;border-radius:14px;
+  padding:0 18px;font-family:inherit;font-size:1rem;font-weight:900;color:#fff;cursor:pointer;
+}
+#submit:active{transform:translateY(2px);border-bottom-width:2px;}
+.hint{font-size:0.74rem;color:#5a6572;margin-top:8px;text-align:center;line-height:1.6;}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.choice{
+  background:#fbfcfd;border:2px solid #b8c2cc;border-radius:12px;padding:12px 8px;
+  font-family:inherit;font-size:1.02rem;font-weight:700;color:#33383f;cursor:pointer;
+}
+.choice:active{transform:translateY(1px);}
+.choice.bad{background:#f6d7d6;border-color:#d9534f;animation:shake 0.3s;}
+.choice.off{opacity:0.3;pointer-events:none;}
+.toolrow{display:flex;gap:8px;margin-top:10px;}
+.toolbtn{
+  flex:1;background:#fbfcfd;border:2px solid #b8c2cc;border-radius:12px;
+  padding:9px 6px;font-family:inherit;font-size:0.86rem;font-weight:700;color:#5a6572;cursor:pointer;
+}
+.toolbtn:active{transform:translateY(1px);}
+.plot .hintmk{margin-top:5px;font-size:0.9rem;font-weight:900;color:#ffd766;}
+.toast{
+  position:fixed;left:50%;bottom:86px;transform:translateX(-50%);
+  background:rgba(44,50,58,0.92);color:#f5f8fb;border-radius:12px;padding:10px 16px;
+  font-size:0.9rem;line-height:1.6;max-width:90%;text-align:center;opacity:0;pointer-events:none;
+  transition:opacity .25s;z-index:50;
+}
+.toast.show{opacity:1;}
+
+/* ===== 圖鑑 ===== */
+.deklist{margin-top:12px;}
+.dek{
+  background:rgba(248,250,252,0.94);border:2px solid #b8c2cc;border-radius:12px;
+  padding:10px 12px;margin-bottom:8px;
+}
+.dek .k{font-size:1.05rem;font-weight:900;}
+.dek .p{font-size:0.92rem;color:#3a6ea5;font-weight:700;margin-left:8px;}
+.dek .m{font-size:0.8rem;color:#5a6572;margin-top:3px;line-height:1.5;}
+.screen{display:none;}
+.screen.show{display:block;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 起始畫面 -->
+  <div class="screen show" id="scr-home">
+    <div class="title-card">
+      <h1>🏗️ 拍字做工</h1>
+      <div class="sub">Phah-jī Chò-kang｜拍台文、起新詞</div>
+      <div class="bank" id="bankinfo">題庫載入中⋯⋯</div>
+    </div>
+    <div class="panel">
+      <h2>作答方式</h2>
+      <div class="optrow" id="modes">
+        <button class="optbtn on" data-mode="poj">拍白話字<small>chhiu7 抑是 chhiū 攏ē-sái</small></button>
+        <button class="optbtn" data-mode="kanji">拍漢字<small>看白話字拍出漢字</small></button>
+        <button class="optbtn" data-mode="pick">揀答案<small>免拍字，手機嘛好sńg</small></button>
+      </div>
+      <h2 style="margin-top:14px;">詞ê長度</h2>
+      <div class="optrow" id="syls">
+        <button class="optbtn on" data-syl="0">攏總</button>
+        <button class="optbtn" data-syl="1">1 音節</button>
+        <button class="optbtn" data-syl="2">2 音節</button>
+        <button class="optbtn" data-syl="3">3 音節</button>
+      </div>
+      <button class="bigbtn" id="startbtn">上工！</button>
+      <div class="statrow"><span>🪙 <span id="home-coins">0</span></span><span>📖 已收 <span id="home-col">0</span> 詞</span></div>
+      <div style="text-align:center;"><button class="linkbtn" id="openDek">看我ê收詞簿</button></div>
+    </div>
+    <div class="credit">
+      題庫：《臺日新辭書》（東方孝義 1931，公有領域）<br>
+      數位化轉寫・中文翻譯 © 做工仔人台語工作室
+    </div>
+  </div>
+
+  <!-- 遊戲畫面 -->
+  <div class="screen" id="scr-game">
+    <div class="topbar">
+      <button class="backbtn" id="quitbtn">← 收工</button>
+      <span class="pill">🪙 <span id="coins">0</span></span>
+      <span class="pill">📖 <span id="colcount">0</span></span>
+    </div>
+    <div class="field" id="field"></div>
+    <div class="toolrow">
+      <button type="button" class="toolbtn" id="hintbtn">💡 提示 −5 🪙</button>
+      <button type="button" class="toolbtn" id="skipbtn">⏭ 跳過換詞 −3 🪙</button>
+    </div>
+    <div class="inputrow" id="inputrow">
+      <input id="answer" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">
+      <button id="submit">送出</button>
+    </div>
+    <div class="choices" id="choices" style="display:none;"></div>
+    <div class="hint" id="hint"></div>
+  </div>
+
+  <!-- 收詞簿 -->
+  <div class="screen" id="scr-dek">
+    <div class="topbar">
+      <button class="backbtn" id="dekback">← 轉去</button>
+      <span class="pill">📖 已收 <span id="dekcount">0</span> 詞</span>
+    </div>
+    <div class="deklist" id="deklist"></div>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+    'use strict';
+    const SAVE_KEY = 'phahji_v1';
+
+    // ===== 存檔 =====
+    let save = { coins: 0, col: {}, mode: 'poj', syl: 0 };
+    try {
+        const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+        if (s && typeof s === 'object') save = Object.assign(save, s);
+    } catch (e) { /* 壞檔重來 */ }
+    function persist() {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* 忽略 */ }
+    }
+
+    // ===== 題庫 =====
+    let bank = [];          // {kanji, poj, pa, norm, mean, syl, key}
+    let byKey = {};
+    fetch('game_typing_bank.json')
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(data => {
+            bank = data.entries.map(r => {
+                const pa = r[2];
+                return {
+                    kanji: r[0], poj: r[1], pa: pa,
+                    norm: normPA(pa), mean: r[3].replace(/。$/, ''),
+                    syl: pa.split('-').length, key: pa + '|' + r[0]
+                };
+            });
+            bank.forEach(w => { byKey[w.key] = w; });
+            document.getElementById('bankinfo').textContent =
+                '題庫：台日新辭書 ' + bank.length + ' 詞（1931，公有領域）';
+            refreshHome();
+        })
+        .catch(e => {
+            document.getElementById('bankinfo').textContent = '題庫載入失敗：' + e.message;
+        });
+
+    // ===== POJ 數字調正規化 =====
+    // 「a2nn」「ann2」「khiau」（無調＝1 調；ptkh 結尾＝4 調）攏化做同一款
+    function normPA(s) {
+        return String(s).toLowerCase().trim().replace(/\s+/g, '-').split('-')
+            .filter(Boolean).map(function (syl) {
+                const letters = syl.replace(/[0-9]/g, '');
+                const digits = syl.replace(/[^0-9]/g, '');
+                let tone = digits ? digits.charAt(digits.length - 1) : '';
+                if (!tone) tone = /[ptkh]$/.test(letters) ? '4' : '1';
+                return letters + tone;
+            }).join('-');
+    }
+    // 直接拍（或貼）調符白話字嘛准算
+    function normDia(s) {
+        return String(s).toLowerCase().trim().replace(/\s+/g, '-');
+    }
+    // 調符白話字 → 數字調 ascii（phah-jī → phah-ji7；chhiū → chhiu7；àⁿ → a3nn）
+    // 數字kah調符透濫嘛ē-sái，賰ê交hō͘ normPA 正規化
+    const TONE_MARKS = { '́': '2', '̀': '3', '̂': '5', '̄': '7', '̍': '8', '̆': '9' };
+    function diaToAscii(s) {
+        return String(s).normalize('NFD')
+            .replace(/ⁿ/gi, 'nn')                    // ⁿ → nn
+            .replace(/͘/g, 'o')                      // o͘ ê右上點 → 加一个 o
+            .replace(/[́̀̂̄̍̆]/g, m => TONE_MARKS[m])
+            .replace(/[̀-ͯ]/g, '');             // 賰ê組合符號放捒
+    }
+
+    // ===== 畫面切換 =====
+    const screens = { home: 'scr-home', game: 'scr-game', dek: 'scr-dek' };
+    function show(name) {
+        Object.keys(screens).forEach(k =>
+            document.getElementById(screens[k]).classList.toggle('show', k === name));
+    }
+
+    // ===== 起始畫面 =====
+    // 只算 iáu tī 題庫內ê詞（題庫重生、條目調整了後，舊存檔ê死鍵莫入數）
+    function colCount() {
+        const keys = Object.keys(save.col);
+        return bank.length ? keys.filter(k => byKey[k]).length : keys.length;
+    }
+    function refreshHome() {
+        document.getElementById('home-coins').textContent = save.coins;
+        document.getElementById('home-col').textContent = colCount();
+    }
+    function bindOpts(rowId, attr, cur, onPick) {
+        const row = document.getElementById(rowId);
+        [...row.children].forEach(b => {
+            b.classList.toggle('on', b.dataset[attr] === String(cur));
+            b.addEventListener('click', () => {
+                [...row.children].forEach(x => x.classList.remove('on'));
+                b.classList.add('on');
+                onPick(b.dataset[attr]);
+            });
+        });
+    }
+    bindOpts('modes', 'mode', save.mode, v => { save.mode = v; persist(); });
+    bindOpts('syls', 'syl', save.syl, v => { save.syl = Number(v); persist(); });
+    refreshHome();
+
+    // ===== 牌組 =====
+    let deck = [];
+    function buildDeck() {
+        const pool = bank.filter(w => !save.syl || w.syl === save.syl);
+        const fresh = pool.filter(w => !save.col[w.key]);
+        const old = pool.filter(w => save.col[w.key]);
+        shuffle(fresh); shuffle(old);
+        deck = fresh.concat(old);   // 先出未收過ê詞
+    }
+    function shuffle(a) {
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+    }
+    function draw() {
+        if (!deck.length) buildDeck();
+        return deck.shift();
+    }
+
+    // ===== 遊戲 =====
+    const PLOTS = 6;
+    let plots = [];       // 每格 {word, el, done}
+    let selected = -1;    // 揀答案模式目前揀ê工地
+    const fieldEl = document.getElementById('field');
+    const answerEl = document.getElementById('answer');
+    const choicesEl = document.getElementById('choices');
+
+    document.getElementById('startbtn').addEventListener('click', () => {
+        if (!bank.length) return;
+        buildDeck();
+        startGame();
+    });
+    document.getElementById('quitbtn').addEventListener('click', () => {
+        refreshHome(); show('home');
+    });
+
+    function startGame() {
+        show('game');
+        document.getElementById('coins').textContent = save.coins;
+        document.getElementById('colcount').textContent = colCount();
+        fieldEl.innerHTML = '';
+        plots = [];
+        selected = -1;
+        for (let i = 0; i < PLOTS; i++) {
+            const el = document.createElement('button');
+            el.type = 'button';
+            el.className = 'plot';
+            el.addEventListener('click', () => plotTapped(i));
+            fieldEl.appendChild(el);
+            plots.push({ word: null, el: el, done: false });
+            fillPlot(i);
+        }
+        const typing = save.mode !== 'pick';
+        document.getElementById('inputrow').style.display = typing ? 'flex' : 'none';
+        choicesEl.style.display = typing ? 'none' : 'grid';
+        choicesEl.innerHTML = typing ? '' : '';
+        document.getElementById('hint').textContent =
+            save.mode === 'poj' ? '看漢字、拍白話字（phah4-ji7、phah-ji7、phah-jī 攏ē-sái）；6 塊工地佗一塊會曉就先拍佗一塊；點工地才ē-tàng用提示／跳過'
+            : save.mode === 'kanji' ? '看白話字、拍漢字；6 塊工地佗一塊會曉就先拍佗一塊；點工地才ē-tàng用提示／跳過'
+            : '點一塊工地，才ùi四个答案內底揀著ê白話字';
+        if (typing) { answerEl.value = ''; answerEl.focus(); }
+        else { choicesEl.innerHTML = '<div class="hint" style="grid-column:1/-1;">👆 先點一塊工地</div>'; }
+    }
+
+    function fillPlot(i) {
+        const w = draw();
+        plots[i].word = w;
+        plots[i].done = false;
+        const el = plots[i].el;
+        el.classList.remove('done', 'sel');
+        const head = save.mode === 'kanji' ? w.poj : w.kanji;
+        el.innerHTML = '<span class="soil">🧱</span>'
+            + '<div class="word"></div><div class="meaning"></div>';
+        el.querySelector('.word').textContent = head;
+        el.querySelector('.meaning').textContent = w.mean;
+    }
+
+    function plotTapped(i) {
+        if (plots[i].done) return;
+        selected = i;
+        plots.forEach((p, j) => p.el.classList.toggle('sel', j === i));
+        if (save.mode === 'pick') renderChoices(plots[i].word);
+    }
+
+    function renderChoices(word) {
+        const opts = [word.poj];
+        let guard = 0;
+        while (opts.length < 4 && guard++ < 200) {
+            const o = bank[Math.floor(Math.random() * bank.length)];
+            if (o.norm !== word.norm && opts.indexOf(o.poj) === -1) opts.push(o.poj);
+        }
+        shuffle(opts);
+        choicesEl.innerHTML = '';
+        opts.forEach(p => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'choice';
+            b.textContent = p;
+            b.addEventListener('click', () => {
+                if (p === word.poj) harvest(selected);
+                else { b.classList.add('bad'); setTimeout(() => b.classList.remove('bad'), 400); }
+            });
+            choicesEl.appendChild(b);
+        });
+    }
+
+    function submitTyped() {
+        const raw = answerEl.value;
+        if (!raw.trim()) return;
+        let hit = -1;
+        if (save.mode === 'poj') {
+            const asNum = normPA(diaToAscii(raw));
+            const asDia = normDia(raw);
+            hit = plots.findIndex(p => !p.done && p.word &&
+                (p.word.norm === asNum || normDia(p.word.poj) === asDia));
+        } else {
+            // 辭書是 1931 年ê用字（如「粘土」）；拍現代寫法（中譯是短詞ê時）嘛准算
+            const t = raw.trim();
+            hit = plots.findIndex(p => !p.done && p.word &&
+                (p.word.kanji === t ||
+                 (p.word.mean === t && p.word.mean.length <= 4 && !/[（）、；，。]/.test(p.word.mean))));
+        }
+        if (hit >= 0) { harvest(hit); answerEl.value = ''; answerEl.focus(); }
+        else {
+            answerEl.classList.add('err');
+            setTimeout(() => answerEl.classList.remove('err'), 350);
+        }
+    }
+    document.getElementById('submit').addEventListener('click', submitTyped);
+    answerEl.addEventListener('keydown', e => { if (e.key === 'Enter') submitTyped(); });
+
+    function harvest(i) {
+        const p = plots[i];
+        if (!p || !p.word || p.done) return;
+        const w = p.word;
+        p.done = true;
+        if (selected === i) selected = -1;
+        p.el.classList.remove('sel');
+        p.el.classList.add('done');
+        p.el.querySelector('.soil').textContent = '🏠';
+        const isNew = !save.col[w.key];
+        save.coins += 10;
+        if (isNew) save.col[w.key] = 1;
+        persist();
+        document.getElementById('coins').textContent = save.coins;
+        document.getElementById('colcount').textContent = colCount();
+        const pop = document.createElement('span');
+        pop.className = 'pop';
+        pop.textContent = isNew ? '+10 🪙 收著新詞！' : '+10 🪙';
+        p.el.appendChild(pop);
+        toast('<b>' + esc(w.kanji) + '</b>　' + esc(w.poj) + '<br>' + esc(w.mean));
+        if (save.mode === 'pick') {
+            selected = -1;
+            choicesEl.innerHTML = '<div class="hint" style="grid-column:1/-1;">👆 閣點一塊工地</div>';
+        }
+        setTimeout(() => fillPlot(i), 1100);
+    }
+
+    // ===== 金幣用途：提示kah跳過 =====
+    function spendCoins(n) {
+        if (save.coins < n) { toast('金幣無夠！（需要 ' + n + ' 🪙）'); return false; }
+        save.coins -= n;
+        persist();
+        document.getElementById('coins').textContent = save.coins;
+        return true;
+    }
+    function needPlot(what) {
+        if (selected < 0 || !plots[selected] || plots[selected].done || !plots[selected].word) {
+            toast('先點一塊工地，才揤「' + what + '」');
+            return false;
+        }
+        return true;
+    }
+    document.getElementById('hintbtn').addEventListener('click', () => {
+        if (!needPlot('提示')) return;
+        const p = plots[selected], w = p.word;
+        if (save.mode === 'pick') {
+            // 揀答案模式：刪掉 2 个毋著ê選項（上少留 1 个）
+            const wrong = [...choicesEl.querySelectorAll('.choice')]
+                .filter(b => b.textContent !== w.poj && !b.classList.contains('off'));
+            if (wrong.length <= 1) { toast('無 thang 閣刪ê答案矣'); return; }
+            if (!spendCoins(5)) return;
+            shuffle(wrong);
+            wrong.slice(0, 2).forEach(b => b.classList.add('off'));
+        } else {
+            if (p.el.querySelector('.hintmk')) { toast('這塊工地已經提示過矣'); return; }
+            if (!spendCoins(5)) return;
+            const first = save.mode === 'kanji'
+                ? w.kanji.charAt(0)
+                : w.pa.replace(/[0-9]/g, '').charAt(0);
+            const mk = document.createElement('div');
+            mk.className = 'hintmk';
+            mk.textContent = '💡 ' + first + '⋯';
+            p.el.appendChild(mk);
+        }
+    });
+    document.getElementById('skipbtn').addEventListener('click', () => {
+        if (!needPlot('跳過換詞')) return;
+        if (!spendCoins(3)) return;
+        const i = selected;
+        selected = -1;
+        plots[i].el.classList.remove('sel');
+        fillPlot(i);
+        if (save.mode === 'pick') {
+            choicesEl.innerHTML = '<div class="hint" style="grid-column:1/-1;">👆 閣點一塊工地</div>';
+        }
+    });
+
+    let toastTimer;
+    function toast(html) {
+        const t = document.getElementById('toast');
+        t.innerHTML = html;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+    function esc(s) {
+        return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    // ===== 收詞簿 =====
+    document.getElementById('openDek').addEventListener('click', () => {
+        const list = document.getElementById('deklist');
+        list.innerHTML = '';
+        const keys = Object.keys(save.col).filter(k => byKey[k]);
+        document.getElementById('dekcount').textContent = keys.length;
+        if (!keys.length) {
+            list.innerHTML = '<div class="hint">iáu 無收著詞，緊來上工！</div>';
+        } else {
+            keys.map(k => byKey[k]).filter(Boolean)
+                .sort((a, b) => a.pa < b.pa ? -1 : 1)
+                .forEach(w => {
+                    const d = document.createElement('div');
+                    d.className = 'dek';
+                    d.innerHTML = '<span class="k"></span><span class="p"></span><div class="m"></div>';
+                    d.querySelector('.k').textContent = w.kanji;
+                    d.querySelector('.p').textContent = w.poj;
+                    d.querySelector('.m').textContent = w.mean;
+                    list.appendChild(d);
+                });
+        }
+        show('dek');
+    });
+    document.getElementById('dekback').addEventListener('click', () => { refreshHome(); show('home'); });
+})();
+</script>
+</body>
+</html>
