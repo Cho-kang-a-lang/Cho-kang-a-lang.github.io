@@ -1,7 +1,7 @@
 ---
-title: 拍字做穡 Phah-jī Chò-sit
+title: 拍字做工 Phah-jī Chò-kang
 date: 2026-12-04 10:00:00
-description: 拍台文、種新詞！用台日新辭書做題庫ê拍字線頂ī
+description: 拍台文、起新詞！用台日新辭書做題庫ê拍字線頂ī
 tags:
 - Tâi-gí
 - 台語
@@ -12,10 +12,10 @@ tags:
 - 台日新辭書
 ---
 
-<font size=5>拍台文、種新詞！做工仔人chhōa你來「拍字做穡」！</font>
+<font size=5>拍台文、起新詞！做工仔人chhōa你來「拍字做工」！</font>
 <br>
 
-<font size=5>台語詞會ùi田--ni̍h生--出來，看漢字kah中文意思，kā伊ê白話字拍--出-來，to̍h ē-tàng kā詞收入去你ê收詞簿，koh thàn金幣！金幣thang提來買提示、跳過傷oh ê詞！</font>
+<font size=5>台語詞會tī工地一塊一塊起--起-來，看漢字kah中文意思，kā伊ê白話字拍--出-來，to̍h ē-tàng kā詞收入去你ê收詞簿，koh thàn金幣！金幣thang提來買提示、跳過傷oh ê詞！</font>
 <br>
 
 <font size=5>題庫是ùi<a href="https://taijit-sinsusu.pages.dev/" target="_blank">《臺日新辭書》</a>（1931）整理--出-來ê台語詞。有3種sńg法：拍白話字（支援數字調，phah4-ji7抑是phah-ji7攏ē-sái）、看白話字拍漢字、kah免拍字ê揀答案模式——手機mā好sńg！</font>
@@ -26,4 +26,4 @@ tags:
 
 <iframe style="max-width:100%" src="../htmls/game_typing.html" width="800" height="640" frameborder="0" allowfullscreen></iframe>
 
-<small>想beh開大畫面？請直接前往：<a href="../htmls/game_typing.html" target="_blank">拍字做穡全螢幕</a></small>
+<small>想beh開大畫面？請直接前往：<a href="../htmls/game_typing.html" target="_blank">拍字做工全螢幕</a></small>

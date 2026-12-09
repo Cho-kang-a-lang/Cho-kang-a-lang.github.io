@@ -3,67 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>拍字做穡 Phah-jī Chò-sit</title>
+<title>拍字做工 Phah-jī Chò-kang</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
 html,body{height:100%;}
 body{
   font-family:'Noto Sans TC',sans-serif;
-  background:linear-gradient(180deg,#aee3f5 0%,#d8f0dc 38%,#b5d99c 100%);
+  background:linear-gradient(180deg,#aee3f5 0%,#e2e7ec 38%,#c9ced5 100%);
   min-height:100vh;display:flex;flex-direction:column;align-items:center;
-  overflow-x:hidden;color:#3f3321;
+  overflow-x:hidden;color:#33383f;
 }
 .wrap{width:100%;max-width:440px;padding:10px 12px 30px;}
 
 /* ===== 起始畫面 ===== */
 .title-card{text-align:center;padding:26px 10px 10px;}
-.title-card h1{font-size:2rem;font-weight:900;color:#3e5a2a;letter-spacing:2px;}
-.title-card .sub{font-size:0.95rem;color:#6b5b3e;margin-top:4px;}
-.title-card .bank{font-size:0.8rem;color:#8a7a58;margin-top:8px;}
+.title-card h1{font-size:2rem;font-weight:900;color:#b3541a;letter-spacing:2px;}
+.title-card .sub{font-size:0.95rem;color:#5a6572;margin-top:4px;}
+.title-card .bank{font-size:0.8rem;color:#7a8491;margin-top:8px;}
 .panel{
-  background:rgba(255,253,244,0.94);border:2px solid #cdbb8e;border-radius:18px;
-  padding:16px;margin-top:14px;box-shadow:0 4px 0 rgba(130,110,70,0.25);
+  background:rgba(248,250,252,0.94);border:2px solid #b8c2cc;border-radius:18px;
+  padding:16px;margin-top:14px;box-shadow:0 4px 0 rgba(70,85,100,0.25);
 }
-.panel h2{font-size:0.95rem;color:#6b5b3e;margin-bottom:10px;}
+.panel h2{font-size:0.95rem;color:#5a6572;margin-bottom:10px;}
 .optrow{display:flex;gap:8px;flex-wrap:wrap;}
 .optbtn{
-  flex:1;min-width:30%;background:#fff;border:2px solid #cdbb8e;border-radius:12px;
-  padding:10px 6px;font-family:inherit;font-size:0.9rem;font-weight:700;color:#6b5b3e;
+  flex:1;min-width:30%;background:#fff;border:2px solid #b8c2cc;border-radius:12px;
+  padding:10px 6px;font-family:inherit;font-size:0.9rem;font-weight:700;color:#5a6572;
   cursor:pointer;transition:all .15s;text-align:center;line-height:1.35;
 }
-.optbtn small{display:block;font-weight:400;font-size:0.72rem;color:#9a8a68;margin-top:2px;}
-.optbtn.on{background:#3e8e5a;border-color:#2e6e44;color:#fff;}
-.optbtn.on small{color:#d8f0dc;}
+.optbtn small{display:block;font-weight:400;font-size:0.72rem;color:#8b95a1;margin-top:2px;}
+.optbtn.on{background:#3a6ea5;border-color:#2d5680;color:#fff;}
+.optbtn.on small{color:#d6e6f5;}
 .bigbtn{
   display:block;width:100%;margin-top:16px;background:#e8903a;border:none;border-bottom:4px solid #b56a20;
   border-radius:14px;padding:14px;font-family:inherit;font-size:1.15rem;font-weight:900;color:#fff;
   cursor:pointer;letter-spacing:4px;
 }
 .bigbtn:active{transform:translateY(2px);border-bottom-width:2px;}
-.statrow{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:0.95rem;font-weight:700;color:#6b5b3e;}
-.linkbtn{background:none;border:none;color:#3e8e5a;font-family:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;text-decoration:underline;margin-top:12px;}
-.credit{font-size:0.72rem;color:#8a7a58;text-align:center;margin-top:16px;line-height:1.6;}
+.statrow{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:0.95rem;font-weight:700;color:#5a6572;}
+.linkbtn{background:none;border:none;color:#3a6ea5;font-family:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;text-decoration:underline;margin-top:12px;}
+.credit{font-size:0.72rem;color:#7a8491;text-align:center;margin-top:16px;line-height:1.6;}
 
 /* ===== 遊戲畫面 ===== */
 .topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px;}
-.pill{background:rgba(255,253,244,0.94);border:2px solid #cdbb8e;border-radius:999px;padding:5px 12px;font-size:0.88rem;font-weight:700;color:#6b5b3e;}
-.backbtn{background:none;border:2px solid #8a7a58;border-radius:999px;padding:5px 12px;font-family:inherit;font-size:0.82rem;font-weight:700;color:#6b5b3e;cursor:pointer;}
+.pill{background:rgba(248,250,252,0.94);border:2px solid #b8c2cc;border-radius:999px;padding:5px 12px;font-size:0.88rem;font-weight:700;color:#5a6572;}
+.backbtn{background:none;border:2px solid #7a8491;border-radius:999px;padding:5px 12px;font-family:inherit;font-size:0.82rem;font-weight:700;color:#5a6572;cursor:pointer;}
 .field{
   display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;
-  background:rgba(141,110,74,0.18);border-radius:18px;padding:12px;
+  background:rgba(108,117,125,0.18);border-radius:18px;padding:12px;
 }
 .plot{
-  position:relative;background:#8d6e4a;border-radius:12px;padding:10px 8px 12px;
-  border:2px solid #74573a;box-shadow:0 5px 0 #5f4730;cursor:pointer;
+  position:relative;background:#7a828c;border-radius:12px;padding:10px 8px 12px;
+  border:2px solid #626a74;box-shadow:0 5px 0 #4e555e;cursor:pointer;
   min-height:92px;display:flex;flex-direction:column;justify-content:center;text-align:center;
   transition:transform .12s;
 }
 .plot .soil{position:absolute;left:8px;top:6px;font-size:0.8rem;opacity:0.9;}
-.plot .word{font-size:1.25rem;font-weight:900;color:#fff7e0;line-height:1.3;word-break:break-all;}
-.plot .meaning{font-size:0.72rem;color:#e8d9b4;margin-top:5px;line-height:1.45;}
-.plot.sel{transform:translateY(2px);box-shadow:0 3px 0 #5f4730;outline:3px solid #ffd766;}
-.plot.done{background:#5f8a3c;border-color:#4a6e2e;box-shadow:0 5px 0 #3c5a24;}
+.plot .word{font-size:1.25rem;font-weight:900;color:#f5f8fb;line-height:1.3;word-break:break-all;}
+.plot .meaning{font-size:0.72rem;color:#d4dae1;margin-top:5px;line-height:1.45;}
+.plot.sel{transform:translateY(2px);box-shadow:0 3px 0 #4e555e;outline:3px solid #ffd766;}
+.plot.done{background:#a85b3e;border-color:#8c4a31;box-shadow:0 5px 0 #703a26;}
 .plot.done .word{color:#fff;}
 .plot .pop{
   position:absolute;left:50%;top:-6px;transform:translateX(-50%);
@@ -73,36 +73,36 @@ body{
 @keyframes pop{0%{opacity:0;transform:translate(-50%,6px);}25%{opacity:1;}100%{opacity:0;transform:translate(-50%,-26px);}}
 .inputrow{display:flex;gap:8px;margin-top:12px;}
 #answer{
-  flex:1;border:3px solid #cdbb8e;border-radius:14px;padding:12px 14px;font-family:inherit;
-  font-size:1.05rem;outline:none;background:#fffdf4;color:#3f3321;min-width:0;
+  flex:1;border:3px solid #b8c2cc;border-radius:14px;padding:12px 14px;font-family:inherit;
+  font-size:1.05rem;outline:none;background:#fbfcfd;color:#33383f;min-width:0;
 }
-#answer:focus{border-color:#3e8e5a;}
+#answer:focus{border-color:#3a6ea5;}
 #answer.err{animation:shake 0.3s;border-color:#d9534f;}
 @keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
 #submit{
-  background:#3e8e5a;border:none;border-bottom:4px solid #2e6e44;border-radius:14px;
+  background:#3a6ea5;border:none;border-bottom:4px solid #2d5680;border-radius:14px;
   padding:0 18px;font-family:inherit;font-size:1rem;font-weight:900;color:#fff;cursor:pointer;
 }
 #submit:active{transform:translateY(2px);border-bottom-width:2px;}
-.hint{font-size:0.74rem;color:#6b5b3e;margin-top:8px;text-align:center;line-height:1.6;}
+.hint{font-size:0.74rem;color:#5a6572;margin-top:8px;text-align:center;line-height:1.6;}
 .choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
 .choice{
-  background:#fffdf4;border:2px solid #cdbb8e;border-radius:12px;padding:12px 8px;
-  font-family:inherit;font-size:1.02rem;font-weight:700;color:#3f3321;cursor:pointer;
+  background:#fbfcfd;border:2px solid #b8c2cc;border-radius:12px;padding:12px 8px;
+  font-family:inherit;font-size:1.02rem;font-weight:700;color:#33383f;cursor:pointer;
 }
 .choice:active{transform:translateY(1px);}
 .choice.bad{background:#f6d7d6;border-color:#d9534f;animation:shake 0.3s;}
 .choice.off{opacity:0.3;pointer-events:none;}
 .toolrow{display:flex;gap:8px;margin-top:10px;}
 .toolbtn{
-  flex:1;background:#fffdf4;border:2px solid #cdbb8e;border-radius:12px;
-  padding:9px 6px;font-family:inherit;font-size:0.86rem;font-weight:700;color:#6b5b3e;cursor:pointer;
+  flex:1;background:#fbfcfd;border:2px solid #b8c2cc;border-radius:12px;
+  padding:9px 6px;font-family:inherit;font-size:0.86rem;font-weight:700;color:#5a6572;cursor:pointer;
 }
 .toolbtn:active{transform:translateY(1px);}
 .plot .hintmk{margin-top:5px;font-size:0.9rem;font-weight:900;color:#ffd766;}
 .toast{
   position:fixed;left:50%;bottom:86px;transform:translateX(-50%);
-  background:rgba(63,51,33,0.92);color:#fff7e0;border-radius:12px;padding:10px 16px;
+  background:rgba(44,50,58,0.92);color:#f5f8fb;border-radius:12px;padding:10px 16px;
   font-size:0.9rem;line-height:1.6;max-width:90%;text-align:center;opacity:0;pointer-events:none;
   transition:opacity .25s;z-index:50;
 }
@@ -111,12 +111,12 @@ body{
 /* ===== 圖鑑 ===== */
 .deklist{margin-top:12px;}
 .dek{
-  background:rgba(255,253,244,0.94);border:2px solid #cdbb8e;border-radius:12px;
+  background:rgba(248,250,252,0.94);border:2px solid #b8c2cc;border-radius:12px;
   padding:10px 12px;margin-bottom:8px;
 }
 .dek .k{font-size:1.05rem;font-weight:900;}
-.dek .p{font-size:0.92rem;color:#3e8e5a;font-weight:700;margin-left:8px;}
-.dek .m{font-size:0.8rem;color:#6b5b3e;margin-top:3px;line-height:1.5;}
+.dek .p{font-size:0.92rem;color:#3a6ea5;font-weight:700;margin-left:8px;}
+.dek .m{font-size:0.8rem;color:#5a6572;margin-top:3px;line-height:1.5;}
 .screen{display:none;}
 .screen.show{display:block;}
 </style>
@@ -127,8 +127,8 @@ body{
   <!-- 起始畫面 -->
   <div class="screen show" id="scr-home">
     <div class="title-card">
-      <h1>🌾 拍字做穡</h1>
-      <div class="sub">Phah-jī Chò-sit｜拍台文、種新詞</div>
+      <h1>🏗️ 拍字做工</h1>
+      <div class="sub">Phah-jī Chò-kang｜拍台文、起新詞</div>
       <div class="bank" id="bankinfo">題庫載入中⋯⋯</div>
     </div>
     <div class="panel">
@@ -145,7 +145,7 @@ body{
         <button class="optbtn" data-syl="2">2 音節</button>
         <button class="optbtn" data-syl="3">3 音節</button>
       </div>
-      <button class="bigbtn" id="startbtn">落田！</button>
+      <button class="bigbtn" id="startbtn">上工！</button>
       <div class="statrow"><span>🪙 <span id="home-coins">0</span></span><span>📖 已收 <span id="home-col">0</span> 詞</span></div>
       <div style="text-align:center;"><button class="linkbtn" id="openDek">看我ê收詞簿</button></div>
     </div>
@@ -307,7 +307,7 @@ body{
     // ===== 遊戲 =====
     const PLOTS = 6;
     let plots = [];       // 每格 {word, el, done}
-    let selected = -1;    // 揀答案模式目前揀ê田
+    let selected = -1;    // 揀答案模式目前揀ê工地
     const fieldEl = document.getElementById('field');
     const answerEl = document.getElementById('answer');
     const choicesEl = document.getElementById('choices');
@@ -342,11 +342,11 @@ body{
         choicesEl.style.display = typing ? 'none' : 'grid';
         choicesEl.innerHTML = typing ? '' : '';
         document.getElementById('hint').textContent =
-            save.mode === 'poj' ? '看漢字、拍白話字（phah4-ji7、phah-ji7、phah-jī 攏ē-sái）；6 塊田佗一塊會曉就先拍佗一塊；點田才ē-tàng用提示／跳過'
-            : save.mode === 'kanji' ? '看白話字、拍漢字；6 塊田佗一塊會曉就先拍佗一塊；點田才ē-tàng用提示／跳過'
-            : '點一塊田，才ùi四个答案內底揀著ê白話字';
+            save.mode === 'poj' ? '看漢字、拍白話字（phah4-ji7、phah-ji7、phah-jī 攏ē-sái）；6 塊工地佗一塊會曉就先拍佗一塊；點工地才ē-tàng用提示／跳過'
+            : save.mode === 'kanji' ? '看白話字、拍漢字；6 塊工地佗一塊會曉就先拍佗一塊；點工地才ē-tàng用提示／跳過'
+            : '點一塊工地，才ùi四个答案內底揀著ê白話字';
         if (typing) { answerEl.value = ''; answerEl.focus(); }
-        else { choicesEl.innerHTML = '<div class="hint" style="grid-column:1/-1;">👆 先點一塊田</div>'; }
+        else { choicesEl.innerHTML = '<div class="hint" style="grid-column:1/-1;">👆 先點一塊工地</div>'; }
     }
 
     function fillPlot(i) {
@@ -356,7 +356,7 @@ body{
         const el = plots[i].el;
         el.classList.remove('done', 'sel');
         const head = save.mode === 'kanji' ? w.poj : w.kanji;
-        el.innerHTML = '<span class="soil">🌱</span>'
+        el.innerHTML = '<span class="soil">🧱</span>'
             + '<div class="word"></div><div class="meaning"></div>';
         el.querySelector('.word').textContent = head;
         el.querySelector('.meaning').textContent = w.mean;
@@ -424,7 +424,7 @@ body{
         if (selected === i) selected = -1;
         p.el.classList.remove('sel');
         p.el.classList.add('done');
-        p.el.querySelector('.soil').textContent = '🌾';
+        p.el.querySelector('.soil').textContent = '🏠';
         const isNew = !save.col[w.key];
         save.coins += 10;
         if (isNew) save.col[w.key] = 1;
@@ -438,7 +438,7 @@ body{
         toast('<b>' + esc(w.kanji) + '</b>　' + esc(w.poj) + '<br>' + esc(w.mean));
         if (save.mode === 'pick') {
             selected = -1;
-            choicesEl.innerHTML = '<div class="hint" style="grid-column:1/-1;">👆 閣點一塊田</div>';
+            choicesEl.innerHTML = '<div class="hint" style="grid-column:1/-1;">👆 閣點一塊工地</div>';
         }
         setTimeout(() => fillPlot(i), 1100);
     }
@@ -453,7 +453,7 @@ body{
     }
     function needPlot(what) {
         if (selected < 0 || !plots[selected] || plots[selected].done || !plots[selected].word) {
-            toast('先點一塊田，才揤「' + what + '」');
+            toast('先點一塊工地，才揤「' + what + '」');
             return false;
         }
         return true;
@@ -470,7 +470,7 @@ body{
             shuffle(wrong);
             wrong.slice(0, 2).forEach(b => b.classList.add('off'));
         } else {
-            if (p.el.querySelector('.hintmk')) { toast('這塊田已經提示過矣'); return; }
+            if (p.el.querySelector('.hintmk')) { toast('這塊工地已經提示過矣'); return; }
             if (!spendCoins(5)) return;
             const first = save.mode === 'kanji'
                 ? w.kanji.charAt(0)
@@ -489,7 +489,7 @@ body{
         plots[i].el.classList.remove('sel');
         fillPlot(i);
         if (save.mode === 'pick') {
-            choicesEl.innerHTML = '<div class="hint" style="grid-column:1/-1;">👆 閣點一塊田</div>';
+            choicesEl.innerHTML = '<div class="hint" style="grid-column:1/-1;">👆 閣點一塊工地</div>';
         }
     });
 
@@ -512,7 +512,7 @@ body{
         const keys = Object.keys(save.col).filter(k => byKey[k]);
         document.getElementById('dekcount').textContent = keys.length;
         if (!keys.length) {
-            list.innerHTML = '<div class="hint">iáu 無收著詞，緊來落田！</div>';
+            list.innerHTML = '<div class="hint">iáu 無收著詞，緊來上工！</div>';
         } else {
             keys.map(k => byKey[k]).filter(Boolean)
                 .sort((a, b) => a.pa < b.pa ? -1 : 1)
