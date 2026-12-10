@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>翻卡記詞 Péng-khah Kì-sû</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:linear-gradient(180deg,#f7f1e3 0%,#efe3c8 60%,#e3d2ac 100%);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  overflow-x:hidden;color:#45392a;
+}
+.wrap{width:100%;max-width:440px;padding:10px 12px 30px;}
+
+/* ===== 起始畫面 ===== */
+.title-card{text-align:center;padding:26px 10px 10px;}
+.title-card h1{font-size:2rem;font-weight:900;color:#b3541a;letter-spacing:2px;}
+.title-card .sub{font-size:0.95rem;color:#6e5f49;margin-top:4px;}
+.title-card .bank{font-size:0.8rem;color:#92815f;margin-top:8px;}
+.panel{
+  background:rgba(255,253,246,0.94);border:2px solid #d4c49a;border-radius:18px;
+  padding:16px;margin-top:14px;box-shadow:0 4px 0 rgba(140,115,70,0.22);
+}
+.panel h2{font-size:0.95rem;color:#6e5f49;margin-bottom:10px;}
+.optrow{display:flex;gap:8px;flex-wrap:wrap;}
+.optbtn{
+  flex:1;min-width:40%;background:#fff;border:2px solid #d4c49a;border-radius:12px;
+  padding:10px 6px;font-family:inherit;font-size:0.9rem;font-weight:700;color:#6e5f49;
+  cursor:pointer;transition:all .15s;text-align:center;line-height:1.35;
+}
+.optbtn small{display:block;font-weight:400;font-size:0.72rem;color:#a08c62;margin-top:2px;}
+.optbtn.on{background:#3a6ea5;border-color:#2d5680;color:#fff;}
+.optbtn.on small{color:#d6e6f5;}
+.bigbtn{
+  display:block;width:100%;margin-top:16px;background:#e8903a;border:none;border-bottom:4px solid #b56a20;
+  border-radius:14px;padding:14px;font-family:inherit;font-size:1.15rem;font-weight:900;color:#fff;
+  cursor:pointer;letter-spacing:4px;
+}
+.bigbtn:active{transform:translateY(2px);border-bottom-width:2px;}
+.bigbtn.minor{background:#3a6ea5;border-bottom-color:#2d5680;font-size:1rem;letter-spacing:2px;margin-top:10px;}
+.statrow{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:0.95rem;font-weight:700;color:#6e5f49;flex-wrap:wrap;}
+.linkbtn{background:none;border:none;color:#3a6ea5;font-family:inherit;font-size:0.9rem;font-weight:700;cursor:pointer;text-decoration:underline;margin-top:12px;}
+.credit{font-size:0.72rem;color:#92815f;text-align:center;margin-top:16px;line-height:1.6;}
+.credit a{color:#3a6ea5;}
+
+/* ===== 複習畫面 ===== */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px;}
+.pill{background:rgba(255,253,246,0.94);border:2px solid #d4c49a;border-radius:999px;padding:5px 12px;font-size:0.88rem;font-weight:700;color:#6e5f49;}
+.backbtn{background:none;border:2px solid #92815f;border-radius:999px;padding:5px 12px;font-family:inherit;font-size:0.82rem;font-weight:700;color:#6e5f49;cursor:pointer;}
+
+.cardbox{perspective:1200px;margin-top:14px;}
+.card{
+  position:relative;width:100%;min-height:250px;cursor:pointer;
+  transform-style:preserve-3d;transition:transform .45s;
+}
+.card.flip{transform:rotateY(180deg);}
+.face{
+  position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;
+  background:#fffdf6;border:2px solid #d4c49a;border-radius:18px;
+  box-shadow:0 6px 0 rgba(140,115,70,0.22);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;
+  padding:22px 18px;text-align:center;
+}
+.face.back{transform:rotateY(180deg);background:#f3f7fc;border-color:#9dbbd8;box-shadow:0 6px 0 rgba(70,100,130,0.22);}
+.face .boxmk{position:absolute;left:12px;top:10px;font-size:0.76rem;color:#a08c62;font-weight:700;letter-spacing:1px;}
+.face.back .boxmk{color:#7a9cbd;}
+.face .front-word{font-size:2.1rem;font-weight:900;line-height:1.3;word-break:break-all;color:#45392a;}
+.face .front-mean{font-size:0.88rem;color:#8a795c;margin-top:10px;line-height:1.55;}
+.face .tipflip{position:absolute;bottom:10px;left:0;right:0;font-size:0.76rem;color:#b6a67e;}
+.face .back-poj{font-size:1.7rem;font-weight:900;color:#2d5680;word-break:break-all;line-height:1.3;}
+.face .back-kanji{font-size:1.35rem;font-weight:900;color:#45392a;margin-top:6px;}
+.face .back-mean{font-size:0.92rem;color:#5c6b7a;margin-top:10px;line-height:1.6;}
+.face .dictlink{display:inline-block;margin-top:12px;font-size:0.84rem;font-weight:700;color:#3a6ea5;text-decoration:underline;}
+.graderow{display:flex;gap:10px;margin-top:14px;}
+.gradebtn{
+  flex:1;border:none;border-radius:14px;padding:13px 6px;font-family:inherit;
+  font-size:1.05rem;font-weight:900;color:#fff;cursor:pointer;
+}
+.gradebtn.ng{background:#c0563e;border-bottom:4px solid #94402d;}
+.gradebtn.ok{background:#3e8e5a;border-bottom:4px solid #2e6e44;}
+.gradebtn:active{transform:translateY(2px);border-bottom-width:2px;}
+.gradebtn small{display:block;font-weight:400;font-size:0.72rem;opacity:0.85;margin-top:2px;}
+.graderow.off{visibility:hidden;}
+.flipbtn{
+  display:block;width:100%;margin-top:14px;background:#3a6ea5;border:none;border-bottom:4px solid #2d5680;
+  border-radius:14px;padding:13px;font-family:inherit;font-size:1.05rem;font-weight:900;color:#fff;cursor:pointer;letter-spacing:3px;
+}
+.flipbtn:active{transform:translateY(2px);border-bottom-width:2px;}
+.hint{font-size:0.74rem;color:#6e5f49;margin-top:8px;text-align:center;line-height:1.6;}
+.toast{
+  position:fixed;left:50%;bottom:86px;transform:translateX(-50%);
+  background:rgba(69,57,42,0.92);color:#fff8e8;border-radius:12px;padding:10px 16px;
+  font-size:0.9rem;line-height:1.6;max-width:90%;text-align:center;opacity:0;pointer-events:none;
+  transition:opacity .25s;z-index:50;
+}
+.toast.show{opacity:1;}
+
+/* ===== 結算 ===== */
+.sumbox{text-align:center;padding:30px 10px 6px;}
+.sumbox .big{font-size:1.6rem;font-weight:900;color:#b3541a;}
+.sumbox .nums{margin-top:14px;font-size:1rem;color:#6e5f49;font-weight:700;line-height:2;}
+
+/* ===== 卡堆 ===== */
+.deklist{margin-top:12px;}
+.dek{
+  background:rgba(255,253,246,0.94);border:2px solid #d4c49a;border-radius:12px;
+  padding:10px 12px;margin-bottom:8px;position:relative;
+}
+.dek .k{font-size:1.05rem;font-weight:900;}
+.dek .p{font-size:0.92rem;color:#2d5680;font-weight:700;margin-left:8px;}
+.dek .m{font-size:0.8rem;color:#6e5f49;margin-top:3px;line-height:1.5;}
+.dek .lv{position:absolute;right:12px;top:10px;font-size:0.76rem;color:#a08c62;font-weight:700;letter-spacing:2px;}
+.dek .dict{font-size:0.78rem;font-weight:700;color:#3a6ea5;text-decoration:underline;margin-left:8px;}
+.screen{display:none;}
+.screen.show{display:block;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 起始畫面 -->
+  <div class="screen show" id="scr-home">
+    <div class="title-card">
+      <h1>🃏 翻卡記詞</h1>
+      <div class="sub">Péng-khah Kì-sû｜收詞來複習，記牢牢</div>
+      <div class="bank" id="bankinfo">題庫載入中⋯⋯</div>
+    </div>
+    <div class="panel">
+      <h2>複習方向</h2>
+      <div class="optrow" id="dirs">
+        <button class="optbtn on" data-dir="k2p">看漢字回想白話字<small>卡面漢字，翻開看POJ</small></button>
+        <button class="optbtn" data-dir="p2k">看白話字回想意思<small>卡面POJ，翻開看漢字</small></button>
+      </div>
+      <button class="bigbtn" id="startbtn">開始複習！</button>
+      <button class="bigbtn minor" id="drawbtn">🃏 抽 10 張新卡</button>
+      <div class="statrow">
+        <span>📬 今仔日愛複習 <span id="home-due">0</span> 張</span>
+        <span>🗂️ 卡堆 <span id="home-total">0</span> 張</span>
+      </div>
+      <div class="statrow" style="margin-top:4px;">
+        <span>🏆 記牢牢（第5盒）<span id="home-done">0</span> 張</span>
+      </div>
+      <div style="text-align:center;"><button class="linkbtn" id="openDek">看我ê卡堆</button></div>
+    </div>
+    <div class="credit">
+      會曉ê卡愈khǹg愈久（1→2→4→8→16工），bē曉ê卡返--去頭1盒明á載閣來。<br>
+      有sńg「拍字做工」ê話，收詞簿ê詞會自動入卡堆。<br>
+      題庫：<a href="https://taijit-sinsusu.pages.dev/" target="_blank" rel="noopener">《臺日新辭書》</a>（東方孝義 1931，公有領域）<br>
+      數位化轉寫・中文翻譯 © 做工仔人台語工作室<br>
+      <a href="../article.html?file=game_cards" target="_top">⬅ 轉去做工á人網站ê「翻卡記詞」頁</a>
+    </div>
+  </div>
+
+  <!-- 複習畫面 -->
+  <div class="screen" id="scr-rev">
+    <div class="topbar">
+      <button class="backbtn" id="quitbtn">← 歇睏</button>
+      <span class="pill">🃏 chhun <span id="left">0</span> 張</span>
+      <span class="pill">✅ <span id="okcount">0</span>｜❌ <span id="ngcount">0</span></span>
+    </div>
+    <div class="cardbox">
+      <div class="card" id="card">
+        <div class="face front">
+          <div class="boxmk" id="boxmk-f"></div>
+          <div class="front-word" id="front-word"></div>
+          <div class="front-mean" id="front-mean"></div>
+          <div class="tipflip">👆 chhih卡片翻--過-來</div>
+        </div>
+        <div class="face back">
+          <div class="boxmk" id="boxmk-b"></div>
+          <div class="back-poj" id="back-poj"></div>
+          <div class="back-kanji" id="back-kanji"></div>
+          <div class="back-mean" id="back-mean"></div>
+          <a class="dictlink" id="dictlink" href="https://taijit-sinsusu.pages.dev/" target="_blank" rel="noopener">去《臺日新辭書》查這條 →</a>
+        </div>
+      </div>
+    </div>
+    <button class="flipbtn" id="flipbtn">翻卡</button>
+    <div class="graderow off" id="graderow">
+      <button class="gradebtn ng" id="ngbtn">❌ bē曉<small>返--去頭1盒</small></button>
+      <button class="gradebtn ok" id="okbtn">✅ 會曉<small>提升1盒，khǹg卡久</small></button>
+    </div>
+    <div class="hint">會曉a̍h bē曉，家己坦白講——騙別人無要緊，騙家己記無牢 😄</div>
+  </div>
+
+  <!-- 結算畫面 -->
+  <div class="screen" id="scr-sum">
+    <div class="sumbox">
+      <div class="big">🎉 今仔日複習煞矣！</div>
+      <div class="nums">
+        ✅ 會曉 <span id="sum-ok">0</span> 張　❌ bē曉 <span id="sum-ng">0</span> 張<br>
+        📬 明á載有 <span id="sum-next">0</span> 張咧等你
+      </div>
+    </div>
+    <div class="panel" style="text-align:center;">
+      <button class="bigbtn" id="sum-home">轉去主畫面</button>
+      <button class="bigbtn minor" id="sum-draw">🃏 閣抽 10 張新卡</button>
+    </div>
+  </div>
+
+  <!-- 卡堆 -->
+  <div class="screen" id="scr-dek">
+    <div class="topbar">
+      <button class="backbtn" id="dekback">← 轉去</button>
+      <span class="pill">🗂️ 卡堆 <span id="dekcount">0</span> 張</span>
+    </div>
+    <div class="deklist" id="deklist"></div>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+    'use strict';
+    const SAVE_KEY = 'pengkhah_v1';
+    const PHAHJI_KEY = 'phahji_v1';
+    const DICT = 'https://taijit-sinsusu.pages.dev/?q=';
+    // 第 b 盒答對了後，隔幾工才閣出現（b=1..5）
+    const INTERVALS = [0, 1, 2, 4, 8, 16];
+    const MAXBOX = 5;
+    const DRAW_N = 10;
+
+    // ===== 存檔 =====
+    let save = { cards: {}, dir: 'k2p' };
+    try {
+        const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+        if (s && typeof s === 'object') save = Object.assign(save, s);
+        if (!save.cards || typeof save.cards !== 'object') save.cards = {};
+    } catch (e) { /* 壞檔重來 */ }
+    function persist() {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* 忽略 */ }
+    }
+    // 本地日期ê天數編號（kah每日一詞仝款ê算法）
+    function today() {
+        const now = new Date();
+        return Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+    }
+
+    // ===== 題庫 =====
+    let bank = [], byKey = {};
+    fetch('game_typing_bank.json')
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(data => {
+            bank = data.entries.map(r => ({
+                kanji: r[0], poj: r[1], pa: r[2],
+                mean: r[3].replace(/。$/, ''),
+                key: r[2] + '|' + r[0]
+            }));
+            bank.forEach(w => { byKey[w.key] = w; });
+            document.getElementById('bankinfo').textContent =
+                '題庫：台日新辭書 ' + bank.length + ' 詞（1931，公有領域）';
+            const added = syncFromPhahji();
+            if (added) toast('ùi收詞簿加入 ' + added + ' 張新卡 🃏');
+            refreshHome();
+        })
+        .catch(e => {
+            document.getElementById('bankinfo').textContent = '題庫載入失敗：' + e.message;
+        });
+
+    // 收詞簿（拍字做工）ê詞自動入卡堆
+    function syncFromPhahji() {
+        let added = 0;
+        try {
+            const p = JSON.parse(localStorage.getItem(PHAHJI_KEY));
+            if (p && p.col) {
+                Object.keys(p.col).forEach(k => {
+                    if (byKey[k] && !save.cards[k]) {
+                        save.cards[k] = { b: 0, d: today() };
+                        added++;
+                    }
+                });
+            }
+        } catch (e) { /* 讀無就準煞 */ }
+        if (added) persist();
+        return added;
+    }
+
+    // 只算iáu tī題庫內ê卡
+    function liveKeys() {
+        return Object.keys(save.cards).filter(k => byKey[k]);
+    }
+    function dueKeys() {
+        const t = today();
+        return liveKeys().filter(k => save.cards[k].d <= t);
+    }
+
+    // ===== 畫面切換 =====
+    const screens = { home: 'scr-home', rev: 'scr-rev', sum: 'scr-sum', dek: 'scr-dek' };
+    function show(name) {
+        Object.keys(screens).forEach(k =>
+            document.getElementById(screens[k]).classList.toggle('show', k === name));
+    }
+
+    // ===== 起始畫面 =====
+    function refreshHome() {
+        const live = liveKeys();
+        document.getElementById('home-due').textContent = dueKeys().length;
+        document.getElementById('home-total').textContent = live.length;
+        document.getElementById('home-done').textContent =
+            live.filter(k => save.cards[k].b >= MAXBOX).length;
+    }
+    const dirRow = document.getElementById('dirs');
+    [...dirRow.children].forEach(b => {
+        b.classList.toggle('on', b.dataset.dir === save.dir);
+        b.addEventListener('click', () => {
+            [...dirRow.children].forEach(x => x.classList.remove('on'));
+            b.classList.add('on');
+            save.dir = b.dataset.dir;
+            persist();
+        });
+    });
+
+    // 抽新卡（ùi題庫隨機抽，收詞簿以外ê詞嘛ē-tàng）
+    function drawNew() {
+        if (!bank.length) return;
+        const pool = bank.filter(w => !save.cards[w.key]);
+        if (!pool.length) { toast('題庫ê詞攏總入卡堆矣！'); return; }
+        shuffle(pool);
+        const n = Math.min(DRAW_N, pool.length);
+        for (let i = 0; i < n; i++) {
+            save.cards[pool[i].key] = { b: 0, d: today() };
+        }
+        persist();
+        refreshHome();
+        toast('抽著 ' + n + ' 張新卡 🃏 今仔日就ē-tàng複習');
+    }
+    document.getElementById('drawbtn').addEventListener('click', drawNew);
+    document.getElementById('sum-draw').addEventListener('click', () => { drawNew(); refreshHome(); show('home'); });
+
+    function shuffle(a) {
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+    }
+
+    // ===== 複習 =====
+    let queue = [];     // 本回合ê key 順序；袂曉ê卡會閣排轉去尾仔
+    let cur = null;     // 目前ê key
+    let okN = 0, ngN = 0;
+    const cardEl = document.getElementById('card');
+    const gradeRow = document.getElementById('graderow');
+    const flipBtn = document.getElementById('flipbtn');
+
+    document.getElementById('startbtn').addEventListener('click', () => {
+        if (!bank.length) return;
+        queue = dueKeys();
+        if (!queue.length) {
+            toast('今仔日無卡通複習 📭 ē-sái先抽新卡');
+            return;
+        }
+        shuffle(queue);
+        okN = 0; ngN = 0;
+        show('rev');
+        nextCard();
+    });
+    document.getElementById('quitbtn').addEventListener('click', () => { refreshHome(); show('home'); });
+
+    function nextCard() {
+        if (!queue.length) { endSession(); return; }
+        cur = queue[0];
+        const w = byKey[cur], c = save.cards[cur];
+        // 換卡ê時直接轉正面，莫跑動畫（免得半中途看著下一張ê答案）
+        cardEl.style.transition = 'none';
+        cardEl.classList.remove('flip');
+        void cardEl.offsetWidth;
+        cardEl.style.transition = '';
+        gradeRow.classList.add('off');
+        flipBtn.style.display = '';
+        const boxTxt = '第 ' + Math.max(c.b, 1) + ' 盒' + (c.b === 0 ? '（新卡）' : '');
+        document.getElementById('boxmk-f').textContent = boxTxt;
+        document.getElementById('boxmk-b').textContent = boxTxt;
+        if (save.dir === 'k2p') {
+            document.getElementById('front-word').textContent = w.kanji;
+            document.getElementById('front-mean').textContent = w.mean;
+        } else {
+            document.getElementById('front-word').textContent = w.poj;
+            document.getElementById('front-mean').textContent = '';
+        }
+        document.getElementById('back-poj').textContent = w.poj;
+        document.getElementById('back-kanji').textContent = w.kanji;
+        document.getElementById('back-mean').textContent = w.mean;
+        document.getElementById('dictlink').href = DICT + encodeURIComponent(w.kanji);
+        document.getElementById('left').textContent = queue.length;
+    }
+
+    function flip() {
+        if (cardEl.classList.contains('flip')) return;
+        cardEl.classList.add('flip');
+        gradeRow.classList.remove('off');
+        flipBtn.style.display = 'none';
+    }
+    cardEl.addEventListener('click', e => {
+        if (e.target.closest('a')) return;   // 揤辭書連結莫翻卡
+        flip();
+    });
+    flipBtn.addEventListener('click', flip);
+
+    function grade(ok) {
+        if (!cardEl.classList.contains('flip')) return;
+        const c = save.cards[cur];
+        queue.shift();
+        if (ok) {
+            okN++;
+            c.b = Math.min(c.b + 1, MAXBOX);
+            c.d = today() + INTERVALS[c.b];
+        } else {
+            ngN++;
+            c.b = 0;
+            c.d = today();
+            queue.push(cur);   // 本回合閣出現一擺
+        }
+        persist();
+        document.getElementById('okcount').textContent = okN;
+        document.getElementById('ngcount').textContent = ngN;
+        nextCard();
+    }
+    document.getElementById('okbtn').addEventListener('click', () => grade(true));
+    document.getElementById('ngbtn').addEventListener('click', () => grade(false));
+    document.addEventListener('keydown', e => {
+        if (!document.getElementById('scr-rev').classList.contains('show')) return;
+        if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
+        else if (cardEl.classList.contains('flip')) {
+            if (e.key === 'ArrowRight') grade(true);
+            else if (e.key === 'ArrowLeft') grade(false);
+        }
+    });
+
+    function endSession() {
+        document.getElementById('sum-ok').textContent = okN;
+        document.getElementById('sum-ng').textContent = ngN;
+        const t = today();
+        document.getElementById('sum-next').textContent =
+            liveKeys().filter(k => save.cards[k].d === t + 1).length;
+        show('sum');
+    }
+    document.getElementById('sum-home').addEventListener('click', () => { refreshHome(); show('home'); });
+
+    // ===== 卡堆 =====
+    document.getElementById('openDek').addEventListener('click', () => {
+        const list = document.getElementById('deklist');
+        list.innerHTML = '';
+        const keys = liveKeys();
+        document.getElementById('dekcount').textContent = keys.length;
+        if (!keys.length) {
+            list.innerHTML = '<div class="hint">卡堆iáu空空。去sńg「拍字做工」收詞，抑是轉去抽新卡！</div>';
+        } else {
+            keys.map(k => ({ w: byKey[k], c: save.cards[k] }))
+                .sort((a, b) => b.c.b - a.c.b || (a.w.pa < b.w.pa ? -1 : 1))
+                .forEach(x => {
+                    const d = document.createElement('div');
+                    d.className = 'dek';
+                    d.innerHTML = '<span class="k"></span><span class="p"></span>'
+                        + '<a class="dict" target="_blank" rel="noopener">查辭書↗</a>'
+                        + '<span class="lv"></span><div class="m"></div>';
+                    d.querySelector('.k').textContent = x.w.kanji;
+                    d.querySelector('.p').textContent = x.w.poj;
+                    d.querySelector('.dict').href = DICT + encodeURIComponent(x.w.kanji);
+                    d.querySelector('.lv').textContent = '●'.repeat(Math.max(x.c.b, 0)) + '○'.repeat(MAXBOX - Math.max(x.c.b, 0));
+                    d.querySelector('.m').textContent = x.w.mean;
+                    list.appendChild(d);
+                });
+        }
+        show('dek');
+    });
+    document.getElementById('dekback').addEventListener('click', () => { refreshHome(); show('home'); });
+
+    let toastTimer;
+    function toast(html) {
+        const t = document.getElementById('toast');
+        t.innerHTML = html;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+})();
+</script>
+</body>
+</html>

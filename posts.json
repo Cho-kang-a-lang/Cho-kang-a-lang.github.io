@@ -396,6 +396,10 @@
         {
           "title": "逐工臆詞",
           "file": "game_guess"
+        },
+        {
+          "title": "翻卡記詞",
+          "file": "game_cards"
         }
       ]
     },
