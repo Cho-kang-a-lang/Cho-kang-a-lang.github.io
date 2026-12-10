@@ -54,39 +54,27 @@ body{
 }
 .nextbtn:active{transform:translateY(2px);border-bottom-width:2px;}
 
-/* 台灣磁磚地圖（示意位置） */
-.map{
-  display:grid;margin-top:10px;gap:6px;
-  grid-template-columns:repeat(4,1fr);
-  grid-auto-rows:54px;
-  grid-template-areas:
-    ".    tpe  kee  .  "
-    "tao  ntp  ntp  yil"
-    "hsm  hsx  hsx  yil"
-    "mia  mia  tcg  hua"
-    "cha  nto  nto  hua"
-    "yun  cyx  cym  hua"
-    "tnn  tnn  pin  tte"
-    "pen  kao  pin  tte";
+/* 台灣地圖（SVG，簡化自g0v整理ê縣市界開放資料） */
+#map{display:block;width:100%;height:auto;margin-top:8px;}
+.cnty{
+  fill:#f2e8cf;stroke:#a3906a;stroke-width:1;cursor:pointer;transition:fill .15s;
 }
-.tile{
-  position:relative;border-radius:10px;cursor:pointer;
-  background:#f2e8cf;border:2px solid #c9b98a;box-shadow:0 4px 0 #a3906a;
-  display:flex;align-items:center;justify-content:center;
-  font-size:0.95rem;font-weight:900;color:#5a4e33;letter-spacing:1px;
-  transition:transform .1s;user-select:none;
+.cnty:hover{fill:#e9dcb2;}
+.cnty.lit{fill:#ffd766;stroke:#c9961f;}
+.cnty.bad{animation:flashBad .45s;}
+@keyframes flashBad{0%,70%{fill:#f3b8b5;stroke:#d9534f;}100%{}}
+.cnty.answer{stroke:#2e7d32;stroke-width:3;}
+.clabel{
+  font-size:11px;font-weight:900;fill:#4a3f28;cursor:pointer;text-anchor:middle;
+  paint-order:stroke;stroke:rgba(255,255,255,0.85);stroke-width:3px;stroke-linejoin:round;
+  user-select:none;font-family:inherit;
 }
-.tile:active{transform:translateY(2px);box-shadow:0 2px 0 #a3906a;}
-.tile.lit{background:#ffd766;border-color:#d9a425;box-shadow:0 4px 0 #b3851a;color:#6b4e00;}
-.tile .badge{
-  position:absolute;right:3px;bottom:2px;font-size:0.58rem;font-weight:700;color:#8a7a52;
+.clabel.lit{fill:#7a5a00;}
+.cbadge{
+  font-size:8.5px;font-weight:700;fill:#86765a;text-anchor:middle;pointer-events:none;
+  paint-order:stroke;stroke:rgba(255,255,255,0.8);stroke-width:2.5px;stroke-linejoin:round;
 }
-.tile.lit .badge{color:#8a6a10;}
-.tile.good{animation:pulseGood .7s;}
-@keyframes pulseGood{0%{background:#8bd17c;}100%{}}
-.tile.bad{animation:shake .35s;background:#f3b8b5;border-color:#d9534f;}
-@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
-.tile.answer{outline:4px solid #2e7d32;z-index:1;}
+.cleader{stroke:#5f7a8e;stroke-width:0.8;stroke-dasharray:2 2;fill:none;pointer-events:none;}
 
 .mapnote{font-size:0.68rem;color:#48617a;text-align:center;margin-top:6px;}
 
@@ -143,8 +131,8 @@ body{
     <div class="reveal" id="reveal"></div>
   </div>
 
-  <div class="map" id="map"></div>
-  <div class="mapnote">※ 磁磚是示意位置，毋是真正ê地圖形</div>
+  <svg id="map" viewBox="0 0 412 564" xmlns="http://www.w3.org/2000/svg"></svg>
+  <div class="mapnote">※ 地圖簡化自政府開放資料縣市界（g0v twgeojson 整理）</div>
 
   <div class="doneall" id="doneall">🎉 全台灣攏hō͘你走透透--矣！<br>逐个舊地號名攏揣著，真gâu！</div>
 
@@ -173,14 +161,13 @@ body{
     const SAVE_KEY = 'kutemia_map_v1';
     const $ = id => document.getElementById(id);
 
-    // ===== 台灣磁磚地圖 =====
-    const TILES = [
-        ['tpe', '台北市'], ['kee', '基隆市'], ['tao', '桃園市'], ['ntp', '新北市'],
-        ['yil', '宜蘭縣'], ['hsm', '新竹市'], ['hsx', '新竹縣'], ['mia', '苗栗縣'],
-        ['tcg', '台中市'], ['hua', '花蓮縣'], ['cha', '彰化縣'], ['nto', '南投縣'],
-        ['yun', '雲林縣'], ['cyx', '嘉義縣'], ['cym', '嘉義市'], ['tnn', '台南市'],
-        ['pin', '屏東縣'], ['tte', '台東縣'], ['pen', '澎湖縣'], ['kao', '高雄市']
-    ];
+    // ===== 台灣地圖（路徑ùi縣市界開放資料簡化--來，viewBox 412×564） =====
+    const PATHS = {"台東縣":{"d":"M323 307 328 310 330 309 327 317 325 328 320 333 319 343 315 346 317 352 316 358 319 359 315 360 313 364 310 364 303 382 299 388 294 398 291 401 287 401 285 404 286 412 284 414 282 419 260 435 258 446 253 452 241 487 241 502 237 504 229 499 227 500 228 495 223 492 226 490 226 487 218 482 220 476 225 474 223 468 219 467 221 461 218 450 220 441 225 434 225 429 232 428 234 425 239 425 241 422 242 412 236 407 237 402 231 395 230 385 236 378 236 374 239 374 237 370 240 361 238 355 243 350 244 341 247 340 252 334 262 331 265 333 268 342 276 343 278 347 282 345 285 346 288 356 295 359 297 363 303 362 305 355 304 352 306 350 310 338 313 336 313 330 319 322 316 320 316 317ZM332 530 331 528 335 529 341 527 342 532 340 533 345 538 345 541 341 541 339 538 336 537 332 534ZM331 437 332 439 327 437 325 431 332 431Z","cx":261,"cy":400},"宜蘭縣":{"d":"M382 112 385 118 388 119 387 120 384 120 385 120 385 123 387 121 386 124 386 130 381 133 381 136 384 139 378 142 375 147 371 166 357 162 350 157 349 158 351 161 350 163 348 161 348 163 345 163 346 167 341 165 337 162 330 162 321 155 316 155 313 157 310 154 305 152 304 144 307 139 316 131 315 127 318 124 316 121 320 119 325 108 330 108 336 105 337 103 342 102 342 100 345 99 344 89 349 88 349 86 359 85 360 82 365 78 372 77 374 71 380 70 383 67 381 64 382 61 388 61 399 57 400 58 394 60 391 65 388 65 388 68 380 77 381 77 378 91Z","cx":351,"cy":125},"台北市":{"d":"M339 21 343 23 342 28 344 28 347 34 345 37 349 39 348 48 352 50 355 50 345 52 345 58 349 60 346 61 340 61 338 57 336 56 335 57 335 54 333 52 330 53 329 50 331 47 332 43 329 39 324 37 331 27 334 27Z","cx":339,"cy":41},"雲林縣":{"d":"M204 271 202 278 205 277 205 279 207 280 215 277 216 279 216 281 217 287 204 286 204 283 194 285 187 282 183 276 174 277 171 279 168 276 161 283 158 283 156 286 151 288 148 293 146 291 144 291 143 297 130 295 128 288 129 282 128 279 129 279 128 279 132 268 136 266 133 265 133 262 132 263 133 262 135 257 137 257 138 253 133 257 132 253 133 254 135 249 131 252 133 248 138 246 142 247 139 246 142 242 154 246 172 245 183 249 203 252 205 257 205 260 203 261ZM117 300 117 301 116 300 114 302 115 299 114 302 112 302 111 305 110 305 111 303 109 304 111 309 108 302 120 294 121 295 122 296 120 296Z","cx":165,"cy":268},"桃園市":{"d":"M285 40 293 36 292 35 299 36 300 38 308 41 307 43 308 42 309 44 314 45 314 46 316 47 314 48 318 52 315 52 316 55 313 56 311 59 305 58 306 64 303 65 304 67 307 66 304 68 304 71 307 72 309 75 308 76 310 79 306 80 312 82 317 81 323 89 319 93 321 99 323 103 327 104 328 108 325 108 320 119 315 122 310 119 309 109 307 109 305 104 301 104 301 93 295 90 293 86 289 87 289 85 287 86 287 84 279 80 280 78 280 74 274 74 273 71 270 72 265 70 265 65 263 64 254 65 258 59 258 57 259 57 258 56 264 48Z","cx":295,"cy":71},"屏東縣":{"d":"M211 540 210 537 213 532 212 528 214 527 214 524 210 508 204 500 203 492 195 481 175 469 173 466 174 466 171 464 171 457 174 446 172 441 173 434 175 425 175 417 177 407 179 406 190 407 198 400 204 398 208 403 212 399 216 399 220 401 224 406 226 403 232 401 236 403 237 409 242 412 239 425 234 425 232 428 228 430 225 429 225 434 220 441 218 452 221 461 219 467 223 468 225 474 220 476 218 482 226 487 226 490 223 491 223 493 228 495 227 500 229 499 236 504 241 502 241 504 240 510 241 518 239 520 242 524 240 527 242 536 238 541 233 543 233 548 236 558 234 558 230 552 224 551 222 548 218 551 218 555 216 554 213 551 214 545ZM161 489 161 485 164 484 166 485Z","cx":209,"cy":463},"台中市":{"d":"M180 179 183 171 181 169 184 170 185 166 189 167 188 165 190 164 191 159 200 146 211 158 221 164 228 166 232 170 243 169 245 168 244 163 247 161 257 163 261 169 264 169 267 165 270 165 274 163 277 159 281 159 286 153 288 153 288 156 291 155 293 149 303 145 305 147 305 152 310 154 312 157 321 155 323 158 321 161 321 165 319 167 316 167 313 172 314 176 309 177 307 181 301 179 298 180 296 177 292 181 289 180 283 183 281 180 277 185 271 185 264 192 262 191 261 193 259 191 255 198 249 196 244 200 240 198 238 203 238 199 233 197 231 200 231 205 228 206 225 212 219 217 217 216 211 216 204 212 204 213 201 212 199 200 190 199 187 197 183 187 180 185 181 182 180 184 176 182Z","cx":241,"cy":178},"台南市":{"d":"M194 344 196 340 198 343 202 342 205 344 193 365 180 377 179 379 176 379 170 393 165 392 160 398 150 395 146 396 142 393 140 394 136 392 134 394 133 388 130 382 116 372 113 368 125 324 134 332 136 332 136 330 139 332 143 326 148 324 147 322 150 322 151 318 154 318 154 317 157 317 160 314 168 312 170 314 173 312 179 316 181 315 180 319 183 319 184 321 183 323 188 326 185 329 185 335 187 338 185 341Z","cx":156,"cy":355},"基隆市":{"d":"M365 29 370 28 374 32 374 31 376 31 375 36 371 35 368 37 369 42 372 43 367 46 354 40 352 34 350 32 362 26 361 28Z","cx":363,"cy":36},"南投縣":{"d":"M292 181 296 177 298 180 301 179 306 180 308 184 299 188 299 191 298 191 298 195 305 199 304 203 298 208 299 211 295 218 298 223 297 232 295 233 296 236 292 243 291 251 287 254 291 258 292 264 288 282 285 282 283 285 279 284 280 287 278 289 279 294 277 296 267 295 262 302 265 304 259 309 258 304 253 303 232 303 228 292 230 284 229 282 226 282 220 280 216 280 215 277 207 280 205 279 205 277 202 278 204 269 203 261 205 260 203 252 209 249 208 246 205 247 202 244 200 245 202 244 201 243 199 243 202 234 203 229 201 228 203 228 201 224 204 223 204 220 203 216 208 216 209 215 217 216 219 217 225 212 228 206 231 205 231 200 233 197 238 199 238 203 240 198 244 200 249 196 255 198 259 191 261 193 262 191 264 192 271 185 277 185 281 180 283 183 289 180Z","cx":254,"cy":243},"澎湖縣":{"d":"M46 272 43 274 42 273 39 277 36 277 36 288 29 288 34 285 32 283 34 282 35 280 33 279 37 274 36 273 39 276 42 271 48 270 50 273 48 275 50 276 49 277 50 279 50 282 53 281 52 285 54 282 55 284 57 281 58 284 59 282 63 289 55 289 49 294 50 297 44 297 44 295 40 291 41 289 42 293 44 293 45 295 49 292 47 290 43 290 43 289 45 289 45 287 42 288 44 286 43 284 46 283 46 285 48 287 50 281 48 279 49 278 47 278 48 276ZM32 317 32 315 34 315 36 322 32 322ZM22 346 20 344 26 344 23 349Z","cx":47,"cy":284},"苗栗縣":{"d":"M287 134 289 134 289 136 295 143 295 147 293 149 291 155 288 156 288 153 286 153 281 159 277 159 274 163 269 166 267 165 263 169 257 163 247 161 244 163 245 168 243 169 232 170 228 166 221 164 211 158 200 146 205 142 208 137 207 136 215 119 221 118 221 116 219 117 222 111 231 108 236 103 236 100 243 97 244 101 249 103 253 102 251 106 253 106 254 109 258 111 258 113 264 117 266 116 268 118 269 121 267 126 265 126 268 129 266 132 267 136Z","cx":245,"cy":139},"嘉義市":{"d":"M172 297 174 295 177 298 180 297 184 302 181 306 177 304 173 308 172 305 166 304 166 298Z","cx":174,"cy":301},"新竹縣":{"d":"M249 74 254 65 262 64 265 65 265 70 270 72 273 71 274 74 280 74 280 78 279 80 287 84 287 86 289 85 289 87 293 86 295 90 301 93 301 104 305 104 307 109 309 109 310 119 314 122 316 121 318 124 315 127 316 131 307 139 303 146 295 147 295 143 289 136 288 133 282 136 278 134 267 136 266 132 268 129 265 126 267 126 269 121 268 118 266 116 264 117 258 113 258 111 254 109 253 106 251 106 253 102 249 103 247 101 248 96 255 92 254 91 258 92 259 94 261 93 260 87 258 85 250 82 247 79Z","cx":281,"cy":107},"新北市":{"d":"M374 71 372 77 365 78 360 82 359 85 349 86 349 88 344 89 345 99 342 100 342 102 337 103 336 105 328 108 327 104 323 103 321 99 319 93 323 90 321 85 316 80 312 82 306 80 310 79 308 76 309 75 307 72 304 71 304 68 307 66 304 67 303 65 306 64 304 59 307 58 311 59 313 56 316 55 315 53 318 52 314 48 316 47 314 46 314 45 309 44 308 42 307 43 308 41 300 38 299 36 300 34 306 35 315 30 316 29 315 28 316 29 318 28 317 25 318 25 317 25 322 19 323 15 327 13 332 8 335 8 336 6 338 8 345 8 350 12 351 16 352 18 353 17 355 21 358 22 361 20 358 24 362 26 350 32 354 40 367 46 372 43 369 42 368 37 371 35 374 37 376 33 379 33 378 35 381 34 390 35 394 34 392 41 395 45 395 50 397 52 401 51 404 53 406 52 406 54 400 58 397 57 388 61 382 61 381 64 383 67 380 70Z","cx":344,"cy":55},"花蓮縣":{"d":"M312 333 306 350 304 350 304 353 305 355 304 360 297 363 295 359 288 356 285 346 282 345 278 347 276 343 268 341 265 332 261 331 263 329 264 327 254 320 258 317 257 315 261 314 261 311 258 309 265 305 262 302 267 295 277 296 279 294 278 289 280 287 279 284 283 285 285 282 287 283 290 278 292 262 291 261 291 258 287 254 291 251 292 243 296 236 295 233 297 232 298 223 295 218 299 211 298 208 304 203 305 199 298 195 299 188 308 185 307 181 309 177 314 176 313 172 316 167 319 167 321 165 321 161 323 158 330 162 337 162 341 165 346 167 345 163 348 163 348 161 350 163 351 161 349 158 350 157 357 162 371 167 367 175 355 185 355 195 348 203 348 209 353 216 350 222 351 216 349 221 348 221 346 224 345 240 342 249 342 256 338 263 335 286 331 295 333 301 330 309 328 310 323 307 319 311 316 317 316 320 319 322 313 330Z","cx":313,"cy":257},"高雄市":{"d":"M175 416 176 425 172 440 174 449 171 457 171 464 167 464 165 461 156 456 157 455 152 453 155 452 154 451 153 452 153 450 146 441 147 440 145 435 147 432 146 429 148 431 149 427 146 429 146 426 140 411 136 410 138 411 139 409 138 405 136 405 137 404 134 394 136 392 140 394 142 393 146 396 150 395 160 398 165 392 170 393 176 379 179 379 180 377 190 368 197 356 203 350 205 344 203 336 203 331 212 333 213 330 216 330 220 323 224 324 227 319 230 319 234 311 240 309 242 306 251 303 258 304 261 314 257 315 258 317 254 321 258 323 259 322 264 327 264 328 260 332 252 334 247 340 244 341 243 350 238 355 240 361 237 370 239 373 236 374 236 378 230 385 231 395 233 398 236 400 236 405 230 401 224 406 220 401 216 399 212 399 208 403 204 398 198 400 190 407 179 406Z","cx":200,"cy":379},"彰化縣":{"d":"M201 228 203 229 202 234 199 243 201 243 202 244 200 245 202 244 205 247 208 246 209 249 203 252 183 249 172 245 154 246 144 243 147 239 151 237 155 227 153 227 157 219 160 219 162 211 168 208 164 208 164 205 172 203 173 197 170 197 169 200 166 200 164 202 173 191 177 191 180 185 183 187 186 194 189 198 199 200 201 212 204 213 204 212 209 215 208 216 203 216 204 220 204 223 201 224 203 228Z","cx":180,"cy":224},"嘉義縣":{"d":"M205 332 203 331 203 336 205 343 198 343 196 340 194 344 186 342 185 329 188 326 183 323 184 321 183 319 180 319 181 315 179 316 173 312 155 316 154 318 150 320 150 322 148 322 146 325 143 326 141 331 138 332 136 330 136 332 135 332 125 324 128 319 131 318 129 317 131 318 133 316 130 313 130 306 128 306 131 300 133 300 126 300 126 295 143 297 144 291 146 291 148 293 151 288 156 286 158 283 161 283 168 276 171 279 174 277 183 276 188 283 194 285 204 283 205 286 217 287 216 281 220 280 226 282 229 282 230 284 228 292 232 302 250 303 242 306 240 309 234 311 230 319 227 319 224 324 220 323 216 330 213 330 212 333Z","cx":185,"cy":306},"新竹市":{"d":"M243 83 245 80 244 79 245 79 244 79 256 84 260 87 261 93 259 94 255 90 255 92 248 96 247 101 244 101 243 97 239 98 241 94 240 89Z","cx":249,"cy":90}};
+    // 面積細ê縣市：標籤khǹg海上，用虛線kā指--入-去
+    const LABEL_OUT = {
+        '台北市': [262, 20], '基隆市': [396, 16], '新竹市': [196, 76],
+        '嘉義市': [96, 316], '彰化縣': [128, 212]
+    };
     const normReg = s => String(s || '').replace(/臺/g, '台').trim();
 
     // ===== 存檔 =====
@@ -237,7 +224,7 @@ body{
                 .then(md => parseEntry(slug, md, regions[slug]))
                 .catch(() => null)
         ));
-        const tileSet = new Set(TILES.map(t => t[1]));
+        const tileSet = new Set(Object.keys(PATHS));
         const bank = list.filter(e => e && tileSet.has(e.region));
         try { sessionStorage.setItem(SAVE_KEY + '_bank', JSON.stringify({ v: 1, bank: bank })); } catch (e) { /* 忽略 */ }
         return bank;
@@ -257,12 +244,13 @@ body{
     }
     function renderMap() {
         const st = regionStats();
-        TILES.forEach(([code, name]) => {
-            const el = $('tile-' + code);
+        Object.keys(PATHS).forEach(name => {
+            const el = ELS[name];
             const list = byRegion[name] || [];
             const done = list.filter(e => SV.done[e.slug]).length;
-            el.classList.toggle('lit', done > 0);
-            el.querySelector('.badge').textContent = list.length ? done + '/' + list.length : '';
+            el.path.classList.toggle('lit', done > 0);
+            el.label.classList.toggle('lit', done > 0);
+            el.badge.textContent = list.length ? done + '/' + list.length : '';
         });
         const doneCount = BANK.filter(e => SV.done[e.slug]).length;
         $('p-done').textContent = doneCount;
@@ -289,7 +277,7 @@ body{
         locked = false;
         $('reveal').classList.remove('show');
         $('q-ask').style.display = '';
-        document.querySelectorAll('.tile.answer').forEach(t => t.classList.remove('answer'));
+        document.querySelectorAll('.cnty.answer').forEach(t => t.classList.remove('answer'));
         if (!queue.length) refillQueue();
         cur = queue.shift();
         if (!cur) { $('q-old').textContent = '（無題目）'; return; }
@@ -309,39 +297,60 @@ body{
         r.classList.add('show');
         $('nextbtn').addEventListener('click', nextQuestion);
     }
-    function tapTile(code, name) {
+    function tapTile(name) {
         if (locked || !cur) return;
-        const el = $('tile-' + code);
+        const el = ELS[name].path;
         if (name === cur.region) {
             const firstInRegion = !(byRegion[name] || []).some(e => SV.done[e.slug]);
             SV.done[cur.slug] = 1;
             persist();
-            el.classList.remove('good'); void el.offsetWidth; el.classList.add('good');
             renderMap();
             if (firstInRegion) toast('🌟 ' + name + ' 點--to̍h-ah！');
             const left = (byRegion[name] || []).filter(e => !SV.done[e.slug]).length;
             if (!left && (byRegion[name] || []).length > 1) toast('🏆 ' + name + ' ê舊地號名攏總揣了--矣！');
             reveal(true, name);
         } else {
-            el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad');
-            setTimeout(() => el.classList.remove('bad'), 400);
-            const ansCode = TILES.find(t => t[1] === cur.region);
-            if (ansCode) $('tile-' + ansCode[0]).classList.add('answer');
+            el.classList.remove('bad'); void el.getBBox(); el.classList.add('bad');
+            setTimeout(() => el.classList.remove('bad'), 500);
+            if (ELS[cur.region]) ELS[cur.region].path.classList.add('answer');
             queue.push(cur); // 後壁koh再出
             reveal(false, name);
         }
     }
 
-    // ===== 初始化 =====
+    // ===== 初始化：起地圖 =====
+    const SVGNS = 'http://www.w3.org/2000/svg';
     const map = $('map');
-    TILES.forEach(([code, name]) => {
-        const d = document.createElement('div');
-        d.className = 'tile';
-        d.id = 'tile-' + code;
-        d.style.gridArea = code;
-        d.innerHTML = name + '<span class="badge"></span>';
-        d.addEventListener('click', () => tapTile(code, name));
-        map.appendChild(d);
+    const ELS = {};
+    const gPaths = document.createElementNS(SVGNS, 'g');
+    const gMarks = document.createElementNS(SVGNS, 'g');
+    map.appendChild(gPaths); map.appendChild(gMarks);
+    Object.keys(PATHS).forEach(name => {
+        const info = PATHS[name];
+        const p = document.createElementNS(SVGNS, 'path');
+        p.setAttribute('d', info.d);
+        p.setAttribute('class', 'cnty');
+        p.addEventListener('click', () => tapTile(name));
+        gPaths.appendChild(p);
+        const out = LABEL_OUT[name];
+        const lx = out ? out[0] : info.cx, ly = out ? out[1] : info.cy;
+        if (out) {
+            const ln = document.createElementNS(SVGNS, 'path');
+            ln.setAttribute('d', 'M' + lx + ' ' + (ly + 3) + 'L' + info.cx + ' ' + info.cy);
+            ln.setAttribute('class', 'cleader');
+            gMarks.appendChild(ln);
+        }
+        const t = document.createElementNS(SVGNS, 'text');
+        t.setAttribute('x', lx); t.setAttribute('y', ly);
+        t.setAttribute('class', 'clabel');
+        t.textContent = name;
+        t.addEventListener('click', () => tapTile(name));
+        gMarks.appendChild(t);
+        const b = document.createElementNS(SVGNS, 'text');
+        b.setAttribute('x', lx); b.setAttribute('y', ly + 11);
+        b.setAttribute('class', 'cbadge');
+        gMarks.appendChild(b);
+        ELS[name] = { path: p, label: t, badge: b };
     });
 
     $('rulebtn').addEventListener('click', () => $('rule-ov').classList.add('show'));
