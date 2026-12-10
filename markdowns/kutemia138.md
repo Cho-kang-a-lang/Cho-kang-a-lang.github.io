@@ -3,7 +3,7 @@ title: 【台灣舊地號名】138. 龜崙社
 date: 2026-10-03 20:00:00
 img: /medias/featureimages/kutemia138.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 龜崙社
+description: 台灣舊地號名, 龜崙社, 龜山
 tags:
 - Tâi-gí
 - 台語

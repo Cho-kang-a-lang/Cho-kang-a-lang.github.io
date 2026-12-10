@@ -3,7 +3,7 @@ title: 【台灣舊地號名】137. 公埔
 date: 2026-09-26 20:00:00
 img: /medias/featureimages/kutemia137.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 公埔
+description: 台灣舊地號名, 公埔, 富里
 tags:
 - Tâi-gí
 - 台語

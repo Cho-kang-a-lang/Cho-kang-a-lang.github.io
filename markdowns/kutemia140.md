@@ -3,7 +3,7 @@ title: 【台灣舊地號名】140. 關帝廳
 date: 2026-10-17 20:00:00
 img: /medias/featureimages/kutemia140.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 關帝廳
+description: 台灣舊地號名, 關帝廳, 永靖
 tags:
 - Tâi-gí
 - 台語

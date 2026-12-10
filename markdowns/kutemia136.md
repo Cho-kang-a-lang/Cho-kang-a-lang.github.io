@@ -3,7 +3,7 @@ title: 【台灣舊地號名】136. 國姓埔
 date: 2026-09-19 20:00:00
 img: /medias/featureimages/kutemia136.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 國姓埔
+description: 台灣舊地號名, 國姓埔, 國姓
 tags:
 - Tâi-gí
 - 台語

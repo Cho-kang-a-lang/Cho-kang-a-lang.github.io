@@ -3,7 +3,7 @@ title: 【台灣舊地號名】135. 高樹跤
 date: 2026-09-12 20:00:00
 img: /medias/featureimages/kutemia135.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 高樹跤
+description: 台灣舊地號名, 高樹跤, 高樹
 tags:
 - Tâi-gí
 - 台語

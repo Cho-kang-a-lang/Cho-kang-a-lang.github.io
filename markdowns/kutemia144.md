@@ -3,7 +3,7 @@ title: 【台灣舊地號名】144. 內埔
 date: 2026-11-14 20:00:00
 img: /medias/featureimages/kutemia144.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 內埔
+description: 台灣舊地號名, 內埔, 后里
 tags:
 - Tâi-gí
 - 台語

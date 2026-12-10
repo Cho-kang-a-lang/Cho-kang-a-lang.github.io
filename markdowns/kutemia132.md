@@ -3,7 +3,7 @@ title: 【台灣舊地號名】132. 九芎林
 date: 2026-08-29 20:00:00
 img: /medias/featureimages/kutemia132.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 九芎林
+description: 台灣舊地號名, 九芎林, 芎林
 tags:
 - Tâi-gí
 - 台語

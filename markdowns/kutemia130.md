@@ -3,7 +3,7 @@ title: 【台灣舊地號名】130. 吉野
 date: 2026-08-15 20:00:00
 img: /medias/featureimages/kutemia130.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 吉野
+description: 台灣舊地號名, 吉野, 吉安
 tags:
 - Tâi-gí
 - 台語

@@ -3,7 +3,7 @@ title: 【台灣舊地號名】123.東石
 date: 2026-06-20 20:00:00
 img: /medias/featureimages/kutemia123.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 東石
+description: 台灣舊地號名, 東石, 東石
 tags:
 - Tâi-gí
 - 台語

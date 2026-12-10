@@ -3,7 +3,7 @@ title: 【台灣舊地號名】142. 竿(菅)蓁林
 date: 2026-10-31 20:00:00
 img: /medias/featureimages/kutemia142.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 竿(菅)蓁林
+description: 台灣舊地號名, 竿(菅)蓁林, 岡山
 tags:
 - Tâi-gí
 - 台語

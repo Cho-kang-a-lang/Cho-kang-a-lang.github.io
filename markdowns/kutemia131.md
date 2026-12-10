@@ -3,7 +3,7 @@ title: 【台灣舊地號名】131. 金崙
 date: 2026-08-22 20:00:00
 img: /medias/featureimages/kutemia131.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 金崙
+description: 台灣舊地號名, 金崙, 太麻里
 tags:
 - Tâi-gí
 - 台語
