@@ -220,6 +220,8 @@
         .daily-word-kanji { font-size: 1.6rem; font-weight: 900; color: var(--text-main); }
         .daily-word-poj { font-size: 1.05rem; color: var(--primary-color); font-weight: 700; margin-left: 10px; }
         .daily-word-mean { font-size: 0.9rem; color: var(--text-muted); line-height: 1.6; margin-top: 2px; }
+        .daily-word-wordlink { text-decoration: none; }
+        .daily-word-wordlink:hover .daily-word-kanji { text-decoration: underline; }
         .daily-word-links { display: flex; flex-direction: column; gap: 6px; }
         .daily-word-link { font-size: 0.88rem; font-weight: 700; color: var(--primary-color); white-space: nowrap; }
         .daily-word-link:hover { text-decoration: underline; }
@@ -301,10 +303,10 @@
         <div class="daily-word-inner">
             <div class="daily-word-label">📅 Ta̍k-kang 1 tè sû<span class="poj-small">每日一詞</span></div>
             <div class="daily-word-body">
-                <div>
+                <a class="daily-word-wordlink" id="dw-dict" href="https://taijit-sinsusu.pages.dev/" target="_blank" rel="noopener" title="去《臺日新辭書》查這條">
                     <span class="daily-word-kanji" id="dw-kanji"></span>
                     <span class="daily-word-poj" id="dw-poj"></span>
-                </div>
+                </a>
                 <div class="daily-word-mean" id="dw-mean"></div>
             </div>
             <div class="daily-word-links">
@@ -366,7 +368,7 @@
                 <div class="stat-label">集台語小詞典</div>
             </div>
             <div class="stat-item">
-                <div class="stat-num">8</div>
+                <div class="stat-num">13</div>
                 <div class="stat-label">款互動遊戲</div>
             </div>
         </div>
@@ -888,6 +890,7 @@
                 document.getElementById('dw-kanji').textContent = w.kanji;
                 document.getElementById('dw-poj').textContent = w.poj;
                 document.getElementById('dw-mean').textContent = w.mean;
+                document.getElementById('dw-dict').href = 'https://taijit-sinsusu.pages.dev/?q=' + encodeURIComponent(w.kanji);
                 box.style.display = '';
             }
             // 今仔日已經抽--過：免閣抓題庫

@@ -117,6 +117,7 @@ body{
 .dek .k{font-size:1.05rem;font-weight:900;}
 .dek .p{font-size:0.92rem;color:#3a6ea5;font-weight:700;margin-left:8px;}
 .dek .m{font-size:0.8rem;color:#5a6572;margin-top:3px;line-height:1.5;}
+.dek .dict{font-size:0.78rem;font-weight:700;color:#3a6ea5;text-decoration:underline;margin-left:8px;}
 .screen{display:none;}
 .screen.show{display:block;}
 </style>
@@ -151,7 +152,8 @@ body{
     </div>
     <div class="credit">
       題庫：《臺日新辭書》（東方孝義 1931，公有領域）<br>
-      數位化轉寫・中文翻譯 © 做工仔人台語工作室
+      數位化轉寫・中文翻譯 © 做工仔人台語工作室<br>
+      <a href="../article.html?file=game_typing" target="_top" style="color:#3a6ea5;">⬅ 轉去做工á人網站ê「拍字做工」頁</a>
     </div>
   </div>
 
@@ -519,9 +521,10 @@ body{
                 .forEach(w => {
                     const d = document.createElement('div');
                     d.className = 'dek';
-                    d.innerHTML = '<span class="k"></span><span class="p"></span><div class="m"></div>';
+                    d.innerHTML = '<span class="k"></span><span class="p"></span><a class="dict" target="_blank" rel="noopener">查辭書↗</a><div class="m"></div>';
                     d.querySelector('.k').textContent = w.kanji;
                     d.querySelector('.p').textContent = w.poj;
+                    d.querySelector('.dict').href = 'https://taijit-sinsusu.pages.dev/?q=' + encodeURIComponent(w.kanji);
                     d.querySelector('.m').textContent = w.mean;
                     list.appendChild(d);
                 });
