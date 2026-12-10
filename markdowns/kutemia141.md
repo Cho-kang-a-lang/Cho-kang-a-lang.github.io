@@ -3,7 +3,7 @@ title: 【台灣舊地號名】141. 官佃
 date: 2026-10-24 20:00:00
 img: /medias/featureimages/kutemia141.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 官佃
+description: 台灣舊地號名, 官佃, 官田
 tags:
 - Tâi-gí
 - 台語

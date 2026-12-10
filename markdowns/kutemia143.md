@@ -3,7 +3,7 @@ title: 【台灣舊地號名】143. 來社
 date: 2026-11-07 20:00:00
 img: /medias/featureimages/kutemia143.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 來社
+description: 台灣舊地號名, 來社, 來義
 tags:
 - Tâi-gí
 - 台語

@@ -3,7 +3,7 @@ title: 【台灣舊地號名】139. 關帝廟
 date: 2026-10-10 20:00:00
 img: /medias/featureimages/kutemia139.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 關帝廟
+description: 台灣舊地號名, 關帝廟, 關廟
 tags:
 - Tâi-gí
 - 台語

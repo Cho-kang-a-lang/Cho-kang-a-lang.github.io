@@ -3,7 +3,7 @@ title: 【台灣舊地號名】129. 鹽埔
 date: 2026-08-08 20:00:00
 img: /medias/featureimages/kutemia129.jpg
 categories: [台灣舊地號名]
-description: 台灣舊地號名, 鹽埔
+description: 台灣舊地號名, 鹽埔, 鹽埔
 tags:
 - Tâi-gí
 - 台語
