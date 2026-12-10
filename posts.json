@@ -400,6 +400,10 @@
         {
           "title": "翻卡記詞",
           "file": "game_cards"
+        },
+        {
+          "title": "走揣舊地號名",
+          "file": "game_kutemia"
         }
       ]
     },

@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>走揣舊地號名 Cháu-chhōe Kū Tē-hō-miâ</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:linear-gradient(180deg,#8ec3de 0%,#aed7ea 55%,#cfe8f3 100%);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  overflow-x:hidden;color:#2b3440;
+}
+.wrap{width:100%;max-width:440px;padding:10px 12px 30px;}
+
+.titlebar{display:flex;align-items:center;justify-content:space-between;padding:12px 2px 4px;}
+.titlebar h1{font-size:1.3rem;font-weight:900;color:#1f5c8b;letter-spacing:1px;}
+.titlebar h1 small{display:block;font-size:0.7rem;font-weight:400;color:#48617a;letter-spacing:0.5px;}
+.iconbtn{
+  background:rgba(255,255,255,0.85);border:2px solid #9db8c9;border-radius:10px;
+  width:38px;height:38px;font-size:1.05rem;cursor:pointer;line-height:1;
+}
+.iconbtn:active{transform:translateY(1px);}
+
+.progress{
+  display:flex;justify-content:center;gap:14px;margin-top:6px;
+  font-size:0.82rem;font-weight:700;color:#355873;
+}
+.progress b{color:#b3541a;}
+
+/* 題目卡 */
+.quiz{
+  background:rgba(255,255,255,0.92);border:2px solid #9db8c9;border-radius:14px;
+  padding:10px 14px;margin-top:8px;text-align:center;box-shadow:0 3px 0 rgba(40,70,95,0.2);
+}
+.quiz .lab{font-size:0.78rem;font-weight:700;color:#b3541a;}
+.quiz .old{font-size:1.5rem;font-weight:900;line-height:1.3;color:#2b3440;}
+.quiz .ask{font-size:0.85rem;color:#48617a;margin-top:2px;}
+
+/* 揭曉卡 */
+.reveal{display:none;margin-top:6px;font-size:0.92rem;line-height:1.7;}
+.reveal.show{display:block;}
+.reveal .ans{font-weight:900;}
+.reveal .ok{color:#2e7d32;}
+.reveal .ng{color:#c62828;}
+.reveal a{color:#1f5c8b;font-weight:700;}
+.nextbtn{
+  display:inline-block;margin-top:8px;background:#e8903a;border:none;border-bottom:4px solid #b56a20;
+  border-radius:12px;padding:9px 26px;font-family:inherit;font-size:1rem;font-weight:900;color:#fff;
+  cursor:pointer;letter-spacing:2px;
+}
+.nextbtn:active{transform:translateY(2px);border-bottom-width:2px;}
+
+/* 台灣磁磚地圖（示意位置） */
+.map{
+  display:grid;margin-top:10px;gap:6px;
+  grid-template-columns:repeat(4,1fr);
+  grid-auto-rows:54px;
+  grid-template-areas:
+    ".    tpe  kee  .  "
+    "tao  ntp  ntp  yil"
+    "hsm  hsx  hsx  yil"
+    "mia  mia  tcg  hua"
+    "cha  nto  nto  hua"
+    "yun  cyx  cym  hua"
+    "tnn  tnn  pin  tte"
+    "pen  kao  pin  tte";
+}
+.tile{
+  position:relative;border-radius:10px;cursor:pointer;
+  background:#f2e8cf;border:2px solid #c9b98a;box-shadow:0 4px 0 #a3906a;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.95rem;font-weight:900;color:#5a4e33;letter-spacing:1px;
+  transition:transform .1s;user-select:none;
+}
+.tile:active{transform:translateY(2px);box-shadow:0 2px 0 #a3906a;}
+.tile.lit{background:#ffd766;border-color:#d9a425;box-shadow:0 4px 0 #b3851a;color:#6b4e00;}
+.tile .badge{
+  position:absolute;right:3px;bottom:2px;font-size:0.58rem;font-weight:700;color:#8a7a52;
+}
+.tile.lit .badge{color:#8a6a10;}
+.tile.good{animation:pulseGood .7s;}
+@keyframes pulseGood{0%{background:#8bd17c;}100%{}}
+.tile.bad{animation:shake .35s;background:#f3b8b5;border-color:#d9534f;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-5px);}75%{transform:translateX(5px);}}
+.tile.answer{outline:4px solid #2e7d32;z-index:1;}
+
+.mapnote{font-size:0.68rem;color:#48617a;text-align:center;margin-top:6px;}
+
+/* 完成橫幅 */
+.doneall{
+  display:none;background:#fff8e6;border:2px solid #d9a425;border-radius:14px;
+  padding:14px;margin-top:10px;text-align:center;font-weight:900;color:#8a6a10;line-height:1.7;
+}
+.doneall.show{display:block;}
+
+/* 覆蓋層 */
+.overlay{
+  display:none;position:fixed;inset:0;background:rgba(30,45,60,0.55);z-index:40;
+  align-items:center;justify-content:center;padding:18px;
+}
+.overlay.show{display:flex;}
+.modal{
+  background:#fdfefe;border-radius:18px;max-width:400px;width:100%;max-height:82vh;overflow-y:auto;
+  padding:18px;border:2px solid #9db8c9;
+}
+.modal h2{font-size:1.05rem;font-weight:900;color:#1f5c8b;margin-bottom:10px;}
+.modal p{font-size:0.88rem;line-height:1.75;margin-bottom:8px;}
+.modal .closebtn{
+  display:block;width:100%;margin-top:10px;background:#e8903a;border:none;border-bottom:4px solid #b56a20;
+  border-radius:12px;padding:10px;font-family:inherit;font-size:0.95rem;font-weight:900;color:#fff;cursor:pointer;
+}
+.toast{
+  position:fixed;left:50%;bottom:70px;transform:translateX(-50%);
+  background:rgba(30,45,60,0.92);color:#f5f8fb;border-radius:12px;padding:10px 16px;
+  font-size:0.9rem;line-height:1.6;max-width:90%;text-align:center;opacity:0;pointer-events:none;
+  transition:opacity .25s;z-index:50;
+}
+.toast.show{opacity:1;}
+.credit{font-size:0.72rem;color:#48617a;text-align:center;margin-top:14px;line-height:1.6;}
+.credit a{color:#1f5c8b;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="titlebar">
+    <h1>🧭 走揣舊地號名<small>Cháu-chhōe Kū Tē-hō-miâ</small></h1>
+    <button class="iconbtn" id="rulebtn" title="按怎sńg">❓</button>
+  </div>
+
+  <div class="progress">
+    <span>揣著 <b id="p-done">0</b>/<span id="p-total">…</span> 个所在</span>
+    <span>點to̍h <b id="p-lit">0</b>/<span id="p-reg">…</span> 个縣市</span>
+  </div>
+
+  <div class="quiz" id="quiz">
+    <div class="lab">🔍 這个舊地號名tī tó位？</div>
+    <div class="old" id="q-old">題目teh載入……</div>
+    <div class="ask" id="q-ask">tī下跤ê地圖點彼个縣市</div>
+    <div class="reveal" id="reveal"></div>
+  </div>
+
+  <div class="map" id="map"></div>
+  <div class="mapnote">※ 磁磚是示意位置，毋是真正ê地圖形</div>
+
+  <div class="doneall" id="doneall">🎉 全台灣攏hō͘你走透透--矣！<br>逐个舊地號名攏揣著，真gâu！</div>
+
+  <div class="credit">
+    題目ùi<a href="../category.html?cat=台灣舊地號名" target="_top">【台灣舊地號名】</a>系列文章自動產生，<br>
+    新文章上線就自動加新題｜做工仔人台語工作室
+  </div>
+</div>
+
+<div class="overlay" id="rule-ov">
+  <div class="modal">
+    <h2>按怎sńg？</h2>
+    <p>逐題hō͘你一个<b>台灣舊地號名</b>（像「豆仔埔」），你tī地圖頂點伊tī ê<b>縣市</b>。</p>
+    <p>點著--矣！彼个縣市ē<b>點to̍h金黃色</b>，koh kā你講這个所在這陣叫啥名，mā ē-tàng連去讀彼篇文章。</p>
+    <p>點毋著無要緊，會kā你報正確ê位置，彼題後壁koh會再出，到你會記得為止。</p>
+    <p>目標：kā逐个縣市攏點--to̍h，全台灣走透透！進度會家己記tiâu--leh，後擺koh來繼續行。</p>
+    <button class="closebtn" data-close="rule-ov">知影--矣，出發！</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+    'use strict';
+    const SAVE_KEY = 'kutemia_map_v1';
+    const $ = id => document.getElementById(id);
+
+    // ===== 台灣磁磚地圖 =====
+    const TILES = [
+        ['tpe', '台北市'], ['kee', '基隆市'], ['tao', '桃園市'], ['ntp', '新北市'],
+        ['yil', '宜蘭縣'], ['hsm', '新竹市'], ['hsx', '新竹縣'], ['mia', '苗栗縣'],
+        ['tcg', '台中市'], ['hua', '花蓮縣'], ['cha', '彰化縣'], ['nto', '南投縣'],
+        ['yun', '雲林縣'], ['cyx', '嘉義縣'], ['cym', '嘉義市'], ['tnn', '台南市'],
+        ['pin', '屏東縣'], ['tte', '台東縣'], ['pen', '澎湖縣'], ['kao', '高雄市']
+    ];
+    const normReg = s => String(s || '').replace(/臺/g, '台').trim();
+
+    // ===== 存檔 =====
+    function load() {
+        try { return JSON.parse(localStorage.getItem(SAVE_KEY)) || {}; } catch (e) { return {}; }
+    }
+    const SV = load();
+    SV.done = SV.done || {};
+    function persist() {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(SV)); } catch (e) { /* 忽略 */ }
+    }
+
+    let toastT = null;
+    function toast(msg) {
+        const el = $('toast');
+        el.textContent = msg; el.classList.add('show');
+        clearTimeout(toastT);
+        toastT = setTimeout(() => el.classList.remove('show'), 2000);
+    }
+
+    // ===== 題庫：執行期ùi文章自動產生 =====
+    // 註冊表＝kutemia-regions.json ∩ posts.json files[]；未發布（date tī未來）ê袂出題
+    function parseEntry(slug, md, region) {
+        const text = md.replace(/^﻿/, '');
+        const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+        if (!m) return null;
+        const fm = m[1];
+        const g = k => { const r = fm.match(new RegExp('^' + k + ':[ \\t]*(.+)$', 'm')); return r ? r[1].trim() : ''; };
+        const date = g('date');
+        if (date && new Date(date.replace(/-/g, '/')) > new Date()) return null; // 預約發布
+        const title = g('title');
+        const tm = title.match(/】\s*\d+[.\s]*(.+)$/);
+        if (!tm) return null;
+        const old = tm[1].trim();
+        // 今名：description「台灣舊地號名, 舊名…, 今名」取尾節；無就留空（卡片優雅降級）
+        const parts = g('description').split(/[,，]/).map(s => s.trim()).filter(Boolean);
+        const now = parts.length >= 3 ? parts[parts.length - 1] : '';
+        return { slug: slug, old: old, now: now, region: normReg(region) };
+    }
+    async function buildBank() {
+        try {
+            const c = JSON.parse(sessionStorage.getItem(SAVE_KEY + '_bank'));
+            if (c && c.v === 1 && Array.isArray(c.bank) && c.bank.length) return c.bank;
+        } catch (e) { /* 重抓 */ }
+        const [regions, posts] = await Promise.all([
+            fetch('../island/kutemia-regions.json').then(r => r.json()),
+            fetch('../posts.json?v=' + Date.now()).then(r => r.json())
+        ]);
+        const published = new Set(posts.files || []);
+        const slugs = Object.keys(regions).filter(s => published.has(s));
+        const list = await Promise.all(slugs.map(slug =>
+            fetch('../markdowns/' + slug + '.md')
+                .then(r => { if (!r.ok) throw new Error(); return r.text(); })
+                .then(md => parseEntry(slug, md, regions[slug]))
+                .catch(() => null)
+        ));
+        const tileSet = new Set(TILES.map(t => t[1]));
+        const bank = list.filter(e => e && tileSet.has(e.region));
+        try { sessionStorage.setItem(SAVE_KEY + '_bank', JSON.stringify({ v: 1, bank: bank })); } catch (e) { /* 忽略 */ }
+        return bank;
+    }
+
+    // ===== 遊戲狀態 =====
+    let BANK = [], queue = [], cur = null, locked = false;
+    const byRegion = {};
+
+    function regionStats() {
+        const lit = new Set(), all = new Set();
+        BANK.forEach(e => {
+            all.add(e.region);
+            if (SV.done[e.slug]) lit.add(e.region);
+        });
+        return { lit: lit, all: all };
+    }
+    function renderMap() {
+        const st = regionStats();
+        TILES.forEach(([code, name]) => {
+            const el = $('tile-' + code);
+            const list = byRegion[name] || [];
+            const done = list.filter(e => SV.done[e.slug]).length;
+            el.classList.toggle('lit', done > 0);
+            el.querySelector('.badge').textContent = list.length ? done + '/' + list.length : '';
+        });
+        const doneCount = BANK.filter(e => SV.done[e.slug]).length;
+        $('p-done').textContent = doneCount;
+        $('p-total').textContent = BANK.length;
+        $('p-lit').textContent = st.lit.size;
+        $('p-reg').textContent = st.all.size;
+        if (doneCount === BANK.length && BANK.length) {
+            $('doneall').classList.add('show');
+        }
+    }
+    function shuffle(a) {
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            const t = a[i]; a[i] = a[j]; a[j] = t;
+        }
+        return a;
+    }
+    function refillQueue() {
+        const todo = shuffle(BANK.filter(e => !SV.done[e.slug]));
+        const done = shuffle(BANK.filter(e => SV.done[e.slug]));
+        queue = todo.concat(done); // 未揣著--ê代先
+    }
+    function nextQuestion() {
+        locked = false;
+        $('reveal').classList.remove('show');
+        $('q-ask').style.display = '';
+        document.querySelectorAll('.tile.answer').forEach(t => t.classList.remove('answer'));
+        if (!queue.length) refillQueue();
+        cur = queue.shift();
+        if (!cur) { $('q-old').textContent = '（無題目）'; return; }
+        $('q-old').textContent = cur.old;
+    }
+    function reveal(correct, pickedName) {
+        locked = true;
+        $('q-ask').style.display = 'none';
+        const r = $('reveal');
+        let html = correct
+            ? '<span class="ans ok">✅ 著--矣！tō是' + cur.region + '</span><br>'
+            : '<span class="ans ng">✖ 毋是' + pickedName + '--neh，是<b>' + cur.region + '</b>！</span><br>';
+        html += '「' + cur.old + '」' + (cur.now && cur.now !== cur.old ? ' 這陣叫做「<b>' + cur.now + '</b>」' : '') +
+            ' <a href="../article.html?file=' + cur.slug + '" target="_top">📖 讀這篇</a><br>' +
+            '<button class="nextbtn" id="nextbtn">下一題 ➜</button>';
+        r.innerHTML = html;
+        r.classList.add('show');
+        $('nextbtn').addEventListener('click', nextQuestion);
+    }
+    function tapTile(code, name) {
+        if (locked || !cur) return;
+        const el = $('tile-' + code);
+        if (name === cur.region) {
+            const firstInRegion = !(byRegion[name] || []).some(e => SV.done[e.slug]);
+            SV.done[cur.slug] = 1;
+            persist();
+            el.classList.remove('good'); void el.offsetWidth; el.classList.add('good');
+            renderMap();
+            if (firstInRegion) toast('🌟 ' + name + ' 點--to̍h-ah！');
+            const left = (byRegion[name] || []).filter(e => !SV.done[e.slug]).length;
+            if (!left && (byRegion[name] || []).length > 1) toast('🏆 ' + name + ' ê舊地號名攏總揣了--矣！');
+            reveal(true, name);
+        } else {
+            el.classList.remove('bad'); void el.offsetWidth; el.classList.add('bad');
+            setTimeout(() => el.classList.remove('bad'), 400);
+            const ansCode = TILES.find(t => t[1] === cur.region);
+            if (ansCode) $('tile-' + ansCode[0]).classList.add('answer');
+            queue.push(cur); // 後壁koh再出
+            reveal(false, name);
+        }
+    }
+
+    // ===== 初始化 =====
+    const map = $('map');
+    TILES.forEach(([code, name]) => {
+        const d = document.createElement('div');
+        d.className = 'tile';
+        d.id = 'tile-' + code;
+        d.style.gridArea = code;
+        d.innerHTML = name + '<span class="badge"></span>';
+        d.addEventListener('click', () => tapTile(code, name));
+        map.appendChild(d);
+    });
+
+    $('rulebtn').addEventListener('click', () => $('rule-ov').classList.add('show'));
+    document.querySelectorAll('[data-close]').forEach(b =>
+        b.addEventListener('click', () => $(b.getAttribute('data-close')).classList.remove('show')));
+    document.querySelectorAll('.overlay').forEach(ov =>
+        ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('show'); }));
+
+    buildBank().then(bank => {
+        BANK = bank;
+        BANK.forEach(e => { (byRegion[e.region] = byRegion[e.region] || []).push(e); });
+        renderMap();
+        refillQueue();
+        nextQuestion();
+        if (!SV.seen) { $('rule-ov').classList.add('show'); SV.seen = 1; persist(); }
+    }).catch(() => {
+        $('q-old').textContent = '題庫載入無成功';
+        $('q-ask').textContent = '請重新整理看māi';
+    });
+})();
+</script>
+</body>
+</html>
