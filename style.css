@@ -74,6 +74,8 @@ a { text-decoration: none; color: inherit; }
 
 .sub-dropdown-menu { position: absolute; top: 0; left: 100%; background-color: var(--white); min-width: 280px; box-shadow: var(--shadow-md); border-radius: 8px; border: 1px solid var(--border-color); display: none; flex-direction: column; list-style: none; padding: 10px 0; overflow: visible !important; }
 .dropdown-item.has-sub:hover > .sub-dropdown-menu { display: flex; animation: fadeIn 0.2s ease; }
+/* 子選單會超出視窗右邊界時改向左展開（由 posts-loader.js 偵測加上） */
+.sub-dropdown-menu.flip { left: auto; right: 100%; }
 
 /* 只有最後一層長列表才會套用這個滾動樣式 */
 .scrollable-menu { max-height: 75vh; overflow-y: auto !important; overflow-x: hidden !important; }

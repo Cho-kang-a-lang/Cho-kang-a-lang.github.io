@@ -332,3 +332,28 @@ async function loadPostsData() {
 
     return data;
 }
+
+/**
+ * 桌面版巢狀子選單邊界偵測：
+ * 子選單預設向右展開（left:100%），層級深抑是視窗較窄ê時
+ * 會超出右邊界，就kā加 .flip 改向左展開。
+ * 用事件委派，選單是動態注入--ê嘛掠會著。
+ */
+document.addEventListener('mouseover', function (e) {
+    if (!e.target || !e.target.closest) return;
+    const li = e.target.closest('.dropdown-item.has-sub');
+    if (!li) return;
+    const sub = li.querySelector(':scope > .sub-dropdown-menu');
+    if (!sub) return;
+    // 手機版選單是 position:static 直排，免處理
+    if (window.getComputedStyle(sub).position !== 'absolute') {
+        sub.classList.remove('flip');
+        return;
+    }
+    sub.classList.remove('flip');
+    // 這時 :hover 已經kā子選單展開，量會著實際闊度
+    const liRect = li.getBoundingClientRect();
+    if (liRect.right + sub.offsetWidth > document.documentElement.clientWidth - 4) {
+        sub.classList.add('flip');
+    }
+});
