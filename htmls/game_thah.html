@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>疊疊唸 Tha̍h-tha̍h-liām</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
+html,body{height:100%;}
+body{
+  font-family:'Noto Sans TC',sans-serif;
+  background:linear-gradient(180deg,#eef6e9 0%,#dceccf 60%,#c8dfb4 100%);
+  min-height:100vh;display:flex;flex-direction:column;align-items:center;
+  overflow-x:hidden;color:#3a4432;
+}
+.wrap{width:100%;max-width:440px;padding:10px 12px 30px;}
+
+/* ===== 起始畫面 ===== */
+.title-card{text-align:center;padding:26px 10px 10px;}
+.title-card h1{font-size:2rem;font-weight:900;color:#b3541a;letter-spacing:2px;}
+.title-card .sub{font-size:0.95rem;color:#5e6b52;margin-top:4px;}
+.title-card .bank{font-size:0.8rem;color:#82906f;margin-top:8px;}
+.panel{
+  background:rgba(253,255,248,0.94);border:2px solid #bccf9f;border-radius:18px;
+  padding:16px;margin-top:14px;box-shadow:0 4px 0 rgba(110,135,80,0.22);
+}
+.panel h2{font-size:0.95rem;color:#5e6b52;margin-bottom:10px;}
+.optrow{display:flex;gap:8px;flex-wrap:wrap;}
+.optbtn{
+  flex:1;min-width:40%;background:#fdfff8;border:2px solid #bccf9f;border-radius:12px;
+  padding:10px 6px;font-family:inherit;font-size:0.9rem;font-weight:700;color:#5e6b52;
+  cursor:pointer;transition:all .15s;text-align:center;line-height:1.35;
+}
+.optbtn small{display:block;font-weight:400;font-size:0.72rem;color:#82906f;margin-top:2px;}
+.optbtn.on{background:#3e8e5a;border-color:#2e6e44;color:#fff;}
+.optbtn.on small{color:#d8f0dc;}
+.rulelist{font-size:0.86rem;color:#5e6b52;line-height:1.9;}
+.rulelist b{color:#3e8e5a;}
+.bigbtn{
+  display:block;width:100%;margin-top:16px;background:#e8903a;border:none;border-bottom:4px solid #b56a20;
+  border-radius:14px;padding:14px;font-family:inherit;font-size:1.15rem;font-weight:900;color:#fff;
+  cursor:pointer;letter-spacing:4px;
+}
+.bigbtn:active{transform:translateY(2px);border-bottom-width:2px;}
+.bigbtn.minor{background:#3e8e5a;border-bottom-color:#2e6e44;font-size:1rem;letter-spacing:2px;margin-top:10px;}
+.statrow{display:flex;justify-content:center;gap:18px;margin-top:14px;font-size:0.95rem;font-weight:700;color:#5e6b52;flex-wrap:wrap;}
+.credit{font-size:0.72rem;color:#82906f;text-align:center;margin-top:16px;line-height:1.6;}
+.credit a{color:#3e7ea5;}
+
+/* ===== 答題畫面 ===== */
+.topbar{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 2px;}
+.pill{background:rgba(253,255,248,0.94);border:2px solid #bccf9f;border-radius:999px;padding:5px 12px;font-size:0.88rem;font-weight:700;color:#5e6b52;}
+.backbtn{background:none;border:2px solid #82906f;border-radius:999px;padding:5px 12px;font-family:inherit;font-size:0.82rem;font-weight:700;color:#5e6b52;cursor:pointer;}
+.qcard{
+  background:rgba(253,255,248,0.96);border:2px solid #bccf9f;border-radius:18px;
+  padding:20px 16px;margin-top:12px;box-shadow:0 4px 0 rgba(110,135,80,0.22);text-align:center;
+}
+.qcard .qtype{display:inline-block;font-size:0.74rem;font-weight:900;letter-spacing:2px;color:#fff;background:#3e8e5a;border-radius:999px;padding:3px 12px;}
+.qcard .qtext{font-size:1.05rem;font-weight:700;margin-top:12px;line-height:1.7;}
+.qcard .qword{font-size:1.9rem;font-weight:900;letter-spacing:4px;margin-top:8px;word-break:break-all;}
+.qcard .qword .hole{color:#b3541a;}
+.qcard .qpoj{font-size:1rem;color:#2e6e44;font-weight:700;margin-top:4px;}
+.qcard .qhint{font-size:0.86rem;color:#82906f;margin-top:8px;line-height:1.6;}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px;}
+.choice{
+  background:#fdfff8;border:2px solid #bccf9f;border-radius:12px;padding:12px 8px;
+  font-family:inherit;font-size:1.02rem;font-weight:700;color:#3a4432;cursor:pointer;line-height:1.4;
+}
+.choice small{display:block;font-weight:400;font-size:0.76rem;color:#82906f;margin-top:2px;}
+.choice:active{transform:translateY(1px);}
+.choice.good{background:#3e8e5a;border-color:#2e6e44;color:#fff;}
+.choice.good small{color:#d8f0dc;}
+.choice.bad{background:#c0563e;border-color:#94402d;color:#fff;animation:shake 0.3s;}
+.choice.bad small{color:#f3d9d2;}
+.choice.off{opacity:0.45;pointer-events:none;}
+@keyframes shake{0%,100%{transform:translateX(0);}25%{transform:translateX(-6px);}75%{transform:translateX(6px);}}
+.reveal{
+  background:#f0f7fb;border:2px solid #9dbbd8;border-radius:14px;padding:14px;margin-top:12px;text-align:center;
+}
+.reveal .rk{font-size:1.4rem;font-weight:900;}
+.reveal .rp{font-size:1rem;color:#2d5680;font-weight:700;margin-left:8px;}
+.reveal .rform{display:inline-block;font-size:0.74rem;font-weight:900;color:#fff;background:#3e7ea5;border-radius:999px;padding:2px 10px;margin-left:8px;vertical-align:middle;}
+.reveal .rm{font-size:0.88rem;color:#4a5a68;margin-top:6px;line-height:1.6;}
+.reveal a{display:inline-block;margin-top:8px;font-size:0.84rem;font-weight:700;color:#3e7ea5;text-decoration:underline;}
+.nextbtn{
+  display:block;width:100%;margin-top:12px;background:#3e8e5a;border:none;border-bottom:4px solid #2e6e44;
+  border-radius:14px;padding:13px;font-family:inherit;font-size:1.05rem;font-weight:900;color:#fff;cursor:pointer;letter-spacing:3px;
+}
+.nextbtn:active{transform:translateY(2px);border-bottom-width:2px;}
+.toast{
+  position:fixed;left:50%;bottom:86px;transform:translateX(-50%);
+  background:rgba(58,68,50,0.92);color:#f6ffe8;border-radius:12px;padding:10px 16px;
+  font-size:0.9rem;line-height:1.6;max-width:90%;text-align:center;opacity:0;pointer-events:none;
+  transition:opacity .25s;z-index:50;
+}
+.toast.show{opacity:1;}
+
+/* ===== 結算 ===== */
+.sumbox{text-align:center;padding:24px 10px 6px;}
+.sumbox .big{font-size:1.5rem;font-weight:900;color:#b3541a;}
+.sumbox .nums{margin-top:10px;font-size:1rem;color:#5e6b52;font-weight:700;line-height:2;}
+.tower{margin:14px auto 0;display:flex;flex-direction:column-reverse;align-items:center;min-height:40px;}
+.tower span{font-size:1.5rem;line-height:1.15;animation:drop .35s ease;}
+@keyframes drop{0%{transform:translateY(-14px);opacity:0;}100%{transform:translateY(0);opacity:1;}}
+.gridline{font-size:1.05rem;letter-spacing:2px;margin-top:8px;}
+.screen{display:none;}
+.screen.show{display:block;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- 起始畫面 -->
+  <div class="screen show" id="scr-home">
+    <div class="title-card">
+      <h1>🥞 疊疊唸</h1>
+      <div class="sub">Tha̍h-tha̍h-liām｜台語疊詞，唸著順喙記著牢</div>
+      <div class="bank" id="bankinfo">題庫載入中⋯⋯</div>
+    </div>
+    <div class="panel">
+      <h2>題面用字</h2>
+      <div class="optrow" id="scripts">
+        <button class="optbtn on" data-script="hj">漢字<small>POJ做輔助</small></button>
+        <button class="optbtn" data-script="poj">POJ<small>漢字答了才看</small></button>
+      </div>
+      <h2 style="margin-top:14px;">按怎sńg？</h2>
+      <div class="rulelist">
+        一回合 10 題，三種題型透濫出：<br>
+        🔎 <b>揀形</b>：佗一个是 AAB／ABB／ABAC 形ê疊詞？<br>
+        💭 <b>臆意思</b>：這个疊詞是啥物意思？<br>
+        🧩 <b>補完</b>：kā缺--去ê字補hō͘伊完整！<br>
+        答著一題，枋仔to̍h疊一塊懸！
+      </div>
+      <button class="bigbtn" id="startbtn">開始疊！</button>
+      <div class="statrow">
+        <span>🎮 sńg過 <span id="home-played">0</span> 回合</span>
+        <span>🏆 上好 <span id="home-best">0</span>/10</span>
+      </div>
+    </div>
+    <div class="credit">
+      疊詞構詞形式（AA／AAB／ABB／AABB／ABAC⋯⋯）是《臺日新辭書》數位化專案整理ê獨家資料。<br>
+      題庫：<a href="https://taijit-sinsusu.pages.dev/" target="_blank" rel="noopener">《臺日新辭書》</a>（東方孝義 1931，公有領域）<br>
+      數位化轉寫・中文翻譯 © 做工仔人台語工作室<br>
+      <a href="../article.html?file=game_thah" target="_top">⬅ 轉去做工á人網站ê「疊疊唸」頁</a>
+    </div>
+  </div>
+
+  <!-- 答題畫面 -->
+  <div class="screen" id="scr-quiz">
+    <div class="topbar">
+      <button class="backbtn" id="quitbtn">← 放棄</button>
+      <span class="pill">第 <span id="qno">1</span>/10 題</span>
+      <span class="pill">🥞 疊 <span id="score">0</span> 塊</span>
+    </div>
+    <div class="qcard">
+      <span class="qtype" id="qtype"></span>
+      <div class="qtext" id="qtext"></div>
+      <div class="qword" id="qword" style="display:none;"></div>
+      <div class="qpoj" id="qpoj" style="display:none;"></div>
+      <div class="qhint" id="qhint"></div>
+    </div>
+    <div class="choices" id="choices"></div>
+    <div class="reveal" id="reveal" style="display:none;">
+      <span class="rk" id="r-kanji"></span><span class="rp" id="r-poj"></span><span class="rform" id="r-form"></span>
+      <div class="rm" id="r-mean"></div>
+      <a id="r-link" href="https://taijit-sinsusu.pages.dev/" target="_blank" rel="noopener">去《臺日新辭書》查這條 →</a>
+    </div>
+    <button class="nextbtn" id="nextbtn" style="display:none;">下一題</button>
+  </div>
+
+  <!-- 結算畫面 -->
+  <div class="screen" id="scr-sum">
+    <div class="sumbox">
+      <div class="big" id="sum-title">🥞 疊好勢！</div>
+      <div class="nums">這回合疊 <span id="sum-score">0</span> 塊／10</div>
+      <div class="tower" id="tower"></div>
+      <div class="gridline" id="gridline"></div>
+    </div>
+    <div class="panel" style="text-align:center;">
+      <button class="bigbtn" id="againbtn">閣疊一回合</button>
+      <button class="bigbtn minor" id="sharebtn">分享成績</button>
+      <div class="statrow">
+        <span>🎮 sńg過 <span id="sum-played">0</span> 回合</span>
+        <span>🏆 上好 <span id="sum-best">0</span>/10</span>
+      </div>
+      <div style="text-align:center;margin-top:10px;"><button class="backbtn" id="sumhome">轉去主畫面</button></div>
+    </div>
+  </div>
+
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+    'use strict';
+    const SAVE_KEY = 'thah_v1';
+    const DICT = 'https://taijit-sinsusu.pages.dev/?q=';
+    const SHARE_URL = 'https://cho-kang-a-lang.github.io/article.html?file=game_thah';
+    const ROUND_N = 10;
+    // 揀形題ê目標形（有夠額ê同音節數decoy）
+    const PICK_TARGETS = ['AAB', 'ABB', 'ABAC', 'AABB'];
+    // 補完題：每一个形藏佗幾字（0-based index）
+    const HIDE = {
+        'AAB': [2], 'ABB': [1, 2], 'AABB': [2, 3], 'ABAC': [3],
+        'ABCB': [2], 'ABA': [1], 'AABC': [3], 'ABCA': [2]
+    };
+
+    // ===== 存檔 =====
+    let save = { played: 0, best: 0, script: 'hj' };
+    try {
+        const s = JSON.parse(localStorage.getItem(SAVE_KEY));
+        if (s && typeof s === 'object') save = Object.assign(save, s);
+    } catch (e) { /* 壞檔重來 */ }
+    function persist() {
+        try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* 忽略 */ }
+    }
+
+    // ===== 題庫 =====
+    let bank = [], byForm = {};
+    fetch('game_thah_bank.json')
+        .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+        .then(data => {
+            bank = data.entries.map(r => ({
+                kanji: r[0], poj: r[1], pa: r[2],
+                mean: r[3].replace(/。$/, ''),
+                form: r[4], orig: r[5] || r[0],
+                syl: r[2].split('-').length
+            }));
+            bank.forEach(w => { (byForm[w.form] = byForm[w.form] || []).push(w); });
+            document.getElementById('bankinfo').textContent =
+                '題庫：台日新辭書 ' + bank.length + ' 个疊詞（1931，公有領域）';
+            refreshHome();
+        })
+        .catch(e => {
+            document.getElementById('bankinfo').textContent = '題庫載入失敗：' + e.message;
+        });
+
+    function shuffle(a) {
+        for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+    }
+    function pickN(arr, n, skip) {
+        const pool = arr.filter(x => x !== skip);
+        shuffle(pool);
+        return pool.slice(0, n);
+    }
+
+    // ===== 畫面切換 =====
+    const screens = { home: 'scr-home', quiz: 'scr-quiz', sum: 'scr-sum' };
+    function show(name) {
+        Object.keys(screens).forEach(k =>
+            document.getElementById(screens[k]).classList.toggle('show', k === name));
+    }
+    function refreshHome() {
+        document.getElementById('home-played').textContent = save.played;
+        document.getElementById('home-best').textContent = save.best;
+    }
+    // 題面用字：漢字（hj）／白話字（poj）
+    const scrRow = document.getElementById('scripts');
+    [...scrRow.children].forEach(b => {
+        b.classList.toggle('on', b.dataset.script === save.script);
+        b.addEventListener('click', () => {
+            [...scrRow.children].forEach(x => x.classList.remove('on'));
+            b.classList.add('on');
+            save.script = b.dataset.script;
+            persist();
+        });
+    });
+    // POJ切音節：聲調符白話字ê連字號照理kah音節數仝，萬一無仝才用ascii版
+    function pojSyls(w) {
+        const s = w.poj.split('-');
+        return s.length === w.syl ? s : w.pa.split('-');
+    }
+
+    // ===== 出題 =====
+    // 每題：{type, w, choices:[{label, sub, good}], qtext, …}
+    function buildRound() {
+        const qs = [];
+        const used = shuffle(bank.slice()).slice(0, ROUND_N);
+        used.forEach(w => {
+            const feasible = ['mean'];
+            if (PICK_TARGETS.indexOf(w.form) >= 0) feasible.push('pick');
+            if (HIDE[w.form]) feasible.push('fill');
+            const type = feasible[Math.floor(Math.random() * feasible.length)];
+            if (type === 'pick') qs.push(qPick(w));
+            else if (type === 'fill') qs.push(qFill(w));
+            else qs.push(qMean(w));
+        });
+        return shuffle(qs);
+    }
+    // 揀形：仝音節數、無仝形ê詞做decoy；題面用字決定大字是漢字抑POJ
+    function qPick(w) {
+        const pj = save.script === 'poj';
+        const decoys = pickN(bank.filter(x => x.syl === w.syl && x.form !== w.form), 3, w);
+        const choices = shuffle([w].concat(decoys)).map(x => ({
+            label: pj ? x.poj : x.kanji, sub: pj ? x.kanji : x.poj, good: x === w
+        }));
+        return { type: 'pick', w: w, choices: choices,
+                 qtext: '佗一个是 <b style="color:#b3541a;">' + w.form + '</b> 形ê疊詞？' };
+    }
+    // 臆意思：別ê詞ê釋義做decoy；白話字模式kan-na出POJ，漢字答了才看
+    function qMean(w) {
+        const pj = save.script === 'poj';
+        const decoys = pickN(bank.filter(x => x.mean !== w.mean), 3, w);
+        const choices = shuffle([w].concat(decoys)).map(x => ({
+            label: x.mean, sub: '', good: x === w
+        }));
+        return { type: 'mean', w: w, choices: choices,
+                 word: pj ? w.poj : w.kanji, poj: pj ? '' : w.poj,
+                 qtext: '這个疊詞是啥物意思？' };
+    }
+    // 補完：照形藏字（抑藏音節），decoy提仝形別ê詞ê仝位置--ê
+    function qFill(w) {
+        const pj = save.script === 'poj';
+        const idxs = HIDE[w.form];
+        const sep = pj ? '-' : '';
+        function fragOf(x) {
+            const units = pj ? pojSyls(x) : x.kanji.split('');
+            return idxs.map(i => units[i]).join(sep);
+        }
+        const frag = fragOf(w);
+        const subFrag = (pj ? w.kanji.split('') : pojSyls(w))
+            .filter((u, i) => idxs.indexOf(i) >= 0).join(pj ? '' : '-');
+        const units = pj ? pojSyls(w) : w.kanji.split('');
+        const masked = units.map((u, i) =>
+            idxs.indexOf(i) >= 0 ? '<span class="hole">□</span>' : u).join(sep);
+        // decoy：仝形ê詞仝位置ê字；無夠才用別形仝長度ê字補
+        let pool = [];
+        (byForm[w.form] || []).forEach(x => {
+            if (x === w) return;
+            const f = fragOf(x);
+            if (f !== frag && pool.indexOf(f) < 0) pool.push(f);
+        });
+        if (pool.length < 3) {
+            bank.forEach(x => {
+                const h = HIDE[x.form];
+                if (!h || h.length !== idxs.length) return;
+                const u2 = pj ? pojSyls(x) : x.kanji.split('');
+                const f = h.map(i => u2[i]).join(sep);
+                if (f !== frag && (pj || f.length === frag.length) && pool.indexOf(f) < 0) pool.push(f);
+            });
+        }
+        const choices = shuffle([frag].concat(shuffle(pool).slice(0, 3))).map(f => ({
+            label: f, sub: f === frag ? subFrag : '', good: f === frag
+        }));
+        // 答對進前莫洩另外一款文字：sub先藏--起-來，答了才顯示
+        choices.forEach(c => { c.hideSub = true; });
+        return { type: 'fill', w: w, choices: choices, masked: masked,
+                 qtext: 'kā缺--去ê' + (pj ? '音節' : '字') + '補hō͘伊完整！', hint: '意思：' + w.mean };
+    }
+
+    // ===== 答題流程 =====
+    const TYPE_LABEL = { pick: '🔎 揀形', mean: '💭 臆意思', fill: '🧩 補完' };
+    let round = [], qi = 0, score = 0, marks = [];
+    const choicesEl = document.getElementById('choices');
+    const revealEl = document.getElementById('reveal');
+    const nextBtn = document.getElementById('nextbtn');
+
+    document.getElementById('startbtn').addEventListener('click', () => {
+        if (!bank.length) return;
+        round = buildRound(); qi = 0; score = 0; marks = [];
+        show('quiz');
+        renderQ();
+    });
+    document.getElementById('quitbtn').addEventListener('click', () => { refreshHome(); show('home'); });
+
+    function renderQ() {
+        const q = round[qi];
+        document.getElementById('qno').textContent = qi + 1;
+        document.getElementById('score').textContent = score;
+        document.getElementById('qtype').textContent = TYPE_LABEL[q.type];
+        document.getElementById('qtext').innerHTML = q.qtext;
+        const qw = document.getElementById('qword'), qp = document.getElementById('qpoj');
+        if (q.type === 'mean') {
+            qw.style.display = ''; qw.innerHTML = '';
+            qw.textContent = q.word;
+            qp.style.display = q.poj ? '' : 'none'; qp.textContent = q.poj;
+        } else if (q.type === 'fill') {
+            qw.style.display = ''; qw.innerHTML = q.masked;
+            qp.style.display = 'none';
+        } else {
+            qw.style.display = 'none'; qp.style.display = 'none';
+        }
+        document.getElementById('qhint').textContent = q.hint || '';
+        revealEl.style.display = 'none';
+        nextBtn.style.display = 'none';
+        choicesEl.innerHTML = '';
+        let answered = false;
+        q.choices.forEach(c => {
+            const b = document.createElement('button');
+            b.type = 'button';
+            b.className = 'choice';
+            b.innerHTML = '<span></span>' + (c.sub && !c.hideSub ? '<small></small>' : '');
+            b.querySelector('span').textContent = c.label;
+            if (c.sub && !c.hideSub) b.querySelector('small').textContent = c.sub;
+            b.addEventListener('click', () => {
+                if (answered) return;
+                answered = true;
+                const good = c.good;
+                if (good) { score++; }
+                marks.push(good);
+                [...choicesEl.children].forEach((x, i) => {
+                    const cc = q.choices[i];
+                    if (cc.good) {
+                        x.classList.add('good');
+                        if (cc.sub && cc.hideSub) {
+                            const s = document.createElement('small');
+                            s.textContent = cc.sub;
+                            x.appendChild(s);
+                        }
+                    }
+                    else if (x === b) x.classList.add('bad');
+                    else x.classList.add('off');
+                });
+                document.getElementById('score').textContent = score;
+                showReveal(q.w);
+            });
+            choicesEl.appendChild(b);
+        });
+    }
+
+    function showReveal(w) {
+        document.getElementById('r-kanji').textContent = w.kanji;
+        document.getElementById('r-poj').textContent = w.poj;
+        document.getElementById('r-form').textContent = w.form + ' 形';
+        document.getElementById('r-mean').textContent = w.mean;
+        document.getElementById('r-link').href = DICT + encodeURIComponent(w.orig);
+        revealEl.style.display = '';
+        nextBtn.style.display = '';
+        nextBtn.textContent = qi === round.length - 1 ? '看結果' : '下一題';
+        nextBtn.focus();
+    }
+    nextBtn.addEventListener('click', () => {
+        qi++;
+        if (qi >= round.length) endRound();
+        else renderQ();
+    });
+
+    // ===== 結算 =====
+    function endRound() {
+        save.played++;
+        if (score > save.best) save.best = score;
+        persist();
+        document.getElementById('sum-title').textContent =
+            score >= 9 ? '🏆 疊kah懸tú天！' : score >= 6 ? '🥞 疊好勢！' : '💪 枋仔倒--幾-塊-仔，閣來！';
+        document.getElementById('sum-score').textContent = score;
+        const tower = document.getElementById('tower');
+        tower.innerHTML = '';
+        for (let i = 0; i < score; i++) {
+            const s = document.createElement('span');
+            s.textContent = '🥞';
+            s.style.animationDelay = (i * 0.08) + 's';
+            tower.appendChild(s);
+        }
+        document.getElementById('gridline').textContent = marks.map(m => m ? '✅' : '❌').join('');
+        document.getElementById('sum-played').textContent = save.played;
+        document.getElementById('sum-best').textContent = save.best;
+        show('sum');
+    }
+    document.getElementById('againbtn').addEventListener('click', () => {
+        round = buildRound(); qi = 0; score = 0; marks = [];
+        show('quiz');
+        renderQ();
+    });
+    document.getElementById('sumhome').addEventListener('click', () => { refreshHome(); show('home'); });
+
+    // 分享（clipboard失敗用textarea fallback，莫用prompt）
+    document.getElementById('sharebtn').addEventListener('click', () => {
+        const text = '疊疊唸 Tha̍h-tha̍h-liām 🥞 疊 ' + score + ' 塊／10\n'
+            + marks.map(m => m ? '🟩' : '🟥').join('') + '\n' + SHARE_URL;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text)
+                .then(() => toast('成績複製好矣，緊去貼hō͘朋友看！'))
+                .catch(() => fallbackCopy(text));
+        } else fallbackCopy(text);
+    });
+    function fallbackCopy(text) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed'; ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); toast('成績複製好矣，緊去貼hō͘朋友看！'); }
+        catch (e) { toast('複製bē成，請家己揀文字複製'); }
+        document.body.removeChild(ta);
+    }
+
+    let toastTimer;
+    function toast(html) {
+        const t = document.getElementById('toast');
+        t.innerHTML = html;
+        t.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => t.classList.remove('show'), 2200);
+    }
+})();
+</script>
+</body>
+</html>
