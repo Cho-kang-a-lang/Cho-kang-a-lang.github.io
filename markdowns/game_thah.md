@@ -1,15 +1,18 @@
 ---
-title: 疊疊唸 Tha̍h-tha̍h-liām
+title: 疊咧唸 Tha̍h-leh-liām
 date: 2026-12-11 08:00:00
+img: ''
+categories: []
 description: 台語疊詞挑戰！揀形、臆意思、補完三種題型，答著一題疊一塊，kā AAB／ABB／AABB ê疊詞唸hō͘順、記hō͘牢
 tags:
-- Tâi-gí
-- 台語
-- 白話字
-- POJ
-- 疊詞
-- 構詞
-- 台日新辭書
+  - Tâi-gí
+  - 台語
+  - 白話字
+  - POJ
+  - 疊詞
+  - 構詞
+  - 台日新辭書
+layout: ''
 ---
 
 <font size=5>台語疊詞，唸著順喙記著牢！做工仔人chhōa你來「疊疊唸」！</font>
