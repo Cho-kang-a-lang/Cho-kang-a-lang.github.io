@@ -15,7 +15,7 @@ tags:
 layout: ''
 ---
 
-<font size=5>拍台文、起新詞！做工仔人chhōa你來「拍字做工」！</font>
+<font size=5>拍台文、起語詞！做工仔人chhōa你來「拍字做工」！</font>
 <br>
 
 <font size=5>台語詞會tī工地一塊一塊起--起-來，看漢字kah中文意思，kā伊ê白話字拍--出-來，to̍h會當kā詞收入去你ê收詞簿，koh趁金幣！金幣thang提來買提示、跳過傷oh ê詞！</font>
