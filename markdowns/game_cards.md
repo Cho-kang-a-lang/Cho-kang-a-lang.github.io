@@ -18,13 +18,13 @@ layout: ''
 <font size=5>收詞來複習、記牢牢！做工仔人招你來「掀卡記詞」！</font>
 <br>
 
-<font size=5>捌sńg過「拍字做工」朋友，你ê「收詞簿」內底ê語詞會自動變做卡片！看漢字回想白話字、看白話字回想字詞ê意思，掀卡了後家己坦白講會曉a̍h bē曉：會曉ê卡會較久chiah koh顯示予你看（1→2→4→8→16工），bē曉ê卡轉去頭1盒，明á載閣來！這to̍h是「閬縫複習」，kā詞記牢牢上有效ê方法！</font>
+<font size=5>捌sńg過「拍字做工」朋友，你ê「收詞簿」內底ê語詞會自動變做卡片！看漢字回想白話字、看白話字回想語詞ê意思，掀卡了後家己分類做會曉a̍h bē曉：會曉ê卡會較久chiah koh顯示予你看（1→2→4→8→16工），bē曉ê卡會khǹg轉去頭1盒，明á載閣來！這to̍h是「閬縫複習」，kā詞記牢牢上有效ê辦法！</font>
 <br>
 
-<font size=5>iáu無收詞mā免煩惱，「抽新卡」直接ùi<a href="https://taijit-sinsusu.pages.dev/" target="_blank">《臺日新辭書》</a>（1931）ê題庫抽10張新卡來練。逐張卡攏有連結，ē-tàng直接去辭書查這條ê完整內容！</font>
+<font size=5>若猶無語詞mā免煩惱，會使「抽新卡」直接ùi<a href="https://taijit-sinsusu.pages.dev/" target="_blank">《臺日新辭書》</a>（1931）ê題庫抽10張新卡來練。逐張卡攏有連結，會當予你直接去辭書查這條語詞ê完整內容！</font>
 <br>
 
-<font size=5>逐工來掀--一-下，詞to̍h ka-tī走入去你ê頭殼內。緊來試看māi ŏ͘！</font>
+<font size=5>逐工來掀--一-下，詞to̍h會ka-tī走入去你ê頭殼內。緊來試看覓ŏ͘！</font>
 <br>
 
 <iframe style="max-width:100%" src="../htmls/game_cards.html" width="800" height="640" frameborder="0" allowfullscreen></iframe>
