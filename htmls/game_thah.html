@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>疊疊唸 Tha̍h-tha̍h-liām</title>
+<title>疊予暢 Tha̍h Hō͘ Thiòng</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -114,8 +114,8 @@ body{
   <!-- 起始畫面 -->
   <div class="screen show" id="scr-home">
     <div class="title-card">
-      <h1>🥞 疊疊唸</h1>
-      <div class="sub">Tha̍h-tha̍h-liām｜台語疊詞，唸著順喙記著牢</div>
+      <h1>🥞 疊予暢</h1>
+      <div class="sub">Tha̍h Hō͘ Thiòng｜台語疊詞，唸著順喙記著牢</div>
       <div class="bank" id="bankinfo">題庫載入中⋯⋯</div>
     </div>
     <div class="panel">
@@ -142,7 +142,7 @@ body{
       疊詞構詞形式（AA／AAB／ABB／AABB／ABAC⋯⋯）是《臺日新辭書》數位化專案整理ê獨家資料。<br>
       題庫：<a href="https://taijit-sinsusu.pages.dev/" target="_blank" rel="noopener">《臺日新辭書》</a>（東方孝義 1931，公有領域）<br>
       數位化轉寫・中文翻譯 © 做工仔人台語工作室<br>
-      <a href="../article.html?file=game_thah" target="_top">⬅ 轉去做工á人網站ê「疊疊唸」頁</a>
+      <a href="../article.html?file=game_thah" target="_top">⬅ 轉去做工á人網站ê「疊予暢」頁</a>
     </div>
   </div>
 
@@ -470,7 +470,7 @@ body{
 
     // 分享（clipboard失敗用textarea fallback，莫用prompt）
     document.getElementById('sharebtn').addEventListener('click', () => {
-        const text = '疊疊唸 Tha̍h-tha̍h-liām 🥞 疊 ' + score + ' 塊／10\n'
+        const text = '疊予暢 Tha̍h Hō͘ Thiòng 🥞 疊 ' + score + ' 塊／10\n'
             + marks.map(m => m ? '🟩' : '🟥').join('') + '\n' + SHARE_URL;
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text)
