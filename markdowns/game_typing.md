@@ -21,9 +21,12 @@ tags:
 <font size=5>題庫是ùi<a href="https://taijit-sinsusu.pages.dev/" target="_blank">《臺日新辭書》</a>（1931）整理--出-來ê台語詞。有3種sńg法：拍白話字（支援數字調，phah4-ji7抑是phah-ji7攏ē-sái）、看白話字拍漢字、kah免拍字ê揀答案模式——手機mā好sńg！</font>
 <br>
 
+<font size=5>逐工有 20 點ê工額🔨，答一題用 1 點；工額用了閣做是「加班」，工錢減半。Thàn ê金幣ē-tàng去🧰工地倉庫買🍱便當補工額、買家私箱hō͘提示變卡俗，koh ē-tàng一步一步起厝——ùi拍地基、砌磚仔牆到上樑完工，看你ē-tàng起幾棟！</font>
+<br>
+
 <font size=5>詞ê長度ē-tàng家己揀，beh練1音節ê短詞抑是3音節ê長詞攏在你。有趣味ê朋友來sńg看māi ŏ͘！</font>
 <br>
 
-<iframe style="max-width:100%" src="../htmls/game_typing.html" width="800" height="640" frameborder="0" allowfullscreen></iframe>
+<iframe style="max-width:100%" src="../htmls/game_typing.html" width="800" height="960" frameborder="0" allowfullscreen></iframe>
 
 <small>想beh開大畫面？請直接前往：<a href="../htmls/game_typing.html" target="_blank">拍字做工全螢幕</a></small>

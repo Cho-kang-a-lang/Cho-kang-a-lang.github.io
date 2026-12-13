@@ -138,7 +138,7 @@ body{
       <button class="bigbtn" id="startbtn">開始複習！</button>
       <button class="bigbtn minor" id="drawbtn">🃏 抽 10 張新卡</button>
       <div class="statrow">
-        <span>📬 今仔日愛複習 <span id="home-due">0</span> 張</span>
+        <span>📬 今á日愛複習 <span id="home-due">0</span> 張</span>
         <span>🗂️ 卡堆 <span id="home-total">0</span> 張</span>
       </div>
       <div class="statrow" style="margin-top:4px;">
@@ -190,7 +190,7 @@ body{
   <!-- 結算畫面 -->
   <div class="screen" id="scr-sum">
     <div class="sumbox">
-      <div class="big">🎉 今仔日複習煞矣！</div>
+      <div class="big">🎉 今á日複習煞矣！</div>
       <div class="nums">
         ✅ 會曉 <span id="sum-ok">0</span> 張　❌ bē曉 <span id="sum-ng">0</span> 張<br>
         📬 明á載有 <span id="sum-next">0</span> 張咧等你
@@ -327,7 +327,7 @@ body{
         }
         persist();
         refreshHome();
-        toast('抽著 ' + n + ' 張新卡 🃏 今仔日就ē-tàng複習');
+        toast('抽著 ' + n + ' 張新卡 🃏 今á日就ē-tàng複習');
     }
     document.getElementById('drawbtn').addEventListener('click', drawNew);
     document.getElementById('sum-draw').addEventListener('click', () => { drawNew(); refreshHome(); show('home'); });
@@ -351,7 +351,7 @@ body{
         if (!bank.length) return;
         queue = dueKeys();
         if (!queue.length) {
-            toast('今仔日無卡通複習 📭 ē-sái先抽新卡');
+            toast('今á日無卡通複習 📭 ē-sái先抽新卡');
             return;
         }
         shuffle(queue);
