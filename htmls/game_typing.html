@@ -17,7 +17,15 @@ body{
 .wrap{width:100%;max-width:440px;padding:10px 12px 30px;}
 
 /* ===== 起始畫面 ===== */
-.title-card{text-align:center;padding:26px 10px 10px;}
+.title-card{position:relative;text-align:center;padding:26px 10px 10px;}
+.iconbtn{position:absolute;top:18px;right:2px;background:rgba(248,250,252,0.9);border:2px solid #b8c2cc;border-radius:10px;width:38px;height:38px;font-size:1.05rem;cursor:pointer;line-height:1;}
+.iconbtn:active{transform:translateY(1px);}
+.overlay{display:none;position:fixed;inset:0;background:rgba(44,50,58,0.55);z-index:60;align-items:center;justify-content:center;padding:18px;}
+.overlay.show{display:flex;}
+.modal{background:#fbfcfd;border-radius:18px;max-width:400px;width:100%;max-height:82vh;overflow-y:auto;padding:18px;border:2px solid #b8c2cc;}
+.modal h2{font-size:1.05rem;font-weight:900;color:#3a6ea5;margin-bottom:10px;}
+.modal p{font-size:0.88rem;line-height:1.75;margin-bottom:8px;color:#33383f;}
+.modal .closebtn{display:block;width:100%;margin-top:10px;background:#e8903a;border:none;border-bottom:4px solid #b56a20;border-radius:12px;padding:10px;font-family:inherit;font-size:0.95rem;font-weight:900;color:#fff;cursor:pointer;}
 .title-card h1{font-size:2rem;font-weight:900;color:#b3541a;letter-spacing:2px;}
 .title-card .sub{font-size:0.95rem;color:#5a6572;margin-top:4px;}
 .title-card .bank{font-size:0.8rem;color:#7a8491;margin-top:8px;}
@@ -118,6 +126,17 @@ body{
 .dek .p{font-size:0.92rem;color:#3a6ea5;font-weight:700;margin-left:8px;}
 .dek .m{font-size:0.8rem;color:#5a6572;margin-top:3px;line-height:1.5;}
 .dek .dict{font-size:0.78rem;font-weight:700;color:#3a6ea5;text-decoration:underline;margin-left:8px;}
+/* ===== 工地倉庫 ===== */
+.shopitem{display:flex;align-items:center;gap:10px;background:#fbfcfd;border:2px solid #b8c2cc;border-radius:12px;padding:10px 12px;margin-top:8px;}
+.shopitem .ic{font-size:1.6rem;}
+.shopitem .info{flex:1;min-width:0;}
+.shopitem .nm{font-weight:900;font-size:0.95rem;}
+.shopitem .ds{font-size:0.76rem;color:#5a6572;line-height:1.5;margin-top:2px;}
+.buybtn{background:#e8903a;border:none;border-bottom:3px solid #b56a20;border-radius:10px;padding:8px 12px;font-family:inherit;font-weight:900;font-size:0.85rem;color:#fff;cursor:pointer;white-space:nowrap;}
+.buybtn:active{transform:translateY(1px);border-bottom-width:2px;}
+.buybtn:disabled{background:#b8c2cc;border-bottom-color:#9aa5b1;cursor:default;transform:none;}
+.scene{text-align:center;font-size:2.1rem;letter-spacing:5px;margin:8px 0 4px;line-height:1.5;word-break:break-all;}
+.stageinfo{text-align:center;font-size:0.85rem;color:#5a6572;line-height:1.7;}
 .screen{display:none;}
 .screen.show{display:block;}
 </style>
@@ -128,6 +147,7 @@ body{
   <!-- 起始畫面 -->
   <div class="screen show" id="scr-home">
     <div class="title-card">
+      <button class="iconbtn" id="rulebtn" title="按怎sńg">❓</button>
       <h1>🏗️ 拍字做工</h1>
       <div class="sub">Phah-jī Chò-kang｜拍台文、起新詞</div>
       <div class="bank" id="bankinfo">題庫載入中⋯⋯</div>
@@ -147,8 +167,8 @@ body{
         <button class="optbtn" data-syl="3">3 音節</button>
       </div>
       <button class="bigbtn" id="startbtn">上工！</button>
-      <div class="statrow"><span>🪙 <span id="home-coins">0</span></span><span>📖 已收 <span id="home-col">0</span> 詞</span></div>
-      <div style="text-align:center;"><button class="linkbtn" id="openDek">看我ê收詞簿</button></div>
+      <div class="statrow"><span>🪙 <span id="home-coins">0</span></span><span>📖 已收 <span id="home-col">0</span> 詞</span><span title="今á日ê工額">🔨 <span id="home-eng">20</span></span></div>
+      <div style="text-align:center;"><button class="linkbtn" id="openDek">看我ê收詞簿</button>　<button class="linkbtn" id="openShop">🧰 工地倉庫</button></div>
     </div>
     <div class="credit">
       題庫：《臺日新辭書》（東方孝義 1931，公有領域）<br>
@@ -161,6 +181,7 @@ body{
   <div class="screen" id="scr-game">
     <div class="topbar">
       <button class="backbtn" id="quitbtn">← 收工</button>
+      <span class="pill" id="engpill">🔨 20</span>
       <span class="pill">🪙 <span id="coins">0</span></span>
       <span class="pill">📖 <span id="colcount">0</span></span>
     </div>
@@ -177,6 +198,34 @@ body{
     <div class="hint" id="hint"></div>
   </div>
 
+  <!-- 工地倉庫 -->
+  <div class="screen" id="scr-shop">
+    <div class="topbar">
+      <button class="backbtn" id="shopback">← 轉去</button>
+      <span class="pill">🪙 <span id="shop-coins">0</span></span>
+    </div>
+    <div class="panel">
+      <h2>🏗️ 起厝進度</h2>
+      <div class="scene" id="scene"></div>
+      <div class="stageinfo" id="stageinfo"></div>
+      <button class="bigbtn" id="buildbtn" style="letter-spacing:1px;font-size:1rem;"></button>
+    </div>
+    <div class="panel">
+      <h2>🧰 買家私</h2>
+      <div class="shopitem">
+        <span class="ic">🍱</span>
+        <div class="info"><div class="nm">便當</div><div class="ds">今á日工額 +10 🔨，食飽才有力通做</div></div>
+        <button class="buybtn" id="buyBento">30 🪙</button>
+      </div>
+      <div class="shopitem">
+        <span class="ic">🧰</span>
+        <div class="info"><div class="nm">家私箱</div><div class="ds">好家私！提示 5→3 🪙、跳過 3→2 🪙（買一擺，永久有效）</div></div>
+        <button class="buybtn" id="buyBox">200 🪙</button>
+      </div>
+      <div class="hint" style="margin-top:10px;">🔨 逐工工額 20 點，答一題用 1 點；<br>工額用了閣做是「加班」，工錢減半（+5 🪙）</div>
+    </div>
+  </div>
+
   <!-- 收詞簿 -->
   <div class="screen" id="scr-dek">
     <div class="topbar">
@@ -187,6 +236,26 @@ body{
   </div>
 
 </div>
+<div class="overlay" id="ot-ov">
+  <div class="modal">
+    <h2>🍱 今á日ê工額做了矣！</h2>
+    <p>閣做--落-去是「加班」，工錢減半（+10 → +5 🪙）。</p>
+    <p>去🧰<b>工地倉庫</b>買一个🍱<b>便當</b>（30 🪙），工額隨閣有 10 點，工錢to̍h bē減半！</p>
+    <button class="closebtn" id="ot-shop">🧰 去倉庫買便當</button>
+    <button class="closebtn" data-close="ot-ov" style="background:#7a8491;border-bottom-color:#5a6572;">無要緊，我繼續加班</button>
+  </div>
+</div>
+<div class="overlay" id="rule-ov">
+  <div class="modal">
+    <h2>按怎sńg？</h2>
+    <p>🧱 看漢字kah意思，kā<b>白話字</b>拍--出-來（抑是拍漢字、揀答案），答著to̍h收詞、thàn金幣。</p>
+    <p>🔨 逐工有 <b>20 點工額</b>，答一題用 1 點；工額用了閣做是「加班」，工錢減半（+10 → +5）。</p>
+    <p>🪙 金幣ē-tàng買💡提示、⏭跳過換詞；mā ē-tàng去🧰<b>工地倉庫</b>買🍱便當補工額、買家私箱hō͘提示變卡俗。</p>
+    <p>🏗️ 閣ē-tàng用金幣一步一步<b>起厝</b>——ùi拍地基到上樑完工，看你ē-tàng起幾棟！</p>
+    <p>📱 金幣kah收詞簿ê紀錄是存tī這台設備ê瀏覽器內底——仝一支手機仔抑是仝一台電腦，用無仝ê瀏覽器，紀錄to̍h無仝。</p>
+    <button class="closebtn" data-close="rule-ov">知影--矣，上工！</button>
+  </div>
+</div>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -195,13 +264,32 @@ body{
     const SAVE_KEY = 'phahji_v1';
 
     // ===== 存檔 =====
-    let save = { coins: 0, col: {}, mode: 'poj', syl: 0 };
+    let save = { coins: 0, col: {}, mode: 'poj', syl: 0, eng: null, tools: {}, house: { st: 0, n: 0 } };
     try {
         const s = JSON.parse(localStorage.getItem(SAVE_KEY));
         if (s && typeof s === 'object') save = Object.assign(save, s);
     } catch (e) { /* 壞檔重來 */ }
+    if (!save.tools || typeof save.tools !== 'object') save.tools = {};
+    if (!save.house || typeof save.house !== 'object') save.house = { st: 0, n: 0 };
     function persist() {
         try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) { /* 忽略 */ }
+    }
+
+    // ===== 今á日ê工額 =====
+    const ENG_MAX = 20;
+    function dayNum() {
+        const now = new Date();
+        return Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+    }
+    function engToday() {
+        const d = dayNum();
+        if (!save.eng || save.eng.d !== d) { save.eng = { d: d, n: ENG_MAX }; persist(); }
+        return save.eng;
+    }
+    function refreshEng() {
+        const e = engToday();
+        document.getElementById('home-eng').textContent = e.n > 0 ? e.n : '加班（+5）';
+        document.getElementById('engpill').textContent = e.n > 0 ? '🔨 ' + e.n : '🌙 加班中（+5 🪙）';
     }
 
     // ===== 題庫 =====
@@ -255,7 +343,7 @@ body{
     }
 
     // ===== 畫面切換 =====
-    const screens = { home: 'scr-home', game: 'scr-game', dek: 'scr-dek' };
+    const screens = { home: 'scr-home', game: 'scr-game', dek: 'scr-dek', shop: 'scr-shop' };
     function show(name) {
         Object.keys(screens).forEach(k =>
             document.getElementById(screens[k]).classList.toggle('show', k === name));
@@ -270,6 +358,7 @@ body{
     function refreshHome() {
         document.getElementById('home-coins').textContent = save.coins;
         document.getElementById('home-col').textContent = colCount();
+        refreshEng();
     }
     function bindOpts(rowId, attr, cur, onPick) {
         const row = document.getElementById(rowId);
@@ -285,6 +374,19 @@ body{
     bindOpts('modes', 'mode', save.mode, v => { save.mode = v; persist(); });
     bindOpts('syls', 'syl', save.syl, v => { save.syl = Number(v); persist(); });
     refreshHome();
+
+    // ===== 按怎sńg？（❓ 說明） =====
+    document.getElementById('rulebtn').addEventListener('click', () =>
+        document.getElementById('rule-ov').classList.add('show'));
+    document.querySelectorAll('[data-close]').forEach(b =>
+        b.addEventListener('click', () => document.getElementById(b.getAttribute('data-close')).classList.remove('show')));
+    document.querySelectorAll('.overlay').forEach(ov =>
+        ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('show'); }));
+    if (!save.seen) {
+        document.getElementById('rule-ov').classList.add('show');
+        save.seen = 1;
+        persist();
+    }
 
     // ===== 牌組 =====
     let deck = [];
@@ -327,6 +429,8 @@ body{
         show('game');
         document.getElementById('coins').textContent = save.coins;
         document.getElementById('colcount').textContent = colCount();
+        refreshEng();
+        refreshToolBtns();
         fieldEl.innerHTML = '';
         plots = [];
         selected = -1;
@@ -428,16 +532,24 @@ body{
         p.el.classList.add('done');
         p.el.querySelector('.soil').textContent = '🏠';
         const isNew = !save.col[w.key];
-        save.coins += 10;
+        const e = engToday();
+        const full = e.n > 0;
+        if (full) e.n--;
+        const pay = full ? 10 : 5;
+        save.coins += pay;
         if (isNew) save.col[w.key] = 1;
         persist();
         document.getElementById('coins').textContent = save.coins;
         document.getElementById('colcount').textContent = colCount();
+        refreshEng();
         const pop = document.createElement('span');
         pop.className = 'pop';
-        pop.textContent = isNew ? '+10 🪙 收著新詞！' : '+10 🪙';
+        pop.textContent = '+' + pay + ' 🪙' + (isNew ? ' 收著新詞！' : (full ? '' : '（加班）'));
         p.el.appendChild(pop);
         toast('<b>' + esc(w.kanji) + '</b>　' + esc(w.poj) + '<br>' + esc(w.mean));
+        if (full && e.n === 0) {
+            setTimeout(() => document.getElementById('ot-ov').classList.add('show'), 900);
+        }
         if (save.mode === 'pick') {
             selected = -1;
             choicesEl.innerHTML = '<div class="hint" style="grid-column:1/-1;">👆 閣點一塊工地</div>';
@@ -451,7 +563,14 @@ body{
         save.coins -= n;
         persist();
         document.getElementById('coins').textContent = save.coins;
+        document.getElementById('shop-coins').textContent = save.coins;
         return true;
+    }
+    function hintCost() { return save.tools.box ? 3 : 5; }
+    function skipCost() { return save.tools.box ? 2 : 3; }
+    function refreshToolBtns() {
+        document.getElementById('hintbtn').textContent = '💡 提示 −' + hintCost() + ' 🪙';
+        document.getElementById('skipbtn').textContent = '⏭ 跳過換詞 −' + skipCost() + ' 🪙';
     }
     function needPlot(what) {
         if (selected < 0 || !plots[selected] || plots[selected].done || !plots[selected].word) {
@@ -468,12 +587,12 @@ body{
             const wrong = [...choicesEl.querySelectorAll('.choice')]
                 .filter(b => b.textContent !== w.poj && !b.classList.contains('off'));
             if (wrong.length <= 1) { toast('無 thang 閣刪ê答案矣'); return; }
-            if (!spendCoins(5)) return;
+            if (!spendCoins(hintCost())) return;
             shuffle(wrong);
             wrong.slice(0, 2).forEach(b => b.classList.add('off'));
         } else {
             if (p.el.querySelector('.hintmk')) { toast('這塊工地已經提示過矣'); return; }
-            if (!spendCoins(5)) return;
+            if (!spendCoins(hintCost())) return;
             const first = save.mode === 'kanji'
                 ? w.kanji.charAt(0)
                 : w.pa.replace(/[0-9]/g, '').charAt(0);
@@ -485,7 +604,7 @@ body{
     });
     document.getElementById('skipbtn').addEventListener('click', () => {
         if (!needPlot('跳過換詞')) return;
-        if (!spendCoins(3)) return;
+        if (!spendCoins(skipCost())) return;
         const i = selected;
         selected = -1;
         plots[i].el.classList.remove('sel');
@@ -493,6 +612,83 @@ body{
         if (save.mode === 'pick') {
             choicesEl.innerHTML = '<div class="hint" style="grid-column:1/-1;">👆 閣點一塊工地</div>';
         }
+    });
+
+    // ===== 工地倉庫 =====
+    const STAGES = [
+        { ic: '🏗️', nm: '整地拍地基', price: 100, say: '地基拍hō͘在，厝才徛會穩！' },
+        { ic: '🧱', nm: '砌磚仔牆', price: 150, say: '磚仔一塊一塊疊--起-來！' },
+        { ic: '🪜', nm: '搭鷹架', price: 200, say: '鷹架搭好勢，繼續拚！' },
+        { ic: '🪟', nm: '裝窗仔門', price: 250, say: '窗仔門裝好，厝內有光矣！' },
+        { ic: '🏠', nm: '上樑完工', price: 300, say: '上樑大吉！新厝起好矣！🎉' },
+    ];
+    function renderShop() {
+        engToday();
+        document.getElementById('shop-coins').textContent = save.coins;
+        const h = save.house;
+        const done = '🏠'.repeat(h.n);
+        const site = h.st > 0 ? STAGES[h.st - 1].ic : '🪧';
+        document.getElementById('scene').textContent = done + site;
+        document.getElementById('stageinfo').innerHTML =
+            (h.n ? '已經起好 <b>' + h.n + '</b> 棟！<br>' : '')
+            + '第 ' + (h.n + 1) + ' 棟・進度 ' + h.st + '／' + STAGES.length + ' 步';
+        const next = STAGES[h.st];
+        document.getElementById('buildbtn').textContent =
+            next.ic + ' ' + next.nm + '　−' + next.price + ' 🪙';
+        const boxBtn = document.getElementById('buyBox');
+        if (save.tools.box) { boxBtn.disabled = true; boxBtn.textContent = '已經買矣'; }
+    }
+    let shopFrom = 'home';   // 對佗位入來倉庫，轉去to̍h轉去佗位
+    document.getElementById('openShop').addEventListener('click', () => { shopFrom = 'home'; renderShop(); show('shop'); });
+    document.getElementById('shopback').addEventListener('click', () => {
+        if (shopFrom === 'game') {
+            document.getElementById('coins').textContent = save.coins;
+            refreshEng();
+            show('game');
+        } else {
+            refreshHome();
+            show('home');
+        }
+    });
+    document.getElementById('ot-shop').addEventListener('click', () => {
+        document.getElementById('ot-ov').classList.remove('show');
+        shopFrom = 'game';
+        renderShop();
+        show('shop');
+    });
+    document.getElementById('buildbtn').addEventListener('click', () => {
+        const h = save.house;
+        const next = STAGES[h.st];
+        if (!spendCoins(next.price)) return;
+        h.st++;
+        let msg = next.say;
+        if (h.st === STAGES.length) {
+            h.n++;
+            h.st = 0;
+            msg += '<br>已經起好 ' + h.n + ' 棟！';
+        }
+        persist();
+        toast(msg);
+        renderShop();
+        refreshHome();
+    });
+    document.getElementById('buyBento').addEventListener('click', () => {
+        if (!spendCoins(30)) return;
+        engToday();
+        save.eng.n += 10;
+        persist();
+        refreshEng();
+        toast('食飽矣！今á日工額 +10 🔨');
+        renderShop();
+    });
+    document.getElementById('buyBox').addEventListener('click', () => {
+        if (save.tools.box) return;
+        if (!spendCoins(200)) return;
+        save.tools.box = 1;
+        persist();
+        refreshToolBtns();
+        toast('家私箱入手！提示 −3 🪙、跳過 −2 🪙');
+        renderShop();
     });
 
     let toastTimer;

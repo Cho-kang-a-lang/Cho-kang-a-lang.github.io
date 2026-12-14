@@ -1,5 +1,5 @@
 ---
-title: 疊予暢 Tha̍h Hō͘ Thiòng
+title: 疊予懸懸 Tha̍h Ho͘ Koăn-koân
 date: 2026-12-11 08:00:00
 img: ''
 categories: []
@@ -15,7 +15,7 @@ tags:
 layout: ''
 ---
 
-<font size=5>台語疊詞，講著紲嘴koh有台語味！做工仔人chhōa你來「疊予暢」！</font>
+<font size=5>台語疊詞，講著紲嘴koh有台語味！做工仔人chhōa你來「疊予懸懸」！</font>
 <br>
 
 <font size=5>紅丟丟、昏昏渺渺、要死要活⋯⋯台語上kài心適ê疊詞，攏tī遮！一遍10 題、三種題型：🔎<b>揀形</b>——佗一个是 AAB／ABB／ABAC 形ê疊詞？💭<b>臆意思</b>——這个疊詞是啥物意思？🧩<b>補破網</b>——kā欠ê字補hō͘伊完整！若tio̍h一條，枋仔to̍h會疊一塊--起lih，看你ē-tàng疊kah jōa懸！</font>
@@ -29,4 +29,4 @@ layout: ''
 
 <iframe style="max-width:100%" src="../htmls/game_thah.html" width="800" height="800" frameborder="0" allowfullscreen></iframe>
 
-<small>想beh開大畫面？請直接前往：<a href="../htmls/game_thah.html" target="_blank">疊予暢全螢幕</a></small>
+<small>想beh開大畫面？請直接前往：<a href="../htmls/game_thah.html" target="_blank">疊予懸懸全螢幕</a></small>

@@ -137,7 +137,7 @@ body{
   </div>
 
   <div class="clue">
-    <div class="lab">🔨 今仔日ê詞（2音節）‧意思是：</div>
+    <div class="lab">🔨 今á日ê詞（2音節）‧意思是：</div>
     <div class="mean" id="clue-mean">題目teh載入……</div>
     <div class="extra" id="clue-extra" style="display:none;"></div>
   </div>
@@ -320,7 +320,7 @@ body{
             const picked = pool[((dayNum % n) * step) % n];
             ANS = picked[0]; ansNorm = picked[1]; ansParts = wordParts(ansNorm);
 
-            // 重整今仔日ê進度
+            // 重整今á日ê進度
             if (SV.board && SV.board.day === dayNum) {
                 rows = SV.board.rows || [];
                 done = !!SV.board.done; win = !!SV.board.win;
