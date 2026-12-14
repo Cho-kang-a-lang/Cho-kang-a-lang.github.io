@@ -225,6 +225,14 @@
         .daily-word-links { display: flex; flex-direction: column; gap: 6px; }
         .daily-word-link { font-size: 0.88rem; font-weight: 700; color: var(--primary-color); white-space: nowrap; }
         .daily-word-link:hover { text-decoration: underline; }
+        .dw-overlay { display: none; position: fixed; inset: 0; background: rgba(15,23,42,0.72); z-index: 1000; align-items: center; justify-content: center; padding: 20px; }
+        .dw-overlay.show { display: flex; }
+        .dw-modal { background: var(--white); border-radius: 14px; padding: 16px; max-width: 420px; width: 100%; text-align: center; }
+        .dw-modal img { width: 100%; border-radius: 10px; border: 1px solid var(--border-color); display: block; }
+        .dw-modal-btns { display: flex; gap: 8px; margin-top: 12px; }
+        .dw-btn { flex: 1; background: #e8903a; color: #fff; border: none; border-radius: 10px; padding: 10px; font-weight: 800; font-size: 0.9rem; cursor: pointer; text-decoration: none; display: block; font-family: inherit; }
+        .dw-btn-gray { background: #64748b; }
+        .dw-hint { font-size: 0.75rem; color: var(--text-muted); margin-top: 8px; }
 
         /* RWD */
         @media (max-width: 900px) {
@@ -312,9 +320,23 @@
             <div class="daily-word-links">
                 <a class="daily-word-link" href="article.html?file=game_guess">🧩 來「逐工臆詞」臆看māi →</a>
                 <a class="daily-word-link" href="article.html?file=game_typing">🏗️ 來「拍字做工」收詞 →</a>
+                <a class="daily-word-link" href="#" id="dw-share">🖼️ 分享今á日ê詞卡 →</a>
             </div>
         </div>
     </section>
+
+    <!-- 每日一詞分享圖卡彈窗 -->
+    <div class="dw-overlay" id="dw-ov">
+        <div class="dw-modal">
+            <img id="dw-img" alt="逐工1塊詞圖卡">
+            <div class="dw-modal-btns">
+                <a class="dw-btn" id="dw-dl">📥 下載</a>
+                <button class="dw-btn" id="dw-sh" style="display:none;">📤 分享</button>
+                <button class="dw-btn dw-btn-gray" id="dw-cl">關掉</button>
+            </div>
+            <div class="dw-hint">手機mā ē-sái直接長揤圖卡儲存</div>
+        </div>
+    </div>
 
     <!-- Hero 主視覺 -->
     <section class="home-hero">
@@ -885,6 +907,7 @@
             if (!box) return;
             // 本地日期ê「天數編號」：同一工攏仝一个數，換日才變
             var now = new Date();
+            var cur = null;
             var dayNum = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
             function render(w) {
                 document.getElementById('dw-kanji').textContent = w.kanji;
@@ -892,7 +915,100 @@
                 document.getElementById('dw-mean').textContent = w.mean;
                 document.getElementById('dw-dict').href = 'https://taijit-sinsusu.pages.dev/?q=' + encodeURIComponent(w.kanji);
                 box.style.display = '';
+                cur = w;
             }
+
+            // ===== 分享圖卡：Canvas 畫 1080x1080 ê圖 =====
+            var FONT = '"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif';
+            function drawCard(w) {
+                var cv = document.createElement('canvas');
+                cv.width = 1080; cv.height = 1080;
+                var x = cv.getContext('2d');
+                // 底色kah外框
+                x.fillStyle = '#fdf9f0'; x.fillRect(0, 0, 1080, 1080);
+                x.strokeStyle = '#e8903a'; x.lineWidth = 10;
+                x.strokeRect(28, 28, 1024, 1024);
+                // 頂懸：標題kah日期
+                x.textAlign = 'left'; x.fillStyle = '#e8903a';
+                x.font = '800 48px ' + FONT;
+                x.fillText('\uD83D\uDCC5 逐工1塊詞', 80, 128);
+                x.fillStyle = '#8a94a0'; x.font = '400 30px ' + FONT;
+                x.fillText('Ta\u030Dk-kang 1 t\u00E8 s\u00FB', 84, 172);
+                var d = new Date();
+                var ds = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+                x.textAlign = 'right'; x.font = '400 34px ' + FONT;
+                x.fillText(ds, 1000, 128);
+                // 中央：漢字
+                x.textAlign = 'center'; x.fillStyle = '#2d3a4a';
+                var ks = 230;
+                x.font = '900 ' + ks + 'px ' + FONT;
+                while (x.measureText(w.kanji).width > 940 && ks > 80) {
+                    ks -= 10; x.font = '900 ' + ks + 'px ' + FONT;
+                }
+                x.fillText(w.kanji, 540, 500);
+                // POJ
+                x.fillStyle = '#3a6ea5';
+                var ps = 72;
+                x.font = '700 ' + ps + 'px ' + FONT;
+                while (x.measureText(w.poj).width > 940 && ps > 36) {
+                    ps -= 4; x.font = '700 ' + ps + 'px ' + FONT;
+                }
+                x.fillText(w.poj, 540, 622);
+                // 分隔線
+                x.strokeStyle = '#e0d6c4'; x.lineWidth = 3;
+                x.beginPath(); x.moveTo(340, 688); x.lineTo(740, 688); x.stroke();
+                // 中譯（上濟 3 逝）
+                x.fillStyle = '#5a6572'; x.font = '400 46px ' + FONT;
+                var lines = [], line = '', i, ch;
+                for (i = 0; i < w.mean.length; i++) {
+                    ch = w.mean.charAt(i);
+                    if (x.measureText(line + ch).width > 880 && line) { lines.push(line); line = ch; }
+                    else line += ch;
+                }
+                if (line) lines.push(line);
+                if (lines.length > 3) { lines = lines.slice(0, 3); lines[2] = lines[2].slice(0, -1) + '\u2026'; }
+                var y0 = 775;
+                for (i = 0; i < lines.length; i++) x.fillText(lines[i], 540, y0 + i * 66);
+                // 下跤：出處kah網址
+                x.fillStyle = '#8a94a0'; x.font = '400 34px ' + FONT;
+                x.fillText('做工仔人台語工作室 \u00D7 臺日新辭書（1931）', 540, 978);
+                x.fillStyle = '#3a6ea5'; x.font = '700 32px ' + FONT;
+                x.fillText('cho-kang-a-lang.github.io', 540, 1026);
+                return cv;
+            }
+            var ov = document.getElementById('dw-ov');
+            document.getElementById('dw-share').addEventListener('click', function (ev) {
+                ev.preventDefault();
+                if (!cur) return;
+                var cv = drawCard(cur);
+                var url = cv.toDataURL('image/png');
+                document.getElementById('dw-img').src = url;
+                var dl = document.getElementById('dw-dl');
+                dl.href = url;
+                var dd = new Date(); dl.download = 'tak-kang-1te-su-' + dd.getFullYear() + ('0' + (dd.getMonth() + 1)).slice(-2) + ('0' + dd.getDate()).slice(-2) + '.png';
+                ov.classList.add('show');
+                // 會當分享檔案ê裝置才顯示「分享」鈕
+                var sh = document.getElementById('dw-sh');
+                sh.style.display = 'none';
+                if (navigator.canShare && cv.toBlob) {
+                    cv.toBlob(function (blob) {
+                        if (!blob) return;
+                        var f = new File([blob], dl.download, { type: 'image/png' });
+                        if (navigator.canShare({ files: [f] })) {
+                            sh.style.display = '';
+                            sh.onclick = function () {
+                                navigator.share({
+                                    files: [f],
+                                    text: '逐工1塊詞：' + cur.kanji + ' ' + cur.poj + '\nhttps://cho-kang-a-lang.github.io/'
+                                }).catch(function () { /* 取消to\u030Dh莫插 */ });
+                            };
+                        }
+                    }, 'image/png');
+                }
+            });
+            document.getElementById('dw-cl').addEventListener('click', function () { ov.classList.remove('show'); });
+            ov.addEventListener('click', function (e) { if (e.target === ov) ov.classList.remove('show'); });
+
             // 今仔日已經抽--過：免閣抓題庫
             try {
                 var c = JSON.parse(localStorage.getItem(CACHE_KEY));
