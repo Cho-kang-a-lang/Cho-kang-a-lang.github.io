@@ -17,7 +17,15 @@ body{
 .wrap{width:100%;max-width:440px;padding:10px 12px 30px;}
 
 /* ===== 起始畫面 ===== */
-.title-card{text-align:center;padding:26px 10px 10px;}
+.title-card{position:relative;text-align:center;padding:26px 10px 10px;}
+.iconbtn{position:absolute;top:18px;right:2px;background:rgba(248,250,252,0.9);border:2px solid #b8c2cc;border-radius:10px;width:38px;height:38px;font-size:1.05rem;cursor:pointer;line-height:1;}
+.iconbtn:active{transform:translateY(1px);}
+.overlay{display:none;position:fixed;inset:0;background:rgba(44,50,58,0.55);z-index:60;align-items:center;justify-content:center;padding:18px;}
+.overlay.show{display:flex;}
+.modal{background:#fbfcfd;border-radius:18px;max-width:400px;width:100%;max-height:82vh;overflow-y:auto;padding:18px;border:2px solid #b8c2cc;}
+.modal h2{font-size:1.05rem;font-weight:900;color:#3a6ea5;margin-bottom:10px;}
+.modal p{font-size:0.88rem;line-height:1.75;margin-bottom:8px;color:#33383f;}
+.modal .closebtn{display:block;width:100%;margin-top:10px;background:#e8903a;border:none;border-bottom:4px solid #b56a20;border-radius:12px;padding:10px;font-family:inherit;font-size:0.95rem;font-weight:900;color:#fff;cursor:pointer;}
 .title-card h1{font-size:2rem;font-weight:900;color:#b3541a;letter-spacing:2px;}
 .title-card .sub{font-size:0.95rem;color:#5a6572;margin-top:4px;}
 .title-card .bank{font-size:0.8rem;color:#7a8491;margin-top:8px;}
@@ -139,6 +147,7 @@ body{
   <!-- 起始畫面 -->
   <div class="screen show" id="scr-home">
     <div class="title-card">
+      <button class="iconbtn" id="rulebtn" title="按怎sńg">❓</button>
       <h1>🏗️ 拍字做工</h1>
       <div class="sub">Phah-jī Chò-kang｜拍台文、起新詞</div>
       <div class="bank" id="bankinfo">題庫載入中⋯⋯</div>
@@ -160,15 +169,6 @@ body{
       <button class="bigbtn" id="startbtn">上工！</button>
       <div class="statrow"><span>🪙 <span id="home-coins">0</span></span><span>📖 已收 <span id="home-col">0</span> 詞</span><span title="今á日ê工額">🔨 <span id="home-eng">20</span></span></div>
       <div style="text-align:center;"><button class="linkbtn" id="openDek">看我ê收詞簿</button>　<button class="linkbtn" id="openShop">🧰 工地倉庫</button></div>
-    </div>
-    <div class="panel">
-      <h2>按怎sńg？</h2>
-      <div class="hint" style="text-align:left;margin-top:0;">
-        🧱 看漢字kah意思，kā白話字拍--出-來（抑是拍漢字、揀答案），答著to̍h收詞、thàn金幣<br>
-        🔨 逐工有 20 點工額，答一題用 1 點；工額用了閣做是「加班」，工錢減半（+10 → +5）<br>
-        🪙 金幣ē-tàng買💡提示、⏭跳過換詞；mā ē-tàng去🧰工地倉庫買🍱便當補工額、買家私箱hō͘提示變卡俗<br>
-        🏗️ 閣ē-tàng用金幣一步一步起厝——ùi拍地基到上樑完工，看你ē-tàng起幾棟！
-      </div>
     </div>
     <div class="credit">
       題庫：《臺日新辭書》（東方孝義 1931，公有領域）<br>
@@ -235,6 +235,26 @@ body{
     <div class="deklist" id="deklist"></div>
   </div>
 
+</div>
+<div class="overlay" id="ot-ov">
+  <div class="modal">
+    <h2>🍱 今á日ê工額做了矣！</h2>
+    <p>閣做--落-去是「加班」，工錢減半（+10 → +5 🪙）。</p>
+    <p>去🧰<b>工地倉庫</b>買一个🍱<b>便當</b>（30 🪙），工額隨閣有 10 點，工錢to̍h bē減半！</p>
+    <button class="closebtn" id="ot-shop">🧰 去倉庫買便當</button>
+    <button class="closebtn" data-close="ot-ov" style="background:#7a8491;border-bottom-color:#5a6572;">無要緊，我繼續加班</button>
+  </div>
+</div>
+<div class="overlay" id="rule-ov">
+  <div class="modal">
+    <h2>按怎sńg？</h2>
+    <p>🧱 看漢字kah意思，kā<b>白話字</b>拍--出-來（抑是拍漢字、揀答案），答著to̍h收詞、thàn金幣。</p>
+    <p>🔨 逐工有 <b>20 點工額</b>，答一題用 1 點；工額用了閣做是「加班」，工錢減半（+10 → +5）。</p>
+    <p>🪙 金幣ē-tàng買💡提示、⏭跳過換詞；mā ē-tàng去🧰<b>工地倉庫</b>買🍱便當補工額、買家私箱hō͘提示變卡俗。</p>
+    <p>🏗️ 閣ē-tàng用金幣一步一步<b>起厝</b>——ùi拍地基到上樑完工，看你ē-tàng起幾棟！</p>
+    <p>📱 金幣kah收詞簿ê紀錄是存tī這台設備ê瀏覽器內底——仝一支手機仔抑是仝一台電腦，用無仝ê瀏覽器，紀錄to̍h無仝。</p>
+    <button class="closebtn" data-close="rule-ov">知影--矣，上工！</button>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -354,6 +374,19 @@ body{
     bindOpts('modes', 'mode', save.mode, v => { save.mode = v; persist(); });
     bindOpts('syls', 'syl', save.syl, v => { save.syl = Number(v); persist(); });
     refreshHome();
+
+    // ===== 按怎sńg？（❓ 說明） =====
+    document.getElementById('rulebtn').addEventListener('click', () =>
+        document.getElementById('rule-ov').classList.add('show'));
+    document.querySelectorAll('[data-close]').forEach(b =>
+        b.addEventListener('click', () => document.getElementById(b.getAttribute('data-close')).classList.remove('show')));
+    document.querySelectorAll('.overlay').forEach(ov =>
+        ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('show'); }));
+    if (!save.seen) {
+        document.getElementById('rule-ov').classList.add('show');
+        save.seen = 1;
+        persist();
+    }
 
     // ===== 牌組 =====
     let deck = [];
@@ -515,7 +548,7 @@ body{
         p.el.appendChild(pop);
         toast('<b>' + esc(w.kanji) + '</b>　' + esc(w.poj) + '<br>' + esc(w.mean));
         if (full && e.n === 0) {
-            setTimeout(() => toast('今á日ê工額做了矣！🍱<br>閣做是加班，工錢減半（+5 🪙）；<br>去🧰倉庫買便當ē-tàng補工額'), 2400);
+            setTimeout(() => document.getElementById('ot-ov').classList.add('show'), 900);
         }
         if (save.mode === 'pick') {
             selected = -1;
@@ -605,8 +638,24 @@ body{
         const boxBtn = document.getElementById('buyBox');
         if (save.tools.box) { boxBtn.disabled = true; boxBtn.textContent = '已經買矣'; }
     }
-    document.getElementById('openShop').addEventListener('click', () => { renderShop(); show('shop'); });
-    document.getElementById('shopback').addEventListener('click', () => { refreshHome(); show('home'); });
+    let shopFrom = 'home';   // 對佗位入來倉庫，轉去to̍h轉去佗位
+    document.getElementById('openShop').addEventListener('click', () => { shopFrom = 'home'; renderShop(); show('shop'); });
+    document.getElementById('shopback').addEventListener('click', () => {
+        if (shopFrom === 'game') {
+            document.getElementById('coins').textContent = save.coins;
+            refreshEng();
+            show('game');
+        } else {
+            refreshHome();
+            show('home');
+        }
+    });
+    document.getElementById('ot-shop').addEventListener('click', () => {
+        document.getElementById('ot-ov').classList.remove('show');
+        shopFrom = 'game';
+        renderShop();
+        show('shop');
+    });
     document.getElementById('buildbtn').addEventListener('click', () => {
         const h = save.house;
         const next = STAGES[h.st];

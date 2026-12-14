@@ -30,6 +30,6 @@ layout: ''
 <font size=5>詞ê長度會當家己揀，beh練1音節ê短詞抑是3音節ê長詞攏在你。有趣味ê朋友來sńg看māi ŏ͘！</font>
 <br>
 
-<iframe style="max-width:100%" src="../htmls/game_typing.html" width="800" height="960" frameborder="0" allowfullscreen></iframe>
+<iframe style="max-width:100%" src="../htmls/game_typing.html" width="800" height="800" frameborder="0" allowfullscreen></iframe>
 
 <small>想beh開大畫面？請直接前往：<a href="../htmls/game_typing.html" target="_blank">拍字做工全螢幕</a></small>

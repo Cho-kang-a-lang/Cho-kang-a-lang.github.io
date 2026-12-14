@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>疊予暢 Tha̍h Hō͘ Thiòng</title>
+<title>疊予懸懸 Tha̍h Ho͘ Koăn-koân</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;700;900&display=swap');
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;}
@@ -17,7 +17,15 @@ body{
 .wrap{width:100%;max-width:440px;padding:10px 12px 30px;}
 
 /* ===== 起始畫面 ===== */
-.title-card{text-align:center;padding:26px 10px 10px;}
+.title-card{position:relative;text-align:center;padding:26px 10px 10px;}
+.iconbtn{position:absolute;top:18px;right:2px;background:rgba(253,255,248,0.9);border:2px solid #bccf9f;border-radius:10px;width:38px;height:38px;font-size:1.05rem;cursor:pointer;line-height:1;}
+.iconbtn:active{transform:translateY(1px);}
+.overlay{display:none;position:fixed;inset:0;background:rgba(44,58,44,0.55);z-index:60;align-items:center;justify-content:center;padding:18px;}
+.overlay.show{display:flex;}
+.modal{background:#fdfff8;border-radius:18px;max-width:400px;width:100%;max-height:82vh;overflow-y:auto;padding:18px;border:2px solid #bccf9f;}
+.modal h2{font-size:1.05rem;font-weight:900;color:#3e8e5a;margin-bottom:10px;}
+.modal p{font-size:0.88rem;line-height:1.75;margin-bottom:8px;color:#4a5744;}
+.modal .closebtn{display:block;width:100%;margin-top:10px;background:#e8903a;border:none;border-bottom:4px solid #b56a20;border-radius:12px;padding:10px;font-family:inherit;font-size:0.95rem;font-weight:900;color:#fff;cursor:pointer;}
 .title-card h1{font-size:2rem;font-weight:900;color:#b3541a;letter-spacing:2px;}
 .title-card .sub{font-size:0.95rem;color:#5e6b52;margin-top:4px;}
 .title-card .bank{font-size:0.8rem;color:#82906f;margin-top:8px;}
@@ -114,8 +122,9 @@ body{
   <!-- 起始畫面 -->
   <div class="screen show" id="scr-home">
     <div class="title-card">
-      <h1>🥞 疊予暢</h1>
-      <div class="sub">Tha̍h Hō͘ Thiòng｜台語疊詞，唸著順喙記著牢</div>
+      <button class="iconbtn" id="rulebtn" title="按怎sńg">❓</button>
+      <h1>🥞 疊予懸懸</h1>
+      <div class="sub">Tha̍h Ho͘ Koăn-koân｜台語疊詞，唸著順喙記著牢</div>
       <div class="bank" id="bankinfo">題庫載入中⋯⋯</div>
     </div>
     <div class="panel">
@@ -123,14 +132,6 @@ body{
       <div class="optrow" id="scripts">
         <button class="optbtn on" data-script="hj">漢字<small>POJ做輔助</small></button>
         <button class="optbtn" data-script="poj">POJ<small>漢字答了才看</small></button>
-      </div>
-      <h2 style="margin-top:14px;">按怎sńg？</h2>
-      <div class="rulelist">
-        一回合 10 題，三種題型透濫出：<br>
-        🔎 <b>揀形</b>：佗一个是 AAB／ABB／ABAC 形ê疊詞？<br>
-        💭 <b>臆意思</b>：這个疊詞是啥物意思？<br>
-        🧩 <b>補完</b>：kā缺--去ê字補hō͘伊完整！<br>
-        答著一題，枋仔to̍h疊一塊懸！
       </div>
       <button class="bigbtn" id="startbtn">開始疊！</button>
       <div class="statrow">
@@ -142,7 +143,7 @@ body{
       疊詞構詞形式（AA／AAB／ABB／AABB／ABAC⋯⋯）是《臺日新辭書》數位化專案整理ê獨家資料。<br>
       題庫：<a href="https://taijit-sinsusu.pages.dev/" target="_blank" rel="noopener">《臺日新辭書》</a>（東方孝義 1931，公有領域）<br>
       數位化轉寫・中文翻譯 © 做工仔人台語工作室<br>
-      <a href="../article.html?file=game_thah" target="_top">⬅ 轉去做工á人網站ê「疊予暢」頁</a>
+      <a href="../article.html?file=game_thah" target="_top">⬅ 轉去做工á人網站ê「疊予懸懸」頁</a>
     </div>
   </div>
 
@@ -188,6 +189,18 @@ body{
     </div>
   </div>
 
+</div>
+<div class="overlay" id="rule-ov">
+  <div class="modal">
+    <h2>按怎sńg？</h2>
+    <p>一回合 10 題，三種題型透濫出：</p>
+    <p>🔎 <b>揀形</b>：佗一个是 AAB／ABB／ABAC 形ê疊詞？</p>
+    <p>💭 <b>臆意思</b>：這个疊詞是啥物意思？</p>
+    <p>🧩 <b>補完</b>：kā缺--去ê字補hō͘伊完整！</p>
+    <p>答著一題，枋仔to̍h疊一塊懸！逐題答了攏有連結，ē-tàng直接去辭書查這條。</p>
+    <p>📱 成績ê紀錄是存tī這台設備ê瀏覽器內底——仝一支手機仔抑是仝一台電腦，用無仝ê瀏覽器，紀錄to̍h無仝。</p>
+    <button class="closebtn" data-close="rule-ov">知影--矣，開始疊！</button>
+  </div>
 </div>
 <div class="toast" id="toast"></div>
 
@@ -258,6 +271,18 @@ body{
     function refreshHome() {
         document.getElementById('home-played').textContent = save.played;
         document.getElementById('home-best').textContent = save.best;
+    }
+    // ===== 按怎sńg？（❓ 說明） =====
+    document.getElementById('rulebtn').addEventListener('click', () =>
+        document.getElementById('rule-ov').classList.add('show'));
+    document.querySelectorAll('[data-close]').forEach(b =>
+        b.addEventListener('click', () => document.getElementById(b.getAttribute('data-close')).classList.remove('show')));
+    document.querySelectorAll('.overlay').forEach(ov =>
+        ov.addEventListener('click', e => { if (e.target === ov) ov.classList.remove('show'); }));
+    if (!save.seen) {
+        document.getElementById('rule-ov').classList.add('show');
+        save.seen = 1;
+        persist();
     }
     // 題面用字：漢字（hj）／白話字（poj）
     const scrRow = document.getElementById('scripts');
@@ -470,7 +495,7 @@ body{
 
     // 分享（clipboard失敗用textarea fallback，莫用prompt）
     document.getElementById('sharebtn').addEventListener('click', () => {
-        const text = '疊予暢 Tha̍h Hō͘ Thiòng 🥞 疊 ' + score + ' 塊／10\n'
+        const text = '疊予懸懸 Tha̍h Ho͘ Koăn-koân 🥞 疊 ' + score + ' 塊／10\n'
             + marks.map(m => m ? '🟩' : '🟥').join('') + '\n' + SHARE_URL;
         if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText(text)
