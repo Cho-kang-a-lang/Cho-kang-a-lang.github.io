@@ -929,14 +929,35 @@
                 x.strokeStyle = '#e8903a'; x.lineWidth = 10;
                 x.strokeRect(28, 28, 1024, 1024);
                 // 頂懸：標題kah日期
+                // 台灣（Asia/Taipei）ê今á日
+                var ds = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date());
+                var dayStr = ds.slice(8, 10);
+                // 日曆小圖示：橘頭白身，中央是今á日ê日
+                var ix = 78, iy = 62, iw = 72, ir = 12;
+                x.beginPath();
+                x.moveTo(ix + ir, iy);
+                x.arcTo(ix + iw, iy, ix + iw, iy + iw, ir);
+                x.arcTo(ix + iw, iy + iw, ix, iy + iw, ir);
+                x.arcTo(ix, iy + iw, ix, iy, ir);
+                x.arcTo(ix, iy, ix + iw, iy, ir);
+                x.closePath();
+                x.fillStyle = '#ffffff'; x.fill();
+                x.save(); x.clip();
+                x.fillStyle = '#e8903a'; x.fillRect(ix, iy, iw, 24);
+                x.restore();
+                x.strokeStyle = '#e8903a'; x.lineWidth = 5; x.stroke();
+                x.textAlign = 'center';
+                x.fillStyle = '#ffffff'; x.font = '800 17px ' + FONT;
+                x.fillText(ds.slice(5, 7) + '月', ix + iw / 2, iy + 19);
+                x.fillStyle = '#2d3a4a'; x.font = '800 36px ' + FONT;
+                x.fillText(dayStr, ix + iw / 2, iy + 61);
+                // 標題
                 x.textAlign = 'left'; x.fillStyle = '#e8903a';
                 x.font = '800 48px ' + FONT;
-                x.fillText('\uD83D\uDCC5 逐工1塊詞', 80, 128);
+                x.fillText('逐工1塊詞', 168, 128);
                 x.fillStyle = '#8a94a0'; x.font = '400 30px ' + FONT;
-                x.fillText('Ta\u030Dk-kang 1 t\u00E8 s\u00FB', 84, 172);
-                var d = new Date();
-                var ds = d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
-                x.textAlign = 'right'; x.font = '400 34px ' + FONT;
+                x.fillText('Ta\u030Dk-kang 1 t\u00E8 s\u00FB', 170, 172);
+                x.textAlign = 'right'; x.font = '400 34px ' + FONT; x.fillStyle = '#8a94a0';
                 x.fillText(ds, 1000, 128);
                 // 中央：漢字
                 x.textAlign = 'center'; x.fillStyle = '#2d3a4a';
@@ -970,22 +991,32 @@
                 var y0 = 775;
                 for (i = 0; i < lines.length; i++) x.fillText(lines[i], 540, y0 + i * 66);
                 // 下跤：出處kah網址
-                x.fillStyle = '#8a94a0'; x.font = '400 34px ' + FONT;
-                x.fillText('做工仔人台語工作室 \u00D7 臺日新辭書（1931）', 540, 978);
+                var credit = '做工仔人台語工作室 \u00D7 臺日新辭書（1931）';
+                x.font = '400 34px ' + FONT;
+                var cw2 = x.measureText(credit).width;
+                var hasLogo = LOGO.complete && LOGO.naturalWidth > 0;
+                var lw = hasLogo ? 96 : 0;   // LOGO 80 ＋ 間隔 16
+                var gx = 540 - (lw + cw2) / 2;
+                if (hasLogo) x.drawImage(LOGO, gx, 952, 80, 80);
+                x.textAlign = 'left'; x.fillStyle = '#8a94a0';
+                x.fillText(credit, gx + lw, 985);
                 x.fillStyle = '#3a6ea5'; x.font = '700 32px ' + FONT;
-                x.fillText('cho-kang-a-lang.github.io', 540, 1026);
+                x.fillText('cho-kang-a-lang.github.io', gx + lw, 1030);
                 return cv;
             }
+            var LOGO = new Image();
+            LOGO.src = 'images/logo.png';
             var ov = document.getElementById('dw-ov');
             document.getElementById('dw-share').addEventListener('click', function (ev) {
                 ev.preventDefault();
                 if (!cur) return;
+                var openCard = function () {
                 var cv = drawCard(cur);
                 var url = cv.toDataURL('image/png');
                 document.getElementById('dw-img').src = url;
                 var dl = document.getElementById('dw-dl');
                 dl.href = url;
-                var dd = new Date(); dl.download = 'tak-kang-1te-su-' + dd.getFullYear() + ('0' + (dd.getMonth() + 1)).slice(-2) + ('0' + dd.getDate()).slice(-2) + '.png';
+                dl.download = 'tak-kang-1te-su-' + new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Taipei' }).format(new Date()).replace(/-/g, '') + '.png';
                 ov.classList.add('show');
                 // 會當分享檔案ê裝置才顯示「分享」鈕
                 var sh = document.getElementById('dw-sh');
@@ -1005,6 +1036,9 @@
                         }
                     }, 'image/png');
                 }
+                };
+                if (LOGO.complete) openCard();
+                else { LOGO.onload = openCard; LOGO.onerror = openCard; }
             });
             document.getElementById('dw-cl').addEventListener('click', function () { ov.classList.remove('show'); });
             ov.addEventListener('click', function (e) { if (e.target === ov) ov.classList.remove('show'); });
