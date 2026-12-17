@@ -113,7 +113,8 @@ function parseFrontmatter(text, filename) {
 
     const img = get('img');
     // 將絕對路徑 /medias/... 轉為相對路徑 ./medias/...，本地與 GitHub Pages 皆可用
-    if (img) data.image = img.replace(/^\//, './');
+    // 部分舊檔 img 行尾帶 YAML 註解（… # 社群分享預覽圖），一併去掉
+    if (img) data.image = img.replace(/\s+#.*$/, '').replace(/^\//, './');
 
     // 支援 "categories: 分類" 與 "categories: [分類一, 分類二]"
     const cat = get('categories');
