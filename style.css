@@ -152,6 +152,7 @@ body.article-page .footer { background-color: var(--white); color: var(--text-mu
 .markdown-body a i { color: var(--primary-color); transition: transform 0.2s ease, color 0.2s ease; }
 .markdown-body a:hover i { color: var(--primary-hover); transform: translateY(-3px) scale(1.1); }
 .markdown-body img { max-width: 100%; height: auto; border-radius: 12px; margin: 2em 0; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); }
+.markdown-body .article-feature-img { display: block; width: 100%; margin: 0 0 1.8em; }
 .markdown-body blockquote { border-left: 5px solid var(--primary-color); margin: 2em 0; padding: 20px 25px; background-color: rgba(36,191,137,0.07); color: var(--primary-color); border-radius: 0 12px 12px 0; font-style: italic; }
 .markdown-body blockquote p { margin-bottom: 0; }
 .markdown-body ul, .markdown-body ol { margin-bottom: 1.6em; padding-left: 2rem; line-height: 1.9; }

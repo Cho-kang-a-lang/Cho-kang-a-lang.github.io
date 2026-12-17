@@ -35,7 +35,7 @@
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 
     <!-- 引入外部共用 CSS -->
-    <link rel="stylesheet" href="style.css?v=20261210">
+    <link rel="stylesheet" href="style.css?v=20261217">
 
     <!-- 載入 Font Awesome 圖示庫 (搜尋與設定按鈕使用) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
@@ -45,7 +45,7 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/iansui@0.9.1/dist/Iansui-Regular.min.css">
 
     <!-- 從 markdown frontmatter 自動載入文章的共用工具 -->
-    <script src="posts-loader.js?v=20261210"></script>
+    <script src="posts-loader.js?v=20261217"></script>
 
     <!-- 搜尋模態框與設定模態框的專屬樣式 -->
     <style>
@@ -596,7 +596,13 @@
                                 if (window.currentPostIndex !== -1) {
                                     cleanMd = cleanMd.replace(/^\s*#\s+.+\n/, '');
                                 }
-                                contentDiv.innerHTML = marked.parse(cleanMd);
+                                // 特色圖：frontmatter 有 img 就顯示在內文最頂（載入失敗自動移除）
+                                let featureHtml = '';
+                                if (meta.image) {
+                                    const altText = String(meta.title || '').replace(/"/g, '&quot;');
+                                    featureHtml = `<img class="article-feature-img" src="${meta.image}" alt="${altText}" onerror="this.remove()">`;
+                                }
+                                contentDiv.innerHTML = featureHtml + marked.parse(cleanMd);
                             })
                             .catch(error => {
                                 contentDiv.innerHTML = `<div class="status-msg error">
