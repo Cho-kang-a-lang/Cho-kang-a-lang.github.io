@@ -383,15 +383,15 @@
                 <div class="stat-label">篇文章</div>
             </div>
             <div class="stat-item">
-                <div class="stat-num">9</div>
+                <div class="stat-num" id="stat-series">9</div>
                 <div class="stat-label">個內容系列</div>
             </div>
             <div class="stat-item">
-                <div class="stat-num">44+</div>
+                <div class="stat-num" id="stat-dict">44+</div>
                 <div class="stat-label">集台語小詞典</div>
             </div>
             <div class="stat-item">
-                <div class="stat-num">16</div>
+                <div class="stat-num" id="stat-games">16</div>
                 <div class="stat-label">款互動遊戲</div>
             </div>
         </div>
@@ -709,6 +709,17 @@
                     const articleCount = allArticlesForSearch.filter(p => p.categories && p.categories.length > 0).length;
                     const statEl = document.getElementById('stat-articles');
                     if (statEl) statEl.textContent = articleCount || '—';
+
+                    // --- 統計數字：系列／小詞典／遊戲（自動計算，算無著就保留寫死ê數） ---
+                    const statSeries = document.getElementById('stat-series');
+                    const seriesCount = document.querySelectorAll('.series-card').length;
+                    if (statSeries && seriesCount) statSeries.textContent = seriesCount;
+                    const statDict = document.getElementById('stat-dict');
+                    const dictCount = allArticlesForSearch.filter(p => p.categories && p.categories.indexOf('A郎台語小詞典') !== -1).length;
+                    if (statDict && dictCount) statDict.textContent = dictCount;
+                    const statGames = document.getElementById('stat-games');
+                    const gameNode = (data.menu || []).find(m => m.title === '遊戲');
+                    if (statGames && gameNode && gameNode.children && gameNode.children.length) statGames.textContent = gameNode.children.length;
 
                     // --- 最新文章（取6篇，依日期排序）---
                     const latestGrid = document.getElementById('latest-posts-grid');
