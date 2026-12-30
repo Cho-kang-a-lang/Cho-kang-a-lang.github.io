@@ -19,6 +19,8 @@ tags:
 layout: ''
 ---
 
+[<i class="fab fa-youtube fa-2x" aria-hidden="true"></i>](https://youtu.be/8VUBBhyzYs0 "YouTube Podcast")　[<i class="fa fa-podcast fa-2x" aria-hidden="true"></i>](https://player.soundon.fm/p/7c6f4223-1e6f-4cad-86ca-48884313b43a/episodes/73ac45b4-2bde-432c-b5f5-cd35e72b6a2e "SoundOn")　[<i class="fab fa-spotify fa-2x" aria-hidden="true"></i>](https://open.spotify.com/episode/0sEwfGujFDSr0reLkqPoNJ "Spotify")　[<i class="fa fa-podcast fa-2x" aria-hidden="true"></i>](https://podcast.kkbox.com/tw/episode/1ZZX-j-gWrgyoxAd8a "KKBOX")　[<i class="fab fa-apple fa-2x" aria-hidden="true"></i>](https://podcasts.apple.com/us/podcast/%E8%8B%B1%E5%9C%8B%E7%AB%A5%E8%A9%B1%E6%95%85%E4%BA%8B%E5%8F%B0%E8%AA%9E%E7%89%88-%E4%B8%89%E9%9A%BB%E5%B0%8F%E8%B1%AC-%E8%8B%B1%E5%9C%8B%E5%9B%A1%E4%BB%94%E5%8F%A4-%E4%B8%89%E9%9A%BB%E8%B1%AC%E4%BB%94%E5%9B%9D-%E7%99%BD%E8%A9%B1%E5%AD%97-pe-h-%C5%8De-j%C4%AB-%E5%AD%97%E5%B9%95/id1730745763?i=1000773214466 "Apple Podcast")
+
 ***
 
 <font size=6 color=#3F48CC>THE THREE LITTLE PIGS</font>
